@@ -99,12 +99,14 @@
   }
 
   /* ---------- HubSpot (code de suivi) ----------
-     Activé si GF_CONFIG.hubspotId et hubspotRegion sont renseignés. Le bandeau
-     cookies se règle dans HubSpot (Paramètres > Confidentialité et consentement). */
+     Activé si GF_CONFIG.hubspotId et hubspotRegion sont renseignés. Le chargement
+     et le consentement sont gérés par /hubspot.js (partagé avec /cours et les
+     pages légales). Le bandeau cookies se règle dans HubSpot. */
   if (cfg.hubspotId && /^\d+$/.test(cfg.hubspotId) && (cfg.hubspotRegion === "na1" || cfg.hubspotRegion === "eu1")) {
     var hs = document.createElement("script");
-    hs.id = "hs-script-loader"; hs.async = true; hs.defer = true;
-    hs.src = "https://js" + (cfg.hubspotRegion === "eu1" ? "-eu1" : "") + ".hs-scripts.com/" + cfg.hubspotId + ".js";
+    hs.src = "/hubspot.js";
+    hs.setAttribute("data-portal", cfg.hubspotId);
+    hs.setAttribute("data-region", cfg.hubspotRegion);
     document.head.appendChild(hs);
   }
 
