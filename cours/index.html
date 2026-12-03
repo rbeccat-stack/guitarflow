@@ -237,8 +237,10 @@
 
   /* ---------- Envoi ----------
      API Forms v3 de HubSpot (réponse lisible : une erreur 4xx s'affiche).
-     La source (?s=nfc|qr) n'est pas un champ : HubSpot la garde dans l'URL de
-     la page de conversion (context.pageUri). */
+     La source (?s=nfc|qr|utm_source) part à /api/cours, qui l'écrit dans la
+     propriété contact source_acquisition. Elle n'est pas envoyée au formulaire
+     HubSpot (champ absent du formulaire = soumission refusée) : la soumission
+     la garde dans l'URL de la page de conversion (context.pageUri). */
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     err.textContent = "";
@@ -252,13 +254,22 @@
     submit.disabled = true; submit.firstChild.nodeValue = "Envoi… ";
 
     var ev = envie.value.trim();
-    var src = ""; try { src = (new URLSearchParams(location.search).get("s") || "").slice(0, 20); } catch (x) {}
+    // Source d'acquisition : ?s= (tags NFC, QR), sinon utm_source, sinon "direct".
+    // Écrite par /api/cours dans la propriété HubSpot source_acquisition.
+    var src = "", detail = "";
+    try {
+      var qs = new URLSearchParams(location.search);
+      src = qs.get("s") || qs.get("utm_source") || "";
+      detail = [qs.get("utm_medium"), qs.get("utm_campaign")].filter(Boolean).join(" / ");
+    } catch (x) {}
+    src = src.trim().toLowerCase().slice(0, 50) || "direct";
+    detail = detail.trim().slice(0, 200);
 
     // 1) Fiche contact : /api/cours (fonction Vercel → API CRM HubSpot).
     //    Le formulaire public ne crée pas de contact sans email.
     var crm = fetch("/api/cours", {
       method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
-      body: JSON.stringify({ firstname: fn, lastname: ln, phone: tel, envie: ev, source: src, website: form.website.value })
+      body: JSON.stringify({ firstname: fn, lastname: ln, phone: tel, envie: ev, source: src, detail: detail, website: form.website.value })
     }).then(function (r) {
       if (!r.ok) return r.text().then(function (t) { console.warn("CRM", r.status, t); throw new Error("crm " + r.status); });
     });
