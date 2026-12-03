@@ -31,12 +31,14 @@
     remiPhone: "",
     remiEmail: "remibekka@gmail.com"
   };
-  /* Code de suivi HubSpot (pose le cookie hubspotutk, relié au contact à l'envoi) */
+  /* Code de suivi HubSpot (pose le cookie hubspotutk, relié au contact à l'envoi).
+     Chargement + consentement : /hubspot.js */
   (function (h) {
     if (!h || !h.region) return;
     var sc = document.createElement("script");
-    sc.id = "hs-script-loader"; sc.async = true; sc.defer = true;
-    sc.src = "https://js" + (h.region === "eu1" ? "-eu1" : "") + ".hs-scripts.com/" + h.portalId + ".js";
+    sc.src = "/hubspot.js";
+    sc.setAttribute("data-portal", h.portalId);
+    sc.setAttribute("data-region", h.region);
     document.head.appendChild(sc);
   })(window.GF_COURS.hubspot);
 </script>
