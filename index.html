@@ -36,15 +36,19 @@
 
 <!-- ------------------------------------------------------------------
      TRACKING — configuration du site (avant tout script de mesure)
-     - formEndpoint : URL qui reçoit les inscriptions (Make webhook, Formspree,
-       Brevo…). Tant qu'il est vide, le formulaire simule le succès sans rien
-       envoyer.
+     - hubspot : portail et formulaire HubSpot qui reçoivent les inscriptions
+       (API Forms, adresse publique : aucune clé secrète ici). Prioritaire sur
+       formEndpoint dès que formId est renseigné.
+     - formEndpoint : autre URL qui reçoit les inscriptions en JSON (webhook
+       Make, n8n, Formspree…). Si ni hubspot.formId ni formEndpoint ne sont
+       renseignés, le formulaire simule le succès sans rien envoyer.
      - gtmId : identifiant Google Tag Manager (GTM-XXXXXXX). Quand il est
        renseigné, tracking.js injecte le conteneur ; GA4, Google Ads et le
        pixel Meta se configurent ensuite dans GTM, pas ici.
      ------------------------------------------------------------------ -->
 <script>
   window.GF_CONFIG = {
+    hubspot: { portalId: "149861633", formId: "39b3f4d9-a88e-4d2c-8660-9b1c150b3583" },
     formEndpoint: "",
     gtmId: "",
     hubspotId: "149861633", // portail HubSpot (code de suivi) ; vide = désactivé

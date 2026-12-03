@@ -29,6 +29,49 @@ function useSwipe(onLeft, onRight) {
   };
 }
 
+/* ============== ENVOI DES INSCRIPTIONS ==============
+   Deux destinations possibles, lues dans window.GF_CONFIG :
+   - hubspot.formId renseigné → API Forms de HubSpot (adresse publique, aucune
+     clé dans le code). Le formulaire HubSpot doit contenir les champs email,
+     source_acquisition, vision et location, sinon HubSpot refuse l'envoi.
+   - sinon formEndpoint → POST JSON à plat (webhook Make, n8n, Formspree…).
+   Rien de renseigné : le formulaire simule le succès sans rien envoyer. */
+function sourceAcquisition(attribution) {
+  // Premier contact : même logique que guitarflow.fr/cours (utm_source, sinon
+  // le site d'où vient le visiteur, sinon direct).
+  const first = attribution.first || {};
+  if (first.utm_source) return first.utm_source;
+  try { if (first.referrer) return new URL(first.referrer).hostname.replace(/^www\./, ""); } catch (e) { /* referrer illisible */ }
+  return "direct";
+}
+
+function buildLeadRequest(email, location, attribution) {
+  const cfg = window.GF_CONFIG || {};
+  const hs = cfg.hubspot || {};
+  if (hs.portalId && hs.formId) {
+    const hutk = (document.cookie.match(/(?:^|;\s*)hubspotutk=([^;]+)/) || [])[1];
+    const context = { pageUri: window.location.href, pageName: document.title };
+    if (hutk) context.hutk = hutk;
+    return {
+      // Portail en région EU1 : même hôte que /cours (api-eu1.hsforms.com).
+      url: "https://api" + (cfg.hubspotRegion === "na1" ? "" : "-eu1") + ".hsforms.com/submissions/v3/integration/submit/" + hs.portalId + "/" + hs.formId,
+      body: {
+        fields: [
+          { objectTypeId: "0-1", name: "email", value: email },
+          { objectTypeId: "0-1", name: "source_acquisition", value: sourceAcquisition(attribution) },
+          { objectTypeId: "0-1", name: "vision", value: attribution.vision || "defis" },
+          { objectTypeId: "0-1", name: "location", value: location },
+        ],
+        context,
+      },
+    };
+  }
+  if (cfg.formEndpoint) {
+    return { url: cfg.formEndpoint, body: { email, location, page: window.location.href, ...attribution } };
+  }
+  return null;
+}
+
 /* ============== EMAIL FIELD ============== */
 function EmailField({ variant = "light", location = "hero", onSuccess }) {
   const [email, setEmail] = useS("");
@@ -51,15 +94,15 @@ function EmailField({ variant = "light", location = "hero", onSuccess }) {
     }
     if (hp) { setDone(true); return; } // robot : on fait semblant, on n'envoie rien
     setError("");
-    const endpoint = (window.GF_CONFIG && window.GF_CONFIG.formEndpoint) || "";
     const attribution = typeof window.gfAttribution === "function" ? window.gfAttribution() : {};
-    if (endpoint) {
+    const request = buildLeadRequest(value, location, attribution);
+    if (request) {
       setBusy(true);
       try {
-        const res = await fetch(endpoint, {
+        const res = await fetch(request.url, {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({ email: value, location, page: window.location.href, ...attribution }),
+          body: JSON.stringify(request.body),
         });
         if (!res.ok) throw new Error("HTTP " + res.status);
       } catch (err) {
