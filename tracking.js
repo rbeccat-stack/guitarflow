@@ -91,6 +91,18 @@
 
   /* ---------- Google Tag Manager ---------- */
   if (cfg.gtmId && /^GTM-[A-Z0-9]+$/.test(cfg.gtmId)) {
+    /* Consentement refusé par défaut, posé ici AVANT gtm.js : une balise
+       « HTML personnalisée » dans GTM s'exécute en asynchrone et arrive trop
+       tard (le pixel Meta partait avant). La mise à jour (accord du visiteur)
+       vient du bandeau HubSpot, écouté par la balise « Consent - écoute HubSpot ». */
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag("consent", "default", {
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      analytics_storage: "denied",
+      wait_for_update: 500
+    });
     window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
     var s = document.createElement("script");
     s.async = true;
