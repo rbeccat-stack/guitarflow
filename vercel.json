@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/Blog.html", "destination": "/blog/", "permanent": true },
+    { "source": "/blog.html", "destination": "/blog/", "permanent": true },
+    { "source": "/article-approprier-un-lick.html", "destination": "/blog/approprier-un-lick/", "permanent": true },
+    { "source": "/_gabarit-article.html", "destination": "/blog/", "permanent": true }
+  ]
+}

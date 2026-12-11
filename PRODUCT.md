@@ -12,7 +12,7 @@ Guitariste intermédiaire (3–7 ans de pratique) qui joue régulièrement mais 
 ## Product Purpose
 Guitar Flow est un deck de cartes physiques pour guitaristes. Chaque carte propose une contrainte musicale, un point de vue sur le manche, ou un point de départ créatif. Le deck débloque les sessions en moins de 30 secondes : tire une carte, commence. Succès = le guitariste sort de sa zone de confort et crée quelque chose de nouveau.
 
-Le site (guitarflowcards.com) est une page de pré-lancement : il présente le deck et collecte des emails pour prévenir à l'ouverture des ventes.
+Le site (www.guitarflow.fr) est une page de pré-lancement : il présente le deck et collecte des emails pour prévenir à l'ouverture des ventes.
 
 ## Positioning
 Un déclencheur, pas une méthode : un objet physique qu'on pioche en 30 secondes, sans écran, au lieu d'un cours à suivre. La créativité passe par la contrainte — une seule idée tirée au hasard parmi toutes, pour contourner la paralysie du choix. Un seul deck de 83 cartes porte deux usages : 48 défis créatifs et 35 positions CAGED recto-verso (intervalles au recto, noms des notes au verso).
@@ -29,10 +29,10 @@ Un déclencheur, pas une méthode : un objet physique qu'on pioche en 30 seconde
 - **Composition :** 83 cartes — 48 défis créatifs (Contrainte, Structure, Technique, Rythme, Gimmick, Harmonie) + 35 cartes CAGED recto-verso.
 - **Formulaire :** inscription email vers `GF_CONFIG.formEndpoint`. *Ouvert :* tant que l'endpoint est vide, le formulaire affiche le succès sans rien envoyer.
 - **Mesure :** GTM prévu via `GF_CONFIG.gtmId`. *Ouvert :* identifiant non renseigné.
-- **Contact :** salut@guitarflowcards.com. Créateur basé à Lyon.
+- **Contact :** l'adresse du lien « Contact » du footer. (L'ancienne salut@guitarflowcards.com ne fonctionne pas : le domaine guitarflowcards.com ne répond pas.) Créateur basé à Lyon.
 
 ## Brand Commitments
-- Nom : **Guitar Flow**. Domaine : guitarflowcards.com.
+- Nom : **Guitar Flow**. Domaine : guitarflow.fr (www.guitarflow.fr ; guitarflow.fr redirige dessus).
 - Personnalité : Direct · Créatif · Musicien. Parle d'égal à égal, sans pédagogie condescendante. Le ton est celui d'un guitariste qui conseille un autre guitariste — pas d'un prof, pas d'un coach. Tutoiement.
 - Les 6 couleurs de catégories des cartes sont un langage fixe, porté par les cartes elles-mêmes.
 

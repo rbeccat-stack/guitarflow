@@ -1,0 +1,8 @@
+# Guitar Flow : tout le site est ouvert aux moteurs et aux assistants d'IA
+# (Googlebot, Bingbot, GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot…).
+# /cours/ porte sa propre balise noindex : la bloquer ici empêcherait Google de la lire.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://www.guitarflow.fr/sitemap-index.xml

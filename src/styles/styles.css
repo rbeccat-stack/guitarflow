@@ -40,6 +40,11 @@ a, button, [role="button"] { -webkit-tap-highlight-color: transparent; touch-act
 }
 .skip-link:focus { top: 12px; }
 
+/* Accueil : le HTML est rendu en vision « défis ». Si le visiteur avait choisi
+   CAGED, le contenu reste masqué le temps que React applique sa vision
+   (classe posée dans le <head> par Base.astro, retirée par App.jsx). */
+html.vision-pending #root { visibility: hidden; }
+
 /* Theme accent — drives palette tweak */
 :root {
   --accent-50: var(--orange-50);
