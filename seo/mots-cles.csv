@@ -1,0 +1,46 @@
+﻿mot_cle;cluster;intention;page_cible;statut_page;signal_autocomplete;volume_mensuel;priorite
+idée cadeau guitariste;argent-cadeau;commerciale;/ (puis /cadeau-guitariste/ après lancement);existe;fort (9 variantes);;2
+cadeau original guitariste;argent-cadeau;commerciale;/ (puis /cadeau-guitariste/);existe;fort;;2
+cadeau guitariste;argent-cadeau;commerciale;/ (puis /cadeau-guitariste/);existe;fort (18 variantes, pic décembre);;2
+cadeau musicien guitariste;argent-cadeau;commerciale;/ (puis /cadeau-guitariste/);existe;moyen;;3
+oblique strategies;oblique;info + commerciale;/blog/oblique-strategies-guitare/;à écrire;fort (cards, deck, pdf, brian eno);;1
+oblique strategies cards;oblique;commerciale;/blog/oblique-strategies-guitare/;à écrire;moyen;;1
+jeu de cartes guitare;argent;commerciale;/;existe;nul (aucune suggestion);;3
+cartes guitare;argent;navigationnelle mixte;/;existe;faible (sens « carte son »);;3
+comment composer une chanson à la guitare;composer;informationnelle;/blog/composer-une-chanson-guitare/;à écrire;fort;;1
+comment composer un morceau à la guitare;composer;informationnelle;/blog/composer-une-chanson-guitare/;à écrire;fort;;1
+comment écrire une chanson à la guitare;composer;informationnelle;/blog/composer-une-chanson-guitare/;à écrire;moyen;;1
+composer à la guitare;composer;informationnelle;pilier /composer-a-la-guitare/ (différé);différé;moyen;;2
+composer un solo de guitare;composer;informationnelle;/blog/composer-un-solo-guitare/;à écrire;moyen;;3
+syndrome de la page blanche musique;composer;informationnelle;/blog/page-blanche-musique/;à écrire;moyen;;2
+page blanche chanson;composer;informationnelle;/blog/page-blanche-musique/;à écrire;faible;;2
+routine guitare;composer;informationnelle;/blog/routine-guitare-creative/;à écrire;fort (débutant, électrique, jazz);;3
+improviser à la guitare;improviser;informationnelle;/blog/improviser-a-la-guitare/;à écrire;fort;;2
+apprendre à improviser à la guitare;improviser;informationnelle;/blog/improviser-a-la-guitare/;à écrire;moyen;;2
+improvisation guitare débutant;improviser;informationnelle;/blog/improviser-a-la-guitare/;à écrire;moyen;;2
+comment improviser un solo de guitare;improviser;informationnelle;/blog/improviser-a-la-guitare/;à écrire;moyen;;2
+improvisation guitare gamme pentatonique;improviser;informationnelle;/blog/improviser-pentatonique/;à écrire;moyen;;3
+lick guitare;improviser;informationnelle;/blog/approprier-un-lick/;existe (à réécrire);fort (facile, blues, tab);;2
+lick blues guitare;improviser;informationnelle;/blog/approprier-un-lick/;existe (à réécrire);moyen;;3
+progression d'accords guitare;harmonie;informationnelle;/blog/progression-accords-guitare/;à écrire;fort (pdf, jazz, générateur);;2
+belle suite d'accords guitare;harmonie;informationnelle;/blog/progression-accords-guitare/;à écrire;moyen;;2
+générateur de progression d'accords;harmonie;outil;/blog/progression-accords-guitare/;à écrire;faible mais très aligné (tirage au sort);;2
+accord add9 guitare;harmonie;informationnelle;page carte GIMMICK_ADD9 (phase 4);différé;fort;;3
+accord sus2 guitare;harmonie;informationnelle;page carte GIMMICK_ACCORD-SUSPENDU (phase 4);différé;fort (sus2 sus4);;3
+exercice bend guitare;technique;informationnelle;page carte TECHNIQUE_BEND (phase 4);différé;fort (tuto, technique, faire un bend);;3
+exercice legato guitare;technique;informationnelle;page carte TECHNIQUE_LEGATO (phase 4);différé;fort;;3
+exercice triolet guitare;rythme;informationnelle;page carte RYTHME_TRIOLET (phase 4);différé;moyen;;3
+ghost notes guitare;technique;informationnelle;page carte TECHNIQUE_GHOST-NOTES (phase 4);différé;moyen;;3
+harmonique artificielle guitare;technique;informationnelle;page carte TECHNIQUE_HARMONIQUE-ARTIFICIELLE (phase 4);différé;moyen;;3
+rythme syncopé guitare;rythme;informationnelle;page carte RYTHME_SYNCOPE-ET-DU-DEUX (phase 4);différé;faible;;3
+système caged guitare;caged;informationnelle;/blog/systeme-caged-guitare/ (puis pilier /systeme-caged/);à écrire;fort;;1
+système caged pour les nuls;caged;informationnelle;/blog/systeme-caged-guitare/;à écrire;moyen;;1
+système caged pdf;caged;informationnelle + lead;/blog/systeme-caged-guitare/ (aimant PDF 5 formes);à écrire;moyen, intention de téléchargement;;1
+méthode caged guitare débutant;caged;informationnelle;/blog/systeme-caged-guitare/;à écrire;moyen;;1
+exercice caged guitare;caged;informationnelle;/blog/exercices-caged/;à écrire;faible;;2
+système caged mineur;caged;informationnelle;/blog/caged-accords-mineurs/;à écrire;faible;;3
+apprendre le manche guitare;manche;informationnelle;/blog/apprendre-le-manche-guitare/;à écrire;moyen;;2
+comprendre le manche de guitare;manche;informationnelle;/blog/apprendre-le-manche-guitare/;à écrire;moyen (pdf);;2
+notes sur le manche guitare;manche;informationnelle;/blog/notes-manche-guitare/;à écrire;fort (pdf, à imprimer);;2
+5 positions pentatonique guitare;manche;informationnelle;/blog/pentatonique-caged/;à écrire;moyen;;3
+arpèges guitare;manche;informationnelle;/blog/arpeges-caged/;à écrire;fort mais large;;3

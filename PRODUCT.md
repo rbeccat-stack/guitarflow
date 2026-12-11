@@ -27,8 +27,8 @@ Un déclencheur, pas une méthode : un objet physique qu'on pioche en 30 seconde
 - **Stade :** le deck est produit ; la vente n'est pas encore ouverte.
 - **Prix :** 19,10 €.
 - **Composition :** 83 cartes — 48 défis créatifs (Contrainte, Structure, Technique, Rythme, Gimmick, Harmonie) + 35 cartes CAGED recto-verso.
-- **Formulaire :** inscription email vers `GF_CONFIG.formEndpoint`. *Ouvert :* tant que l'endpoint est vide, le formulaire affiche le succès sans rien envoyer.
-- **Mesure :** GTM prévu via `GF_CONFIG.gtmId`. *Ouvert :* identifiant non renseigné.
+- **Formulaire :** inscription email envoyée à HubSpot (API Forms, portail 149861633, formulaire « CAPTURE EMAILS - GUITAR FLOW »), avec `source_acquisition`, `vision` et `location` (`hero` | `cta` | `article`).
+- **Mesure :** GTM `GTM-5CZRC24J` (GA4 `G-L77LNK88ZH`, pixel Meta), consentement refusé par défaut, accord via le bandeau HubSpot. Search Console : à brancher (`seo/guide-search-console.md`).
 - **Contact :** l'adresse du lien « Contact » du footer. (L'ancienne salut@guitarflowcards.com ne fonctionne pas : le domaine guitarflowcards.com ne répond pas.) Créateur basé à Lyon.
 
 ## Brand Commitments
@@ -43,9 +43,9 @@ Un déclencheur, pas une méthode : un objet physique qu'on pioche en 30 seconde
 - Développement personnel : coaching, mindfulness, "unlock your potential", ton motivationnel générique
 
 ## Evidence on Hand
-- **Visuels des 83 cartes :** `visuelles-cartes/*.svg`, nommés `CATEGORIE_NOM-DE-CARTE.svg`.
+- **Visuels des 83 cartes :** `public/visuelles-cartes/*.svg`, nommés `CATEGORIE_NOM-DE-CARTE.svg`.
 - **Histoire du créateur :** texte à la première personne de la section « Pourquoi Guitar Flow ? » (`WhySection`) — réel.
-- **Image de partage :** `assets/og-image.png` (1200×630), composée à partir des vraies cartes.
+- **Image de partage :** `public/assets/og-image.png` (1200×630), composée à partir des vraies cartes.
 - **Aucun avis client, aucun témoignage réel.** Les verbatims des composants `Problem` et `SocialProof` (Mathieu, Léa, Antoine, Marc, Laura, Adrien) sont fictifs ; c'est pour ça qu'ils ont été retirés de la page. Ne jamais les réafficher ni en inventer d'autres, pas plus que des chiffres de ventes, d'utilisateurs ou de presse.
 
 ## Product Principles
