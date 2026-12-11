@@ -44,9 +44,10 @@ src/
   lib/blog.ts                 tri, thèmes, temps de lecture, articles liés
   styles/                     colors_and_type.css, styles.css, blog.css
 public/                       servi tel quel : tracking.js, hubspot.js, robots.txt, favicon,
-                              assets/, visuelles-cartes/, cours/, mentions-legales/, confidentialite/
+                              assets/ (dont assets/pdf/), visuelles-cartes/, cours/, mentions-legales/, confidentialite/
 api/cours.js                  fonction Vercel (CommonJS) : NE PAS ajouter "type": "module" à package.json
-vercel.json                   build + redirections 301 des anciennes URL (.html)
+vercel.json                   build + redirections 301 des anciennes URL (.html) + en-têtes HTTP (cache, noindex PDF)
+seo/                          stratégie SEO, non servie : cocon.md, mots-cles.csv, briefs/, pdf-caged/ (source du PDF)
 ```
 
 **Rendu serveur (SSR) :** tout ce qui touche `window`, `document` ou `localStorage` doit vivre dans un `useEffect` ou un gestionnaire d'événement, jamais dans le corps d'un composant : le build tourne dans Node et plante sinon. L'accueil est rendu en vision `defis` ; si le visiteur avait choisi CAGED, un script du `<head>` (Base.astro, `home`) pose `html.vision-pending` qui masque `#root` le temps que `App.jsx` applique la vision (filet de sécurité 2,5 s).
@@ -69,6 +70,17 @@ draft: true            # facultatif : visible en dev, absent du build
 ---
 ```
 Corps en Markdown : chaque `## Titre` devient une étape numérotée (01, 02…) et une entrée du sommaire (affiché dès 3 H2) ; une citation `> **Étiquette** texte` devient un encadré. Le gabarit ajoute seul le fil d'Ariane, la carte liée, l'inscription (`location: "article"`), l'encadré auteur et les articles liés. Le sitemap se régénère au build.
+
+**Convention des brouillons** (articles écrits à partir de `seo/briefs/`) : `draft: true` tant qu'il reste un marqueur ; après chaque build, vérifier qu'aucun slug de brouillon n'apparaît dans `dist/` (ni page, ni sitemap). Marqueurs à lever avant publication :
+- `[LIEN : /blog/slug/ | ancre]` : lien vers un article pas encore publié, à transformer en vrai lien Markdown quand la cible sort (seuls les articles publiés et `/#categories` sont liés pour de vrai) ;
+- `[VÉCU RÉMI : …]` : anecdote ou expérience que seul Rémi peut écrire (jamais inventée) ;
+- `[À VÉRIFIER : …]` : fait musical, chiffre ou source à confirmer ;
+- `<!-- TODO PDF : … -->` : emplacement de l'offre du PDF, à remplir seulement quand HubSpot l'envoie (option `article` de la propriété `location` + e-mail automatique).
+Une réécriture d'article déjà en ligne ne passe jamais par `draft: true` (il disparaîtrait du site) : branche ou fichier temporaire.
+
+**En-têtes HTTP (`vercel.json`, bloc `headers`)** : `/_astro/*` en `public, max-age=31536000, immutable` (fichiers à empreinte générés par Astro ; posé explicitement car la doc Vercel ne dit pas ce que fait le preset Astro) ; `/visuelles-cartes/*` et `/assets/*` en `max-age=604800, stale-while-revalidate=86400` (7 jours : ces fichiers gardent leur nom quand on les remplace) ; `/assets/pdf/*` en `X-Robots-Tag: noindex` (le PDF ne doit pas sortir dans Google à la place de l'article qui le propose). Remplacer une carte ou un visuel = jusqu'à 7 jours de cache chez les visiteurs : changer le nom du fichier si la mise à jour est urgente.
+
+**PDF aimant à emails « Les 5 formes CAGED »** : `public/assets/pdf/les-5-formes-caged-guitar-flow.pdf` (10 pages A4, servi à `/assets/pdf/…`, non indexé). Source : `seo/pdf-caged/index.html` (tokens de `colors_and_type.css`, vraies cartes du deck). Pour le régénérer, depuis `guitarflow/` : `node seo/pdf-caged/build-pdf.mjs .` (recopie les SVG des cartes en `<symbol>` pour que leur police Roboto Flex se charge, et dessine le manche « le même Do à cinq endroits »), puis la commande Chrome headless notée en tête du fichier source. Rendre chaque page en image et la relire avant de remplacer le PDF. Toute affirmation musicale du PDF se vérifie sur les cartes. Il n'est promis nulle part sur le site tant que HubSpot ne l'envoie pas.
 
 **Scripts du `<head>` (Base.astro), dans cet ordre :**
 0. `GF_CONFIG` puis `/tracking.js` (synchrones, vanilla JS) — initialise `window.dataLayer`, mémorise l'attribution (UTM, gclid, fbclid, referrer) en `localStorage`/`sessionStorage`, expose `window.gfTrack(event, params)` et `window.gfAttribution()`, applique `?vision=caged|defis` depuis l'URL, pose le consentement Google « refusé par défaut » (`gtag('consent','default',…)`, synchrone, juste avant GTM : une balise HTML personnalisée dans GTM arrive trop tard et laisse partir le pixel Meta), puis injecte GTM si `GF_CONFIG.gtmId` est renseigné. L'accord du visiteur arrive du bandeau HubSpot via la balise GTM « Consent - écoute HubSpot ». Doit précéder React : les composants appellent `track()` (wrapper no-op si `gfTrack` est absent).

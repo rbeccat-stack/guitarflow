@@ -58,13 +58,15 @@ Chaque article porte déjà son futur pilier dans le champ `theme` (`composer` o
 
 ## Calendrier phase 3 (janvier 2027, lancement fin janvier)
 
-| Semaine | Article | Mot-clé principal | Pourquoi maintenant |
-|---|---|---|---|
-| 5 janv. | `/blog/systeme-caged-guitare/` + PDF 5 formes | système caged guitare | Moitié du deck, demande PDF = aimant à emails |
-| 5 janv. | Réécriture `/blog/approprier-un-lick/` | lick guitare / s'approprier un lick | Déjà en ligne, ajouter le vécu de Rémi |
-| 12 janv. | `/blog/composer-une-chanson-guitare/` | comment composer une chanson à la guitare | Cœur du problème des défis créatifs |
-| 19 janv. | `/blog/oblique-strategies-guitare/` | oblique strategies | Concurrence FR faible, adéquation produit maximale |
-| 26 janv. | `/blog/improviser-a-la-guitare/` ou `/blog/apprendre-le-manche-guitare/` | selon volumes | À trancher avec les volumes |
+| Semaine | Article | Mot-clé principal | Pourquoi maintenant | Statut (11 déc. 2026) |
+|---|---|---|---|---|
+| 5 janv. | `/blog/systeme-caged-guitare/` + PDF 5 formes | système caged guitare | Moitié du deck, demande PDF = aimant à emails | Brouillon écrit (`draft: true`) · PDF prêt (`public/assets/pdf/`) · reste : `[VÉCU RÉMI]` ×3, option HubSpot `article`, e-mail qui envoie le PDF |
+| 5 janv. | Réécriture `/blog/approprier-un-lick/` | lick guitare (+ lick blues guitare) | Déjà en ligne, ajouter le vécu de Rémi | Brief écrit (`briefs/approprier-un-lick.md`) · réécriture à faire |
+| 12 janv. | `/blog/composer-une-chanson-guitare/` | comment composer une chanson à la guitare | Cœur du problème des défis créatifs | Brouillon écrit · reste : `[VÉCU RÉMI]` ×3, `[À VÉRIFIER]` ×1 |
+| 19 janv. | `/blog/oblique-strategies-guitare/` | oblique strategies | Concurrence FR faible, adéquation produit maximale | Brouillon écrit · reste : `[VÉCU RÉMI]` ×2, `[À VÉRIFIER]` ×4 (dont validation de l'hommage à Eno) |
+| 26 janv. | `/blog/improviser-a-la-guitare/` ou `/blog/apprendre-le-manche-guitare/` | selon volumes | À trancher avec les volumes | Les deux briefs écrits (`briefs/`) · Rémi tranche, l'autre passe en février |
+
+**Convention des brouillons** : `draft: true` (visible en dev, absent du build) ; liens vers des articles non publiés au format `[LIEN : /blog/slug/ | ancre]`, à transformer en vrais liens à la publication de la cible ; `[VÉCU RÉMI : …]` et `[À VÉRIFIER : …]` à lever avant de retirer `draft` ; `<!-- TODO PDF : … -->` tant que l'envoi du PDF n'est pas branché dans HubSpot.
 
 Après le lancement : `/cadeau-guitariste/` (page commerciale avec offre), puis piliers et pages cartes (phase 4).
 

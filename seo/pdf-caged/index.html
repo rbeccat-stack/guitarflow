@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Les 5 formes CAGED · Guitar Flow</title>
+<!--
+  Source du PDF « Les 5 formes CAGED » (aimant à emails de l'article /blog/systeme-caged-guitare/).
+  Les cartes sont les vraies cartes du deck (public/visuelles-cartes/), recopiées en <symbol> plus bas
+  pour que leur police (Roboto Flex) se charge : en <img>, un SVG ne peut pas charger de police web.
+  1. Après toute modification d'une carte ou de cette page : node seo/pdf-caged/build-pdf.mjs .
+     (remplit les blocs « sprite » et « manche » entre leurs marqueurs ; relançable sans effet de bord)
+  2. Impression (depuis guitarflow/) :
+    "C:/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --no-pdf-header-footer
+      --virtual-time-budget=15000 --print-to-pdf="public/assets/pdf/les-5-formes-caged-guitar-flow.pdf"
+      "file:///<chemin absolu>/seo/pdf-caged/index.html"
+  Toute affirmation musicale de ce document se vérifie sur les cartes CAGED du deck.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&family=Roboto+Flex:wght@700&family=Calistoga&display=block">
+<link rel="stylesheet" href="../../src/styles/colors_and_type.css">
+<style>
+  /* Couleurs des cartes CAGED (reprises des SVG du deck) */
+  :root { --c-r: #475569; --c-m3: #E42E41; --c-p5: #2BE471; }
+
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--ink-200); }
+  body {
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    font-family: var(--font-body); color: var(--fg-1);
+    font-size: 10.5pt; line-height: 1.5;
+  }
+  @media screen { body { padding: 10mm 0; } .page { margin: 0 auto 10mm; box-shadow: var(--shadow-2); } }
+  @media print { html, body { background: none; } }
+
+  .page {
+    width: 210mm; height: 297mm; padding: 14mm 16mm 11mm;
+    background: var(--paper); position: relative; overflow: hidden;
+    display: flex; flex-direction: column; break-after: page;
+  }
+  .page:last-of-type { break-after: auto; }
+
+  /* Texte */
+  .page p { font-size: 10.5pt; line-height: 1.5; color: var(--fg-2); margin: 0 0 3mm; max-width: none; }
+  .page h1, .page h2, .page h3 { margin: 0; color: var(--fg-1); font-family: var(--font-display); }
+  .page h2 { font-size: 25pt; line-height: 1.08; letter-spacing: -0.02em; font-weight: 700; text-wrap: balance; }
+  .page h3 { font-size: 13pt; line-height: 1.2; letter-spacing: -0.01em; font-weight: 700; }
+  strong { color: var(--fg-1); font-weight: 700; }
+  .mono { font-family: var(--font-mono); }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 7.5pt; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-3);
+    display: flex; align-items: center; gap: 2.5mm; margin-bottom: 4mm;
+  }
+  .eyebrow::before { content: ""; width: 6mm; height: 1.5px; background: var(--orange-500); }
+
+  /* Bandeau haut et pied de page */
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10mm; }
+  .logo { display: inline-flex; align-items: center; gap: 2mm; font-family: var(--font-display); font-weight: 700; font-size: 12pt; letter-spacing: -0.02em; color: var(--ink-900); text-decoration: none; }
+  .logo__sq { width: 2.4mm; height: 2.4mm; border-radius: 0.5mm; background: var(--orange-500); }
+  .top__label { font-family: var(--font-mono); font-size: 7.5pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-3); }
+  .foot {
+    margin-top: auto; padding-top: 4mm; border-top: 1px solid var(--border-1);
+    display: flex; justify-content: space-between;
+    font-family: var(--font-mono); font-size: 7pt; color: var(--fg-3); letter-spacing: 0.04em;
+  }
+  .foot a { color: inherit; text-decoration: none; }
+
+  /* Cartes */
+  .card { display: block; background: #fff; border-radius: 6% / 4%; }
+  .card svg { display: block; width: 100%; height: auto; }
+  .card-cap { font-family: var(--font-mono); font-size: 7pt; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-3); margin-top: 2mm; text-align: center; }
+
+  /* Pastilles d'intervalles */
+  .chip { display: inline-flex; align-items: center; justify-content: center; min-width: 7.5mm; height: 5.2mm; padding: 0 1.4mm; border-radius: 999px; font-family: var(--font-mono); font-size: 7.5pt; font-weight: 700; color: #fff; line-height: 1; }
+  .chip--r { background: var(--c-r); }
+  .chip--m3, .chip--b3 { background: var(--c-m3); }
+  .chip--p5 { background: var(--c-p5); color: var(--ink-900); }
+  .muted { color: var(--fg-3); }
+
+  /* ---------- Couverture ---------- */
+  .cover .top { margin-bottom: 0; }
+  .cover__body { margin-top: 22mm; }
+  .cover h1 { font-size: 52pt; line-height: 0.98; letter-spacing: -0.035em; font-weight: 700; margin-bottom: 7mm; }
+  .cover h1 em { font-style: normal; color: inherit; text-decoration: underline; text-decoration-color: var(--orange-500); text-decoration-thickness: 2.2mm; text-underline-offset: 2.4mm; text-decoration-skip-ink: none; }
+  .cover__lede { font-size: 14pt !important; line-height: 1.4 !important; color: var(--fg-2) !important; max-width: 140mm !important; margin-bottom: 8mm !important; }
+  .cover__list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 8mm; max-width: 150mm; }
+  .cover__list li { font-size: 9.5pt; color: var(--fg-2); padding-left: 5mm; position: relative; }
+  .cover__list li::before { content: ""; position: absolute; left: 0; top: 1.9mm; width: 2mm; height: 2mm; border-radius: 0.4mm; background: var(--ink-900); }
+  .fan { position: relative; height: 122mm; margin-top: auto; margin-bottom: 6mm; }
+  .fan .card { position: absolute; width: 56mm; top: 14mm; box-shadow: 0 2mm 6mm -2mm rgba(20,20,20,0.25); }
+  .fan .card:nth-child(1) { left: 2mm;   transform: rotate(-11deg); top: 22mm; }
+  .fan .card:nth-child(2) { left: 30.5mm; transform: rotate(-5deg);  top: 16mm; }
+  .fan .card:nth-child(3) { left: 61mm;  transform: rotate(0deg);   top: 13mm; z-index: 2; }
+  .fan .card:nth-child(4) { left: 91.5mm; transform: rotate(5deg);   top: 16mm; z-index: 1; }
+  .fan .card:nth-child(5) { left: 122mm; transform: rotate(11deg);  top: 22mm; }
+
+  /* ---------- Principe ---------- */
+  .intro { display: grid; grid-template-columns: 1.05fr 1fr; gap: 10mm; margin-top: 6mm; }
+  .legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 4mm; }
+  .legend li { display: grid; grid-template-columns: 11mm 1fr; gap: 3mm; align-items: start; }
+  .legend .chip { margin-top: 0.6mm; }
+  .legend p { margin: 0; font-size: 9.5pt; }
+  .legend strong { display: block; font-size: 10.5pt; }
+  .howto { margin-top: 12mm; display: grid; grid-template-columns: 52mm 1fr; gap: 9mm; align-items: start; padding-top: 7mm; border-top: 1px solid var(--border-1); }
+  .howto ul { margin: 0; padding-left: 4.5mm; }
+  .howto li { font-size: 9.5pt; color: var(--fg-2); margin-bottom: 1.8mm; }
+  .notes-fr { margin-top: 3mm; font-family: var(--font-mono); font-size: 8pt; color: var(--fg-2); background: var(--ink-50); border-radius: 1.5mm; padding: 2.5mm 3mm; line-height: 1.6; }
+  .order { margin-top: 12mm; padding: 5mm 6mm; border-radius: 2mm; background: var(--orange-50); display: flex; align-items: center; gap: 6mm; }
+  .order__seq { font-family: var(--font-display); font-weight: 700; font-size: 20pt; letter-spacing: 0.02em; color: var(--ink-900); white-space: nowrap; }
+  .order__seq span { color: var(--orange-700); font-weight: 500; padding: 0 1mm; }
+  .order p { margin: 0 !important; font-size: 9.5pt !important; }
+
+  /* ---------- Pages formes ---------- */
+  .form-head { display: grid; grid-template-columns: auto 1fr; gap: 6mm; align-items: end; margin-bottom: 7mm; }
+  .form-head__letter { font-family: var(--font-display); font-weight: 700; font-size: 64pt; line-height: 0.8; letter-spacing: -0.04em; color: var(--ink-900); }
+  .form-head .eyebrow { margin-bottom: 2mm; }
+  .form-head p { margin: 1.5mm 0 0 !important; font-size: 10pt !important; }
+  .form-main { display: grid; grid-template-columns: 62mm 62mm 1fr; gap: 6mm; align-items: start; }
+  .facts { display: grid; gap: 5mm; padding-top: 1mm; }
+  .fact__label { font-family: var(--font-mono); font-size: 7pt; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-3); }
+  .fact__value { font-family: var(--font-display); font-weight: 700; font-size: 22pt; line-height: 1.05; letter-spacing: -0.02em; color: var(--ink-900); }
+  .fact__sub { font-size: 8.5pt; color: var(--fg-2); line-height: 1.35; }
+  .strings { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 8mm; font-size: 9pt; }
+  .strings th, .strings td { padding: 2mm 1.5mm; text-align: center; border-bottom: 1px solid var(--border-1); }
+  .strings thead th { font-family: var(--font-mono); font-size: 7pt; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-3); border-bottom: 1.5px solid var(--ink-900); }
+  .strings thead th small { display: block; font-size: 6.5pt; letter-spacing: 0.02em; text-transform: none; color: var(--fg-3); }
+  .strings tbody th { text-align: left; font-family: var(--font-mono); font-size: 7pt; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3); width: 22mm; }
+  .strings td { font-family: var(--font-mono); color: var(--fg-1); }
+  .strings td.note b { font-weight: 700; }
+  .strings td.note span { color: var(--fg-3); font-size: 7.5pt; }
+  .form-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 8mm; }
+  .form-notes h3 { font-size: 11pt; margin-bottom: 2mm; }
+  .form-notes p { font-size: 9.5pt !important; }
+
+  /* ---------- Do partout ---------- */
+  .neck { margin: 6mm 0 2mm; }
+  .neck svg { width: 100%; height: auto; display: block; }
+  .neck text { font-family: var(--font-mono); }
+  .positions { width: 100%; border-collapse: collapse; margin-top: 6mm; font-size: 9pt; }
+  .positions th, .positions td { padding: 2.2mm 2mm; text-align: left; border-bottom: 1px solid var(--border-1); vertical-align: top; }
+  .positions thead th { font-family: var(--font-mono); font-size: 7pt; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3); border-bottom: 1.5px solid var(--ink-900); }
+  .positions td:first-child { font-family: var(--font-display); font-weight: 700; font-size: 11pt; }
+  .positions td.m { font-family: var(--font-mono); font-size: 8.5pt; }
+  .positions tr.again td { color: var(--fg-3); }
+
+  /* ---------- Exercices ---------- */
+  .ex-list { display: grid; gap: 6mm; margin-top: 7mm; }
+  .ex { display: grid; grid-template-columns: 34mm 1fr; gap: 6mm; padding-top: 5mm; border-top: 1px solid var(--border-1); }
+  .ex__name { font-family: var(--font-display); font-weight: 700; font-size: 16pt; letter-spacing: -0.02em; line-height: 1.1; }
+  .ex__tag { font-family: var(--font-mono); font-size: 7pt; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-3); margin-top: 1.5mm; }
+  .ex ol { margin: 0 0 2.5mm; padding-left: 5mm; }
+  .ex li { font-size: 9.5pt; color: var(--fg-2); margin-bottom: 1.3mm; line-height: 1.45; }
+  .rule { font-size: 9.5pt; background: var(--ink-50); border-left: 2px solid var(--orange-500); padding: 2.2mm 3mm; border-radius: 0 1.5mm 1.5mm 0; color: var(--fg-1); }
+  .rule b { font-family: var(--font-mono); font-size: 7pt; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange-700); margin-right: 1.5mm; }
+
+  /* ---------- Deck ---------- */
+  .deck-page { background: var(--ink-900); color: #fff; }
+  .deck-page .logo, .deck-page h2 { color: #fff; }
+  .deck-page p { color: var(--ink-200) !important; }
+  .deck-page strong { color: #fff; }
+  .deck-page .eyebrow, .deck-page .top__label { color: var(--ink-300); }
+  .deck-page .foot { border-top-color: var(--ink-700); color: var(--ink-400); }
+  .deck-fan { position: relative; height: 98mm; margin: 6mm 0 4mm; }
+  .deck-fan .card { position: absolute; width: 54mm; box-shadow: 0 3mm 8mm -2mm rgba(0,0,0,0.5); }
+  .deck-fan .card:nth-child(1) { left: 18mm; top: 8mm; transform: rotate(-9deg); }
+  .deck-fan .card:nth-child(2) { left: 62mm; top: 2mm; transform: rotate(0deg); z-index: 2; }
+  .deck-fan .card:nth-child(3) { left: 106mm; top: 8mm; transform: rotate(9deg); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; margin: 4mm 0 8mm; padding: 5mm 0; border-top: 1px solid var(--ink-700); border-bottom: 1px solid var(--ink-700); }
+  .stat__n { font-family: var(--font-display); font-weight: 700; font-size: 30pt; line-height: 1; letter-spacing: -0.03em; color: #fff; }
+  .stat__l { font-size: 8.5pt; color: var(--ink-300); margin-top: 1.5mm; line-height: 1.35; }
+  .cta { display: flex; align-items: center; justify-content: space-between; gap: 6mm; background: var(--orange-500); color: var(--ink-900); border-radius: 2mm; padding: 5mm 6mm; text-decoration: none; }
+  .cta__text { font-size: 10pt; line-height: 1.35; }
+  .cta__url { font-family: var(--font-display); font-weight: 700; font-size: 17pt; letter-spacing: -0.02em; white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<!-- sprite:début (généré depuis public/visuelles-cartes/, ne pas éditer à la main) -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="0" height="0" style="position:absolute" aria-hidden="true">
+<!-- CAGED-INTERVALLES_C.svg -->
+<symbol id="int-C" viewBox="0 0 550 825"><g fill="none">
+<g clip-path="url(#int-C-clip0_8332_5314)">
+<path d="M533.5 0H16.5C7.3873 0 0 7.80349 0 17.4296V807.57C0 817.197 7.3873 825 16.5 825H533.5C542.613 825 550 817.197 550 807.57V17.4296C550 7.80349 542.613 0 533.5 0Z" fill="white"></path>
+<path d="M550 0H0V130H550V0Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="52" font-weight="bold" letter-spacing="0em"><tspan x="50.2188" y="83.2734">CAGED - DO</tspan></text>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="80" font-weight="bold" letter-spacing="0em"><tspan x="251.016" y="239.344">C</tspan></text>
+<path opacity="0.8" d="M85.9374 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M161.562 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M237.187 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M312.812 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M388.438 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M464.062 370.885V748.526" stroke="#475569"></path>
+<path d="M464.937 368.478V373.287H85.0624V368.478H464.937Z" fill="#475569" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9374 446.411H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9374 521.939H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9374 597.468H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9374 672.996H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9374 748.524H464.062" stroke="#475569"></path>
+<path d="M237.371 512.41C251.799 512.41 263.496 500.055 263.496 484.814C263.496 469.572 251.799 457.217 237.371 457.217C222.942 457.217 211.246 469.572 211.246 484.814C211.246 500.055 222.942 512.41 237.371 512.41Z" fill="#E42E41"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="214.133" y="495.02">M3</tspan></text>
+<path d="M464.793 357.66C479.221 357.66 490.918 345.305 490.918 330.064C490.918 314.822 479.221 302.467 464.793 302.467C450.364 302.467 438.668 314.822 438.668 330.064C438.668 345.305 450.364 357.66 464.793 357.66Z" fill="#E42E41"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="441.555" y="340.27">M3</tspan></text>
+<path d="M388.668 436.04C403.097 436.04 414.793 423.685 414.793 408.444C414.793 393.202 403.097 380.847 388.668 380.847C374.24 380.847 362.543 393.202 362.543 408.444C362.543 423.685 374.24 436.04 388.668 436.04Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="379.468" y="418.649">R</tspan></text>
+<path d="M313.495 357.66C327.924 357.66 339.62 345.305 339.62 330.064C339.62 314.822 327.924 302.467 313.495 302.467C299.067 302.467 287.37 314.822 287.37 330.064C287.37 345.305 299.067 357.66 313.495 357.66Z" fill="#2BE471"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="295.429" y="340.27">P5</tspan></text>
+<path d="M162.198 587.776C176.626 587.776 188.323 575.42 188.323 560.179C188.323 544.938 176.626 532.582 162.198 532.582C147.769 532.582 136.073 544.938 136.073 560.179C136.073 575.42 147.769 587.776 162.198 587.776Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="152.997" y="570.385">R</tspan></text>
+<path d="M79.0624 325.857L92.8124 340.382" stroke="#475569" stroke-width="2"></path>
+<path d="M92.8124 325.857L79.0624 340.382" stroke="#475569" stroke-width="2"></path>
+</g>
+<rect x="1" y="1" width="548" height="823" rx="32" stroke="#475569" stroke-width="2"></rect>
+<defs>
+<clipPath id="int-C-clip0_8332_5314">
+<rect width="550" height="825" rx="33" fill="white"></rect>
+</clipPath>
+</defs>
+</g></symbol>
+<!-- CAGED-INTERVALLES_A.svg -->
+<symbol id="int-A" viewBox="0 0 550 825"><g fill="none">
+<g clip-path="url(#int-A-clip0_8332_4750)">
+<path d="M533.5 0H16.5C7.3873 0 0 7.80349 0 17.4296V807.57C0 817.197 7.3873 825 16.5 825H533.5C542.613 825 550 817.197 550 807.57V17.4296C550 7.80349 542.613 0 533.5 0Z" fill="white"></path>
+<path d="M550 0H0V130H550V0Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="52" font-weight="bold" letter-spacing="0em"><tspan x="50.1543" y="83.2734">CAGED - LA</tspan></text>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="80" font-weight="bold" letter-spacing="0em"><tspan x="249.867" y="239.344">A</tspan></text>
+<path opacity="0.8" d="M85.9375 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M161.562 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M237.188 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M312.812 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M388.438 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M464.062 370.885V748.526" stroke="#475569"></path>
+<path d="M465.438 367.978H84.5625V373.787H465.438V367.978Z" fill="#475569"></path>
+<path opacity="0.6" d="M85.9375 446.411H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 521.939H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 597.468H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 672.996H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 748.524H464.062" stroke="#475569"></path>
+<path d="M237.371 511.406C251.799 511.406 263.496 499.05 263.496 483.809C263.496 468.567 251.799 456.212 237.371 456.212C222.942 456.212 211.246 468.567 211.246 483.809C211.246 499.05 222.942 511.406 237.371 511.406Z" fill="#2BE471"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="219.305" y="494.015">P5</tspan></text>
+<path d="M464.793 357.66C479.221 357.66 490.918 345.305 490.918 330.064C490.918 314.822 479.221 302.467 464.793 302.467C450.364 302.467 438.668 314.822 438.668 330.064C438.668 345.305 450.364 357.66 464.793 357.66Z" fill="#2BE471"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="446.727" y="340.27">P5</tspan></text>
+<path d="M388.668 511.406C403.097 511.406 414.793 499.05 414.793 483.809C414.793 468.567 403.097 456.212 388.668 456.212C374.24 456.212 362.543 468.567 362.543 483.809C362.543 499.05 374.24 511.406 388.668 511.406Z" fill="#E42E41"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="365.431" y="494.015">M3</tspan></text>
+<path d="M312.544 511.406C326.972 511.406 338.669 499.05 338.669 483.809C338.669 468.567 326.972 456.212 312.544 456.212C298.115 456.212 286.419 468.567 286.419 483.809C286.419 499.05 298.115 511.406 312.544 511.406Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="303.343" y="494.015">R</tspan></text>
+<path d="M162.198 357.66C176.626 357.66 188.323 345.305 188.323 330.064C188.323 314.822 176.626 302.467 162.198 302.467C147.769 302.467 136.073 314.822 136.073 330.064C136.073 345.305 147.769 357.66 162.198 357.66Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="152.997" y="340.27">R</tspan></text>
+<path d="M79.0625 325.857L92.8125 340.382" stroke="#475569" stroke-width="2"></path>
+<path d="M92.8125 325.857L79.0625 340.382" stroke="#475569" stroke-width="2"></path>
+</g>
+<rect x="1" y="1" width="548" height="823" rx="32" stroke="#475569" stroke-width="2"></rect>
+<defs>
+<clipPath id="int-A-clip0_8332_4750">
+<rect width="550" height="825" rx="33" fill="white"></rect>
+</clipPath>
+</defs>
+</g></symbol>
+<!-- CAGED-INTERVALLES_G.svg -->
+<symbol id="int-G" viewBox="0 0 550 825"><g fill="none">
+<g clip-path="url(#int-G-clip0_8332_4182)">
+<path d="M533.5 0H16.5C7.3873 0 0 7.80349 0 17.4296V807.57C0 817.197 7.3873 825 16.5 825H533.5C542.613 825 550 817.197 550 807.57V17.4296C550 7.80349 542.613 0 533.5 0Z" fill="white"></path>
+<mask id="int-G-mask0_8332_4182" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="550" height="825">
+<path d="M533.5 0H16.5C7.3873 0 0 7.80349 0 17.4296V807.57C0 817.197 7.3873 825 16.5 825H533.5C542.613 825 550 817.197 550 807.57V17.4296C550 7.80349 542.613 0 533.5 0Z" fill="white"></path>
+</mask>
+<g mask="url(#int-G-mask0_8332_4182)">
+<path d="M550 0H0V130H550V0Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="52" font-weight="bold" letter-spacing="0em"><tspan x="50.4629" y="83.2734">CAGED - SOL</tspan></text>
+</g>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="80" font-weight="bold" letter-spacing="0em"><tspan x="250.179" y="239.344">G</tspan></text>
+<path opacity="0.8" d="M85.9375 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M161.562 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M237.188 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M312.812 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M388.438 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M464.062 370.885V748.526" stroke="#475569"></path>
+<path d="M465.438 367.979H84.5625V373.788H465.438V367.979Z" fill="#475569"></path>
+<path opacity="0.6" d="M85.9375 446.41H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 521.939H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 597.467H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 672.996H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 748.523H464.062" stroke="#475569"></path>
+<path d="M237.371 357.66C251.799 357.66 263.496 345.305 263.496 330.064C263.496 314.822 251.799 302.467 237.371 302.467C222.942 302.467 211.246 314.822 211.246 330.064C211.246 345.305 222.942 357.66 237.371 357.66Z" fill="#2BE471"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="219.305" y="340.27">P5</tspan></text>
+<path d="M464.793 587.776C479.221 587.776 490.918 575.42 490.918 560.179C490.918 544.938 479.221 532.582 464.793 532.582C450.364 532.582 438.668 544.938 438.668 560.179C438.668 575.42 450.364 587.776 464.793 587.776Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="455.593" y="570.385">R</tspan></text>
+<path d="M388.668 587.776C403.097 587.776 414.793 575.42 414.793 560.179C414.793 544.938 403.097 532.582 388.668 532.582C374.24 532.582 362.543 544.938 362.543 560.179C362.543 575.42 374.24 587.776 388.668 587.776Z" fill="#2BE471"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="370.603" y="570.385">P5</tspan></text>
+<path d="M312.544 357.66C326.972 357.66 338.669 345.305 338.669 330.064C338.669 314.822 326.972 302.467 312.544 302.467C298.115 302.467 286.419 314.822 286.419 330.064C286.419 345.305 298.115 357.66 312.544 357.66Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="303.343" y="340.27">R</tspan></text>
+<path d="M162.198 512.41C176.626 512.41 188.323 500.055 188.323 484.814C188.323 469.572 176.626 457.217 162.198 457.217C147.769 457.217 136.073 469.572 136.073 484.814C136.073 500.055 147.769 512.41 162.198 512.41Z" fill="#E42E41"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="138.96" y="495.02">M3</tspan></text>
+<path d="M86.0731 587.776C100.502 587.776 112.198 575.42 112.198 560.179C112.198 544.938 100.502 532.582 86.0731 532.582C71.6447 532.582 59.9481 544.938 59.9481 560.179C59.9481 575.42 71.6447 587.776 86.0731 587.776Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="76.8728" y="570.385">R</tspan></text>
+<path d="M532.125 1.45215H17.875C8.7623 1.45215 1.375 9.25564 1.375 18.8817V806.118C1.375 815.744 8.7623 823.547 17.875 823.547H532.125C541.238 823.547 548.625 815.744 548.625 806.118V18.8817C548.625 9.25564 541.238 1.45215 532.125 1.45215Z" stroke="#E5E7EB" stroke-width="2"></path>
+</g>
+<rect x="1" y="1" width="548" height="823" rx="32" stroke="#475569" stroke-width="2"></rect>
+<defs>
+<clipPath id="int-G-clip0_8332_4182">
+<rect width="550" height="825" rx="33" fill="white"></rect>
+</clipPath>
+</defs>
+</g></symbol>
+<!-- CAGED-INTERVALLES_E.svg -->
+<symbol id="int-E" viewBox="0 0 550 825"><g fill="none">
+<g clip-path="url(#int-E-clip0_8332_3604)">
+<path d="M533.5 0H16.5C7.3873 0 0 7.80349 0 17.4296V807.57C0 817.197 7.3873 825 16.5 825H533.5C542.613 825 550 817.197 550 807.57V17.4296C550 7.80349 542.613 0 533.5 0Z" fill="white"></path>
+<mask id="int-E-mask0_8332_3604" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="550" height="825">
+<path d="M533.5 0H16.5C7.3873 0 0 7.80349 0 17.4296V807.57C0 817.197 7.3873 825 16.5 825H533.5C542.613 825 550 817.197 550 807.57V17.4296C550 7.80349 542.613 0 533.5 0Z" fill="white"></path>
+</mask>
+<g mask="url(#int-E-mask0_8332_3604)">
+<path d="M550 0H0V130H550V0Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="52" font-weight="bold" letter-spacing="0em"><tspan x="50.0273" y="83.2734">CAGED - MI</tspan></text>
+</g>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="80" font-weight="bold" letter-spacing="0em"><tspan x="254.279" y="239.344">E</tspan></text>
+<path opacity="0.8" d="M85.9375 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M161.562 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M237.188 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M312.812 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M388.438 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M464.062 370.885V748.526" stroke="#475569"></path>
+<path d="M465.438 367.978H84.5625V373.787H465.438V367.978Z" fill="#475569"></path>
+<path opacity="0.6" d="M85.9375 446.411H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 521.939H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 597.468H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 672.996H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 748.524H464.062" stroke="#475569"></path>
+<path d="M161.246 511.406C175.675 511.406 187.371 499.05 187.371 483.809C187.371 468.567 175.675 456.212 161.246 456.212C146.818 456.212 135.121 468.567 135.121 483.809C135.121 499.05 146.818 511.406 161.246 511.406Z" fill="#2BE471"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="143.18" y="494.015">P5</tspan></text>
+<path d="M388.668 357.66C403.097 357.66 414.793 345.305 414.793 330.064C414.793 314.822 403.097 302.467 388.668 302.467C374.24 302.467 362.543 314.822 362.543 330.064C362.543 345.305 374.24 357.66 388.668 357.66Z" fill="#2BE471"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="370.603" y="340.27">P5</tspan></text>
+<path d="M463.841 357.66C478.27 357.66 489.966 345.305 489.966 330.064C489.966 314.822 478.27 302.467 463.841 302.467C449.413 302.467 437.716 314.822 437.716 330.064C437.716 345.305 449.413 357.66 463.841 357.66Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="454.641" y="340.27">R</tspan></text>
+<path d="M313.495 437.045C327.924 437.045 339.62 424.69 339.62 409.448C339.62 394.207 327.924 381.852 313.495 381.852C299.067 381.852 287.37 394.207 287.37 409.448C287.37 424.69 299.067 437.045 313.495 437.045Z" fill="#E42E41"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="290.258" y="419.654">M3</tspan></text>
+<path d="M236.419 511.406C250.847 511.406 262.544 499.05 262.544 483.809C262.544 468.567 250.847 456.212 236.419 456.212C221.991 456.212 210.294 468.567 210.294 483.809C210.294 499.05 221.991 511.406 236.419 511.406Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="227.219" y="494.015">R</tspan></text>
+<path d="M86.0732 357.66C100.502 357.66 112.198 345.305 112.198 330.064C112.198 314.822 100.502 302.467 86.0732 302.467C71.6448 302.467 59.9482 314.822 59.9482 330.064C59.9482 345.305 71.6448 357.66 86.0732 357.66Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="76.8728" y="340.27">R</tspan></text>
+<path d="M532.125 1.45215H17.875C8.7623 1.45215 1.375 9.25564 1.375 18.8817V806.118C1.375 815.744 8.7623 823.547 17.875 823.547H532.125C541.238 823.547 548.625 815.744 548.625 806.118V18.8817C548.625 9.25564 541.238 1.45215 532.125 1.45215Z" stroke="#E5E7EB" stroke-width="2"></path>
+</g>
+<rect x="1" y="1" width="548" height="823" rx="32" stroke="#475569" stroke-width="2"></rect>
+<defs>
+<clipPath id="int-E-clip0_8332_3604">
+<rect width="550" height="825" rx="33" fill="white"></rect>
+</clipPath>
+</defs>
+</g></symbol>
+<!-- CAGED-INTERVALLES_D.svg -->
+<symbol id="int-D" viewBox="0 0 550 825"><g fill="none">
+<g clip-path="url(#int-D-clip0_8332_3039)">
+<path d="M533.5 0H16.5C7.3873 0 0 7.80349 0 17.4296V807.57C0 817.197 7.3873 825 16.5 825H533.5C542.613 825 550 817.197 550 807.57V17.4296C550 7.80349 542.613 0 533.5 0Z" fill="white"></path>
+<mask id="int-D-mask0_8332_3039" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="550" height="825">
+<path d="M533.5 0H16.5C7.3873 0 0 7.80349 0 17.4296V807.57C0 817.197 7.3873 825 16.5 825H533.5C542.613 825 550 817.197 550 807.57V17.4296C550 7.80349 542.613 0 533.5 0Z" fill="white"></path>
+</mask>
+<g mask="url(#int-D-mask0_8332_3039)">
+<path d="M550 0H0V130H550V0Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="52" font-weight="bold" letter-spacing="0em"><tspan x="50.2637" y="83.2734">CAGED - RÉ</tspan></text>
+</g>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="80" font-weight="bold" letter-spacing="0em"><tspan x="250.219" y="239.344">D</tspan></text>
+<path opacity="0.8" d="M85.9375 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M161.562 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M237.188 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M312.812 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M388.438 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M464.062 370.885V748.526" stroke="#475569"></path>
+<path d="M465.438 367.978H84.5625V373.787H465.438V367.978Z" fill="#475569"></path>
+<path opacity="0.6" d="M85.6406 748.63H463.766" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 446.411H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 521.939H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 597.468H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 672.996H464.062" stroke="#475569"></path>
+<path d="M237.371 357.66C251.8 357.66 263.496 345.305 263.496 330.064C263.496 314.822 251.8 302.467 237.371 302.467C222.943 302.467 211.246 314.822 211.246 330.064C211.246 345.305 222.943 357.66 237.371 357.66Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="228.171" y="340.27">R</tspan></text>
+<path d="M464.793 511.406C479.221 511.406 490.918 499.05 490.918 483.809C490.918 468.567 479.221 456.212 464.793 456.212C450.365 456.212 438.668 468.567 438.668 483.809C438.668 499.05 450.365 511.406 464.793 511.406Z" fill="#E42E41"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="441.556" y="494.015">M3</tspan></text>
+<path d="M388.668 587.776C403.096 587.776 414.793 575.42 414.793 560.179C414.793 544.938 403.096 532.582 388.668 532.582C374.24 532.582 362.543 544.938 362.543 560.179C362.543 575.42 374.24 587.776 388.668 587.776Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="379.468" y="570.385">R</tspan></text>
+<path d="M312.544 511.406C326.972 511.406 338.669 499.05 338.669 483.809C338.669 468.567 326.972 456.212 312.544 456.212C298.116 456.212 286.419 468.567 286.419 483.809C286.419 499.05 298.116 511.406 312.544 511.406Z" fill="#2BE471"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="294.478" y="494.015">P5</tspan></text>
+<path d="M79.0625 325.857L92.8125 340.382" stroke="#475569" stroke-width="2"></path>
+<path d="M155.104 325.579L168.854 340.104" stroke="#475569" stroke-width="2"></path>
+<path d="M92.8125 325.857L79.0625 340.382" stroke="#475569" stroke-width="2"></path>
+<path d="M168.854 325.579L155.104 340.104" stroke="#475569" stroke-width="2"></path>
+<path d="M532.125 1.45215H17.875C8.7623 1.45215 1.375 9.25564 1.375 18.8817V806.118C1.375 815.744 8.7623 823.547 17.875 823.547H532.125C541.238 823.547 548.625 815.744 548.625 806.118V18.8817C548.625 9.25564 541.238 1.45215 532.125 1.45215Z" stroke="#E5E7EB" stroke-width="2"></path>
+</g>
+<rect x="1" y="1" width="548" height="823" rx="32" stroke="#475569" stroke-width="2"></rect>
+<defs>
+<clipPath id="int-D-clip0_8332_3039">
+<rect width="550" height="825" rx="33" fill="white"></rect>
+</clipPath>
+</defs>
+</g></symbol>
+<!-- CAGED-NOTES_C.svg -->
+<symbol id="not-C" viewBox="0 0 550 825"><g fill="none">
+<g clip-path="url(#not-C-clip0_8332_2555)">
+<path d="M533.5 0H16.5C7.3873 0 0 7.80349 0 17.4296V807.57C0 817.197 7.3873 825 16.5 825H533.5C542.613 825 550 817.197 550 807.57V17.4296C550 7.80349 542.613 0 533.5 0Z" fill="white"></path>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="80" font-weight="bold" letter-spacing="0em"><tspan x="250.203" y="239.344">C</tspan></text>
+<path opacity="0.8" d="M85.9375 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M161.562 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M237.188 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M312.812 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M388.438 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M464.062 370.885V748.526" stroke="#475569"></path>
+<path d="M465.438 367.979H84.5625V373.788H465.438V367.979Z" fill="#475569"></path>
+<path opacity="0.6" d="M85.9375 446.41H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 521.939H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 597.467H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 672.996H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 748.523H464.062" stroke="#475569"></path>
+<path d="M237.371 512.41C251.799 512.41 263.496 500.055 263.496 484.814C263.496 469.572 251.799 457.217 237.371 457.217C222.942 457.217 211.246 469.572 211.246 484.814C211.246 500.055 222.942 512.41 237.371 512.41Z" fill="#E42E41"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="228.976" y="495.02">E</tspan></text>
+<path d="M464.793 357.66C479.221 357.66 490.918 345.305 490.918 330.064C490.918 314.822 479.221 302.467 464.793 302.467C450.364 302.467 438.668 314.822 438.668 330.064C438.668 345.305 450.364 357.66 464.793 357.66Z" fill="#E42E41"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="456.398" y="340.27">E</tspan></text>
+<path d="M388.668 436.039C403.097 436.039 414.793 423.684 414.793 408.443C414.793 393.201 403.097 380.846 388.668 380.846C374.24 380.846 362.543 393.201 362.543 408.443C362.543 423.684 374.24 436.039 388.668 436.039Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="378.421" y="418.65">C</tspan></text>
+<path d="M313.495 357.66C327.924 357.66 339.62 345.305 339.62 330.064C339.62 314.822 327.924 302.467 313.495 302.467C299.067 302.467 287.37 314.822 287.37 330.064C287.37 345.305 299.067 357.66 313.495 357.66Z" fill="#2BE471"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="303.533" y="340.27">G</tspan></text>
+<path d="M162.198 587.776C176.626 587.776 188.323 575.42 188.323 560.179C188.323 544.938 176.626 532.582 162.198 532.582C147.769 532.582 136.073 544.938 136.073 560.179C136.073 575.42 147.769 587.776 162.198 587.776Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="151.95" y="570.385">C</tspan></text>
+<path d="M79.0625 325.857L92.8125 340.382" stroke="#475569" stroke-width="2"></path>
+<path d="M92.8125 325.857L79.0625 340.382" stroke="#475569" stroke-width="2"></path>
+<path d="M550 0H0V130H550V0Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="52" font-weight="bold" letter-spacing="0em"><tspan x="50.2188" y="83.2734">CAGED - DO</tspan></text>
+</g>
+<rect x="1" y="1" width="548" height="823" rx="32" stroke="#475569" stroke-width="2"></rect>
+<defs>
+<clipPath id="not-C-clip0_8332_2555">
+<rect width="550" height="825" rx="33" fill="white"></rect>
+</clipPath>
+</defs>
+</g></symbol>
+<!-- CAGED-NOTES_A.svg -->
+<symbol id="not-A" viewBox="0 0 550 825"><g fill="none">
+<g clip-path="url(#not-A-clip0_8332_1911)">
+<path d="M550 0H0V130H550V0Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="52" font-weight="bold" letter-spacing="0em"><tspan x="50.1543" y="83.2734">CAGED - LA</tspan></text>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="80" font-weight="bold" letter-spacing="0em"><tspan x="248.867" y="239.344">A</tspan></text>
+<path opacity="0.8" d="M85.9375 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M161.562 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M237.188 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M312.812 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M388.438 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M464.062 370.885V748.526" stroke="#475569"></path>
+<path d="M465.438 367.979H84.5625V373.788H465.438V367.979Z" fill="#475569"></path>
+<path opacity="0.6" d="M85.9375 446.41H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 521.939H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 597.467H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 672.996H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 748.523H464.062" stroke="#475569"></path>
+<path d="M237.371 511.407C251.8 511.407 263.496 499.051 263.496 483.81C263.496 468.568 251.8 456.213 237.371 456.213C222.943 456.213 211.246 468.568 211.246 483.81C211.246 499.051 222.943 511.407 237.371 511.407Z" fill="#2BE471"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="228.976" y="494.016">E</tspan></text>
+<path d="M464.793 357.66C479.221 357.66 490.918 345.305 490.918 330.064C490.918 314.822 479.221 302.467 464.793 302.467C450.365 302.467 438.668 314.822 438.668 330.064C438.668 345.305 450.365 357.66 464.793 357.66Z" fill="#2BE471"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="456.398" y="340.27">E</tspan></text>
+<path d="M388.668 511.407C403.096 511.407 414.793 499.051 414.793 483.81C414.793 468.568 403.096 456.213 388.668 456.213C374.24 456.213 362.543 468.568 362.543 483.81C362.543 499.051 374.24 511.407 388.668 511.407Z" fill="#E42E41"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="366.936" y="494.016">C#</tspan></text>
+<path d="M312.544 511.407C326.972 511.407 338.669 499.051 338.669 483.81C338.669 468.568 326.972 456.213 312.544 456.213C298.116 456.213 286.419 468.568 286.419 483.81C286.419 499.051 298.116 511.407 312.544 511.407Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="302.281" y="494.016">A</tspan></text>
+<path d="M162.197 357.66C176.626 357.66 188.322 345.305 188.322 330.064C188.322 314.822 176.626 302.467 162.197 302.467C147.769 302.467 136.072 314.822 136.072 330.064C136.072 345.305 147.769 357.66 162.197 357.66Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="151.935" y="340.27">A</tspan></text>
+<path d="M79.0625 325.857L92.8125 340.382" stroke="#475569" stroke-width="2"></path>
+<path d="M92.8125 325.857L79.0625 340.382" stroke="#475569" stroke-width="2"></path>
+</g>
+<rect x="1" y="1" width="548" height="823" rx="32" stroke="#475569" stroke-width="2"></rect>
+<defs>
+<clipPath id="not-A-clip0_8332_1911">
+<rect width="550" height="825" rx="33" fill="white"></rect>
+</clipPath>
+</defs>
+</g></symbol>
+<!-- CAGED-NOTES_G.svg -->
+<symbol id="not-G" viewBox="0 0 550 825"><g fill="none">
+<g clip-path="url(#not-G-clip0_8332_1345)">
+<path d="M533.5 0H16.5C7.3873 0 0 7.80349 0 17.4296V807.57C0 817.197 7.3873 825 16.5 825H533.5C542.613 825 550 817.197 550 807.57V17.4296C550 7.80349 542.613 0 533.5 0Z" fill="white"></path>
+<path d="M550 0H0V130H550V0Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="52" font-weight="bold" letter-spacing="0em"><tspan x="50.4629" y="83.2734">CAGED - SOL</tspan></text>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="80" font-weight="bold" letter-spacing="0em"><tspan x="249.179" y="239.344">G</tspan></text>
+<path opacity="0.8" d="M85.9374 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M161.562 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M237.187 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M312.812 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M388.438 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M464.062 370.885V748.526" stroke="#475569"></path>
+<path d="M465.437 367.979H84.5624V373.788H465.437V367.979Z" fill="#475569"></path>
+<path opacity="0.6" d="M85.9374 446.41H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9374 521.939H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9374 597.467H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9374 672.996H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9374 748.523H464.062" stroke="#475569"></path>
+<path d="M237.371 357.66C251.799 357.66 263.496 345.305 263.496 330.064C263.496 314.822 251.799 302.467 237.371 302.467C222.942 302.467 211.246 314.822 211.246 330.064C211.246 345.305 222.942 357.66 237.371 357.66Z" fill="#2BE471"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="226.947" y="340.27">D</tspan></text>
+<path d="M464.793 587.776C479.221 587.776 490.918 575.42 490.918 560.179C490.918 544.938 479.221 532.582 464.793 532.582C450.364 532.582 438.668 544.938 438.668 560.179C438.668 575.42 450.364 587.776 464.793 587.776Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="454.831" y="570.385">G</tspan></text>
+<path d="M388.668 587.776C403.097 587.776 414.793 575.42 414.793 560.179C414.793 544.938 403.097 532.582 388.668 532.582C374.24 532.582 362.543 544.938 362.543 560.179C362.543 575.42 374.24 587.776 388.668 587.776Z" fill="#2BE471"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="378.245" y="570.385">D</tspan></text>
+<path d="M312.544 357.66C326.972 357.66 338.669 345.305 338.669 330.064C338.669 314.822 326.972 302.467 312.544 302.467C298.115 302.467 286.419 314.822 286.419 330.064C286.419 345.305 298.115 357.66 312.544 357.66Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="302.582" y="340.27">G</tspan></text>
+<path d="M162.198 512.41C176.626 512.41 188.323 500.055 188.323 484.814C188.323 469.572 176.626 457.217 162.198 457.217C147.769 457.217 136.073 469.572 136.073 484.814C136.073 500.055 147.769 512.41 162.198 512.41Z" fill="#E42E41"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="152.822" y="495.02">B</tspan></text>
+<path d="M86.0731 587.776C100.502 587.776 112.198 575.42 112.198 560.179C112.198 544.938 100.502 532.582 86.0731 532.582C71.6447 532.582 59.9481 544.938 59.9481 560.179C59.9481 575.42 71.6447 587.776 86.0731 587.776Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="76.111" y="570.385">G</tspan></text>
+</g>
+<rect x="1" y="1" width="548" height="823" rx="32" stroke="#475569" stroke-width="2"></rect>
+<defs>
+<clipPath id="not-G-clip0_8332_1345">
+<rect width="550" height="825" rx="33" fill="white"></rect>
+</clipPath>
+</defs>
+</g></symbol>
+<!-- CAGED-NOTES_E.svg -->
+<symbol id="not-E" viewBox="0 0 550 825"><g fill="none">
+<g clip-path="url(#not-E-clip0_8332_770)">
+<path d="M533.5 0H16.5C7.3873 0 0 7.80349 0 17.4296V807.57C0 817.197 7.3873 825 16.5 825H533.5C542.613 825 550 817.197 550 807.57V17.4296C550 7.80349 542.613 0 533.5 0Z" fill="white"></path>
+<path d="M550 0H0V130H550V0Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="52" font-weight="bold" letter-spacing="0em"><tspan x="50.0273" y="83.2734">CAGED - MI</tspan></text>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="80" font-weight="bold" letter-spacing="0em"><tspan x="253.279" y="239.344">E</tspan></text>
+<path opacity="0.8" d="M85.9375 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M161.562 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M237.188 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M312.812 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M388.438 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M464.062 370.885V748.526" stroke="#475569"></path>
+<path d="M465.438 367.979H84.5625V373.788H465.438V367.979Z" fill="#475569"></path>
+<path opacity="0.6" d="M85.9375 446.41H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 521.939H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 597.467H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 672.996H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 748.523H464.062" stroke="#475569"></path>
+<path d="M161.246 511.407C175.675 511.407 187.371 499.051 187.371 483.81C187.371 468.568 175.675 456.213 161.246 456.213C146.818 456.213 135.121 468.568 135.121 483.81C135.121 499.051 146.818 511.407 161.246 511.407Z" fill="#2BE471"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="151.87" y="494.016">B</tspan></text>
+<path d="M388.668 357.66C403.097 357.66 414.793 345.305 414.793 330.064C414.793 314.822 403.097 302.467 388.668 302.467C374.24 302.467 362.543 314.822 362.543 330.064C362.543 345.305 374.24 357.66 388.668 357.66Z" fill="#2BE471"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="379.292" y="340.27">B</tspan></text>
+<path d="M463.841 357.66C478.27 357.66 489.966 345.305 489.966 330.064C489.966 314.822 478.27 302.467 463.841 302.467C449.413 302.467 437.716 314.822 437.716 330.064C437.716 345.305 449.413 357.66 463.841 357.66Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="455.447" y="340.27">E</tspan></text>
+<path d="M313.495 437.045C327.924 437.045 339.62 424.69 339.62 409.448C339.62 394.207 327.924 381.852 313.495 381.852C299.067 381.852 287.37 394.207 287.37 409.448C287.37 424.69 299.067 437.045 313.495 437.045Z" fill="#E42E41"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="292.105" y="419.654">G#</tspan></text>
+<path d="M236.419 511.407C250.848 511.407 262.544 499.051 262.544 483.81C262.544 468.568 250.848 456.213 236.419 456.213C221.991 456.213 210.294 468.568 210.294 483.81C210.294 499.051 221.991 511.407 236.419 511.407Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="228.025" y="494.016">E</tspan></text>
+<path d="M86.073 357.66C100.501 357.66 112.198 345.305 112.198 330.064C112.198 314.822 100.501 302.467 86.073 302.467C71.6446 302.467 59.948 314.822 59.948 330.064C59.948 345.305 71.6446 357.66 86.073 357.66Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="77.6783" y="340.27">E</tspan></text>
+</g>
+<rect x="1" y="1" width="548" height="823" rx="32" stroke="#475569" stroke-width="2"></rect>
+<defs>
+<clipPath id="not-E-clip0_8332_770">
+<rect width="550" height="825" rx="33" fill="white"></rect>
+</clipPath>
+</defs>
+</g></symbol>
+<!-- CAGED-NOTES_D.svg -->
+<symbol id="not-D" viewBox="0 0 550 825"><g fill="none">
+<g clip-path="url(#not-D-clip0_8332_209)">
+<path d="M533.5 0H16.5C7.3873 0 0 7.80349 0 17.4296V807.57C0 817.197 7.3873 825 16.5 825H533.5C542.613 825 550 817.197 550 807.57V17.4296C550 7.80349 542.613 0 533.5 0Z" fill="white"></path>
+<path d="M550 0H0V130H550V0Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="52" font-weight="bold" letter-spacing="0em"><tspan x="50.2637" y="83.2734">CAGED - RÉ</tspan></text>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="80" font-weight="bold" letter-spacing="0em"><tspan x="250.219" y="239.344">D</tspan></text>
+<path opacity="0.8" d="M85.9375 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M161.562 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M237.188 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M312.812 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M388.438 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M464.062 370.885V748.526" stroke="#475569"></path>
+<path d="M465.438 367.979H84.5625V373.788H465.438V367.979Z" fill="#475569"></path>
+<path opacity="0.6" d="M85.9375 446.41H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 521.939H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 597.467H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 672.996H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 748.523H464.062" stroke="#475569"></path>
+<path d="M237.371 357.66C251.799 357.66 263.496 345.305 263.496 330.064C263.496 314.822 251.799 302.467 237.371 302.467C222.942 302.467 211.246 314.822 211.246 330.064C211.246 345.305 222.942 357.66 237.371 357.66Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="226.948" y="340.27">D</tspan></text>
+<path d="M464.793 511.407C479.221 511.407 490.918 499.051 490.918 483.81C490.918 468.568 479.221 456.213 464.793 456.213C450.365 456.213 438.668 468.568 438.668 483.81C438.668 499.051 450.365 511.407 464.793 511.407Z" fill="#E42E41"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="445.283" y="494.016">F#</tspan></text>
+<path d="M388.668 587.776C403.097 587.776 414.793 575.42 414.793 560.179C414.793 544.938 403.097 532.582 388.668 532.582C374.24 532.582 362.543 544.938 362.543 560.179C362.543 575.42 374.24 587.776 388.668 587.776Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="378.245" y="570.385">D</tspan></text>
+<path d="M312.543 511.407C326.972 511.407 338.668 499.051 338.668 483.81C338.668 468.568 326.972 456.213 312.543 456.213C298.115 456.213 286.418 468.568 286.418 483.81C286.418 499.051 298.115 511.407 312.543 511.407Z" fill="#2BE471"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="302.282" y="494.016">A</tspan></text>
+<path d="M79.0625 325.857L92.8125 340.382" stroke="#475569" stroke-width="2"></path>
+<path d="M155.104 325.578L168.854 340.103" stroke="#475569" stroke-width="2"></path>
+<path d="M92.8125 325.857L79.0625 340.382" stroke="#475569" stroke-width="2"></path>
+<path d="M168.854 325.578L155.104 340.103" stroke="#475569" stroke-width="2"></path>
+</g>
+<rect x="1" y="1" width="548" height="823" rx="32" stroke="#475569" stroke-width="2"></rect>
+<defs>
+<clipPath id="not-D-clip0_8332_209">
+<rect width="550" height="825" rx="33" fill="white"></rect>
+</clipPath>
+</defs>
+</g></symbol>
+<!-- RYTHME_TRIOLET.svg -->
+<symbol id="deck-1" viewBox="0 0 554 829"><g fill="none">
+<g clip-path="url(#deck-1-clip0_6492_3840)">
+<rect x="2" y="2" width="550" height="825" rx="33" fill="white"></rect>
+<path d="M534.162 2H19.8378C9.98627 2 2 9.91497 2 19.6786V809.321C2 819.085 9.98627 827 19.8378 827H534.162C544.014 827 552 819.085 552 809.321V19.6786C552 9.91497 544.014 2 534.162 2Z" fill="white"></path>
+<path d="M552 2H2V105.125H552V2Z" fill="#8B5CF6"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="52" font-weight="bold" letter-spacing="0em"><tspan x="35" y="72.2734">RYTHME</tspan></text>
+<text fill="#1A1A1A" style="white-space: pre" xml:space="preserve" font-family="Calistoga" font-size="36" letter-spacing="0em"><tspan x="35" y="159.1">Triolet</tspan></text>
+<path d="M85 181H35V187H85V181Z" fill="#8B5CF6"></path>
+<path d="M277.001 539.723C350.887 539.723 410.784 480.361 410.784 407.134C410.784 333.907 350.887 274.544 277.001 274.544C203.114 274.544 143.217 333.907 143.217 407.134C143.217 480.361 203.114 539.723 277.001 539.723Z" fill="url(#deck-1-paint0_radial_6492_3840)"></path>
+<path d="M490.82 260H63.1801C57.0055 260 52 264.62 52 270.32V507.68C52 513.38 57.0055 518 63.1801 518H490.82C496.995 518 502 513.38 502 507.68V270.32C502 264.62 496.995 260 490.82 260Z" fill="#8B5CF6" fill-opacity="0.1"></path>
+<path d="M386 333H385.924H382.9H206.879V333.002H206.785V416.841C205.639 415.624 204.12 414.653 202.446 414.035C200.085 413.113 197.484 412.727 194.895 412.692C189.695 412.64 184.544 414.126 180.14 416.532C175.729 418.947 172.085 422.539 169.998 426.699C167.95 430.756 166.964 435.646 169.573 439.519C172.233 443.363 177.654 444.864 182.675 444.99C187.819 445.131 193.014 443.769 197.42 441.368C201.804 438.951 205.595 435.522 207.84 431.364C208.954 429.302 209.699 427.072 209.849 424.803C209.873 424.539 209.839 424.276 209.839 424.007L209.883 424.103V350.646H294.841V416.841C293.695 415.624 292.176 414.653 290.502 414.035C288.141 413.113 285.54 412.727 282.951 412.692C277.751 412.64 272.6 414.126 268.196 416.532C263.785 418.947 260.141 422.539 258.054 426.699C256.006 430.756 255.02 435.646 257.629 439.519C260.289 443.363 265.71 444.864 270.731 444.99C275.875 445.131 281.07 443.769 285.476 441.368C289.86 438.951 293.651 435.522 295.896 431.364C297.01 429.302 297.755 427.072 297.905 424.803C297.929 424.539 297.895 424.276 297.895 424.007L297.939 424.103V350.646H382.897V416.841C381.751 415.624 380.232 414.653 378.557 414.035C376.197 413.113 373.596 412.727 371.007 412.69C365.807 412.638 360.656 414.126 356.252 416.532C351.841 418.947 348.197 422.539 346.11 426.699C344.062 430.756 343.076 435.646 345.685 439.519C348.345 443.363 353.766 444.861 358.787 444.99C363.931 445.131 369.126 443.769 373.532 441.368C377.916 438.951 381.707 435.522 383.952 431.364C385.066 429.302 385.811 427.072 385.961 424.803C385.985 424.539 385.951 424.274 385.951 424.007L385.993 424.103V333H386Z" fill="#8B5CF6"></path>
+<text fill="#1F2937" style="white-space: pre" xml:space="preserve" font-family="Calisto MT" font-size="29" letter-spacing="0em"><tspan x="35" y="639.582">Joue 3 notes par temps et pense &#39;1-2-3, </tspan><tspan x="35" y="672.582">1-2-3&#39; en continu . Introduis le ternaire </tspan><tspan x="35" y="705.582">au monde binaire.</tspan></text>
+</g>
+<rect x="1" y="1" width="552" height="827" rx="34" stroke="#8B5CF6" stroke-width="2"></rect>
+<defs>
+<radialGradient id="deck-1-paint0_radial_6492_3840" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(13521.6 13533.5) scale(13378.4 13258.9)">
+<stop stop-color="#CC1B1B" stop-opacity="0.06"></stop>
+<stop offset="1" stop-color="#CC1B1B" stop-opacity="0"></stop>
+</radialGradient>
+<clipPath id="deck-1-clip0_6492_3840">
+<rect x="2" y="2" width="550" height="825" rx="33" fill="white"></rect>
+</clipPath>
+</defs>
+</g></symbol>
+<!-- CAGED-INTERVALLES_Cmaj7.svg -->
+<symbol id="deck-2" viewBox="0 0 550 825"><g fill="none">
+<g clip-path="url(#deck-2-clip0_8332_5552)">
+<path d="M533.5 0H16.5C7.3873 0 0 7.80349 0 17.4296V807.57C0 817.197 7.3873 825 16.5 825H533.5C542.613 825 550 817.197 550 807.57V17.4296C550 7.80349 542.613 0 533.5 0Z" fill="white"></path>
+<path d="M550 0H0V130H550V0Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="52" font-weight="bold" letter-spacing="0em"><tspan x="50.2188" y="83.2734">CAGED - DO</tspan></text>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="80" font-weight="bold" letter-spacing="0em"><tspan x="162.007" y="239.344">Cmaj7</tspan></text>
+<path opacity="0.8" d="M85.9375 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M161.562 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M237.188 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M312.812 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M388.438 370.885V748.526" stroke="#475569"></path>
+<path opacity="0.8" d="M464.062 370.885V748.526" stroke="#475569"></path>
+<path d="M465.438 367.978H84.5625V373.787H465.438V367.978Z" fill="#475569"></path>
+<path opacity="0.6" d="M85.9375 446.411H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 521.939H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 597.468H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 672.996H464.062" stroke="#475569"></path>
+<path opacity="0.6" d="M85.9375 748.524H464.062" stroke="#475569"></path>
+<path d="M237.371 512.41C251.799 512.41 263.496 500.055 263.496 484.814C263.496 469.572 251.799 457.217 237.371 457.217C222.942 457.217 211.246 469.572 211.246 484.814C211.246 500.055 222.942 512.41 237.371 512.41Z" fill="#E42E41"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="214.133" y="495.02">M3</tspan></text>
+<path d="M464.793 357.66C479.221 357.66 490.918 345.305 490.918 330.064C490.918 314.822 479.221 302.467 464.793 302.467C450.364 302.467 438.668 314.822 438.668 330.064C438.668 345.305 450.364 357.66 464.793 357.66Z" fill="#E42E41"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="441.555" y="340.27">M3</tspan></text>
+<path d="M388.668 357.66C403.097 357.66 414.793 345.305 414.793 330.064C414.793 314.822 403.097 302.467 388.668 302.467C374.24 302.467 362.543 314.822 362.543 330.064C362.543 345.305 374.24 357.66 388.668 357.66Z" fill="#33ABE6"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="365.431" y="340.27">M7</tspan></text>
+<path d="M313.495 357.66C327.924 357.66 339.62 345.305 339.62 330.064C339.62 314.822 327.924 302.467 313.495 302.467C299.067 302.467 287.37 314.822 287.37 330.064C287.37 345.305 299.067 357.66 313.495 357.66Z" fill="#2BE471"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="295.429" y="340.27">P5</tspan></text>
+<path d="M162.198 587.776C176.626 587.776 188.323 575.42 188.323 560.179C188.323 544.938 176.626 532.582 162.198 532.582C147.769 532.582 136.073 544.938 136.073 560.179C136.073 575.42 147.769 587.776 162.198 587.776Z" fill="#475569"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="30" font-weight="bold" letter-spacing="0em"><tspan x="152.997" y="570.385">R</tspan></text>
+<path d="M79.0625 325.857L92.8125 340.382" stroke="#475569" stroke-width="2"></path>
+<path d="M92.8125 325.857L79.0625 340.382" stroke="#475569" stroke-width="2"></path>
+</g>
+<rect x="1" y="1" width="548" height="823" rx="32" stroke="#475569" stroke-width="2"></rect>
+<defs>
+<clipPath id="deck-2-clip0_8332_5552">
+<rect width="550" height="825" rx="33" fill="white"></rect>
+</clipPath>
+</defs>
+</g></symbol>
+<!-- CONTRAINTE_PREMIER-JET-FINAL.svg -->
+<symbol id="deck-3" viewBox="0 0 554 829"><g fill="none">
+<g clip-path="url(#deck-3-clip0_6488_146)">
+<path d="M534.162 2H19.8378C9.98627 2 2 9.91497 2 19.6786V809.321C2 819.085 9.98627 827 19.8378 827H534.162C544.014 827 552 819.085 552 809.321V19.6786C552 9.91497 544.014 2 534.162 2Z" fill="white"></path>
+<path d="M552 2H2V105.125H552V2Z" fill="#10B981"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Roboto Flex" font-size="52" font-weight="bold" letter-spacing="0em"><tspan x="35" y="72.2734">CONTRAINTE</tspan></text>
+<text fill="#1A1A1A" style="white-space: pre" xml:space="preserve" font-family="Calistoga" font-size="36" letter-spacing="0em"><tspan x="35" y="159.1">Premier jet final</tspan></text>
+<path d="M85 181H35V187H85V181Z" fill="#10B981"></path>
+<path d="M277.001 539.723C350.887 539.723 410.784 480.361 410.784 407.134C410.784 333.907 350.887 274.545 277.001 274.545C203.114 274.545 143.217 333.907 143.217 407.134C143.217 480.361 203.114 539.723 277.001 539.723Z" fill="url(#deck-3-paint0_radial_6488_146)"></path>
+<path d="M490.82 260H63.1801C57.0055 260 52 264.62 52 270.32V507.68C52 513.38 57.0055 518 63.1801 518H490.82C496.995 518 502 513.38 502 507.68V270.32C502 264.62 496.995 260 490.82 260Z" fill="#10B981" fill-opacity="0.1"></path>
+<text fill="#1F2937" style="white-space: pre" xml:space="preserve" font-family="Calisto MT" font-size="29" letter-spacing="0em"><tspan x="35" y="639.582">Interdiction de revenir en arrière. </tspan><tspan x="35" y="672.582">Enregistre ou joue comme si c&#39;était le </tspan><tspan x="35" y="705.582">live de ta vie. Ici l&#39;imperfection est de </tspan><tspan x="35" y="738.582">mise.</tspan></text>
+<path d="M277.25 379.5C300.032 379.5 318.5 361.032 318.5 338.25C318.5 315.468 300.032 297 277.25 297C254.468 297 236 315.468 236 338.25C236 361.032 254.468 379.5 277.25 379.5Z" fill="#10B981"></path>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Calistoga" font-size="40" letter-spacing="0em"><tspan x="257.43" y="352">v1</tspan></text>
+<text fill="#10B981" style="white-space: pre" xml:space="preserve" font-family="Calisto MT" font-size="23" font-weight="bold" letter-spacing="0em"><tspan x="226.148" y="471.469">NO EDIT</tspan></text>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M255.562 393.854V387.12C255.562 374.904 265.384 365 277.5 365C289.616 365 299.438 374.904 299.438 387.12V393.854C303.061 394.127 305.42 394.815 307.144 396.554C310 399.434 310 404.068 310 413.337C310 422.606 310 427.241 307.144 430.12C304.288 433 299.692 433 290.5 433H264.5C255.308 433 250.711 433 247.856 430.12C245 427.241 245 422.606 245 413.337C245 404.068 245 399.434 247.856 396.554C249.58 394.815 251.94 394.127 255.562 393.854ZM260.438 387.12C260.438 377.619 268.077 369.916 277.5 369.916C286.923 369.916 294.562 377.619 294.562 387.12V393.686C293.318 393.675 291.967 393.675 290.5 393.675H264.5C263.033 393.675 261.682 393.675 260.438 393.686V387.12ZM284 413.337C284 416.957 281.09 419.892 277.5 419.892C273.91 419.892 271 416.957 271 413.337C271 409.717 273.91 406.783 277.5 406.783C281.09 406.783 284 409.717 284 413.337Z" fill="#10B981"></path>
+</g>
+<rect x="1" y="1" width="552" height="827" rx="34" stroke="#10B981" stroke-width="2"></rect>
+<defs>
+<radialGradient id="deck-3-paint0_radial_6488_146" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(13521.6 13533.5) scale(13378.4 13258.9)">
+<stop stop-color="#CC1B1B" stop-opacity="0.06"></stop>
+<stop offset="1" stop-color="#CC1B1B" stop-opacity="0"></stop>
+</radialGradient>
+<clipPath id="deck-3-clip0_6488_146">
+<rect x="2" y="2" width="550" height="825" rx="33" fill="white"></rect>
+</clipPath>
+</defs>
+</g></symbol>
+</svg>
+<!-- sprite:fin -->
+
+<!-- ============ 1. COUVERTURE ============ -->
+<section class="page cover">
+  <div class="top">
+    <a class="logo" href="https://www.guitarflow.fr/">Guitar Flow<span class="logo__sq"></span></a>
+    <span class="top__label">Système CAGED · à imprimer</span>
+  </div>
+  <div class="cover__body">
+    <div class="eyebrow">Les cartes CAGED du deck, à plat</div>
+    <h1>Les 5 formes <em>CAGED</em></h1>
+    <p class="cover__lede">Do, La, Sol, Mi, Ré. Les cinq accords ouverts que tu connais déjà. Déplacés sur le manche, ils le couvrent en entier.</p>
+    <ul class="cover__list">
+      <li>Le principe, en une page</li>
+      <li>Les 5 formes, en intervalles et en notes</li>
+      <li>Le même Do à cinq endroits</li>
+      <li>3 exercices, guitare en main</li>
+    </ul>
+  </div>
+  <div class="fan" aria-hidden="true">
+    <span class="card"><svg viewBox="0 0 550 825"><use href="#int-C"/></svg></span>
+    <span class="card"><svg viewBox="0 0 550 825"><use href="#int-A"/></svg></span>
+    <span class="card"><svg viewBox="0 0 550 825"><use href="#int-G"/></svg></span>
+    <span class="card"><svg viewBox="0 0 550 825"><use href="#int-E"/></svg></span>
+    <span class="card"><svg viewBox="0 0 550 825"><use href="#int-D"/></svg></span>
+  </div>
+  <div class="foot"><span>Les 5 formes CAGED · Guitar Flow</span><a href="https://www.guitarflow.fr/">www.guitarflow.fr</a></div>
+</section>
+
+<!-- ============ 2. LE PRINCIPE ============ -->
+<section class="page">
+  <div class="top">
+    <a class="logo" href="https://www.guitarflow.fr/">Guitar Flow<span class="logo__sq"></span></a>
+    <span class="top__label">01 · Le principe</span>
+  </div>
+  <div class="eyebrow">Le principe</div>
+  <h2>Cinq formes d'accord, tout le manche.</h2>
+  <div class="intro">
+    <div>
+      <p><strong>C-A-G-E-D, ce sont les cinq accords majeurs ouverts&nbsp;:</strong> Do (C), La (A), Sol (G), Mi (E), Ré (D). Tu les joues déjà en bas du manche.</p>
+      <p>Chaque forme est un moule. Fais-la glisser vers les aigus&nbsp;: les doigts gardent le même dessin, l'accord change de nom. Monte la forme de La de 3&nbsp;cases et tu joues un Do.</p>
+      <p>Ce qui ne bouge pas quand tu déplaces une forme, ce sont ses intervalles. C'est pour ça que le recto des cinq cartes majeures n'affiche que trois signes&nbsp;: R, M3, P5.</p>
+    </div>
+    <ul class="legend">
+      <li><span class="chip chip--r">R</span><p><strong>Fondamentale (root)</strong>La note qui donne son nom à l'accord. Ton ancre&nbsp;: repère-la et tu sais où tu es.</p></li>
+      <li><span class="chip chip--m3">M3</span><p><strong>Tierce majeure</strong>Ce qui rend l'accord majeur. La tierce mineure (b3) est une case plus bas&nbsp;: compare les cartes Mi et Mi mineur du deck.</p></li>
+      <li><span class="chip chip--p5">P5</span><p><strong>Quinte juste</strong>Elle épaissit l'accord. Elle reste à la même place dans l'accord majeur et dans le mineur.</p></li>
+    </ul>
+  </div>
+
+  <div class="howto">
+    <div>
+      <h3>Lire une carte</h3>
+      <div class="notes-fr">C = Do · D = Ré · E = Mi<br>F = Fa · G = Sol · A = La<br>B = Si · # = dièse</div>
+    </div>
+    <ul>
+      <li>Les six cordes sont verticales&nbsp;: la plus grave (corde 6, Mi grave) à gauche, la plus aiguë (corde 1) à droite.</li>
+      <li>Le trait épais en haut, c'est le sillet. Les lignes horizontales sont les frettes.</li>
+      <li>Un rond au-dessus du sillet&nbsp;: corde à vide. Une croix&nbsp;: corde que tu ne joues pas.</li>
+      <li>Recto&nbsp;: les intervalles. Verso&nbsp;: le nom des notes, en notation anglaise.</li>
+    </ul>
+  </div>
+
+  <div class="order">
+    <div class="order__seq">C<span>→</span>A<span>→</span>G<span>→</span>E<span>→</span>D</div>
+    <p>C'est l'ordre dans lequel les formes s'enchaînent quand tu montes sur le manche, avant de revenir à C une octave plus haut. Deux formes voisines partagent toujours une fondamentale. Page&nbsp;8&nbsp;: le même Do à cinq endroits.</p>
+  </div>
+  <div class="foot"><span>Les 5 formes CAGED · Guitar Flow</span><span>2 / 10</span></div>
+</section>
+
+<!-- ============ 3. FORME C ============ -->
+<section class="page">
+  <div class="top">
+    <a class="logo" href="https://www.guitarflow.fr/">Guitar Flow<span class="logo__sq"></span></a>
+    <span class="top__label">02 · Les 5 formes</span>
+  </div>
+  <div class="form-head">
+    <div class="form-head__letter">C</div>
+    <div>
+      <div class="eyebrow">Forme 1 / 5</div>
+      <h2>La forme de Do</h2>
+      <p>Deux fondamentales, une seule corde à couper. La première des cinq.</p>
+    </div>
+  </div>
+  <div class="form-main">
+    <figure style="margin:0"><span class="card"><svg viewBox="0 0 550 825" role="img" aria-label="Carte CAGED Do, recto : intervalles"><use href="#int-C"/></svg></span><figcaption class="card-cap">Recto · intervalles</figcaption></figure>
+    <figure style="margin:0"><span class="card"><svg viewBox="0 0 550 825" role="img" aria-label="Carte CAGED Do, verso : notes"><use href="#not-C"/></svg></span><figcaption class="card-cap">Verso · notes</figcaption></figure>
+    <div class="facts">
+      <div><div class="fact__label">Fondamentales</div><div class="fact__value">2</div><div class="fact__sub">cordes 5 et 2</div></div>
+      <div><div class="fact__label">Ancre</div><div class="fact__value">Corde 5</div><div class="fact__sub">la fondamentale la plus grave</div></div>
+      <div><div class="fact__label">Cases</div><div class="fact__value">0 à 3</div><div class="fact__sub">en Do, à vide</div></div>
+    </div>
+  </div>
+  <table class="strings">
+    <thead><tr><th></th><th>6<small>Mi grave</small></th><th>5<small>La</small></th><th>4<small>Ré</small></th><th>3<small>Sol</small></th><th>2<small>Si</small></th><th>1<small>Mi aigu</small></th></tr></thead>
+    <tbody>
+      <tr><th>Case</th><td class="muted">×</td><td>3</td><td>2</td><td>à vide</td><td>1</td><td>à vide</td></tr>
+      <tr><th>Intervalle</th><td class="muted">—</td><td><span class="chip chip--r">R</span></td><td><span class="chip chip--m3">M3</span></td><td><span class="chip chip--p5">P5</span></td><td><span class="chip chip--r">R</span></td><td><span class="chip chip--m3">M3</span></td></tr>
+      <tr><th>Note</th><td class="muted">—</td><td class="note"><b>C</b> <span>Do</span></td><td class="note"><b>E</b> <span>Mi</span></td><td class="note"><b>G</b> <span>Sol</span></td><td class="note"><b>C</b> <span>Do</span></td><td class="note"><b>E</b> <span>Mi</span></td></tr>
+    </tbody>
+  </table>
+  <div class="form-notes">
+    <div>
+      <h3>Pour la déplacer</h3>
+      <p>Les cordes à vide deviennent des cases&nbsp;: ton index les remplace. En entier, elle est raide à tenir. Commence par les cordes 5 à 2&nbsp;: fondamentale, tierce, quinte, fondamentale.</p>
+    </div>
+    <div>
+      <h3>Sur le manche</h3>
+      <p>Juste au-dessus vient la forme de La. Elles partagent la fondamentale de la corde 5. Pour un Do&nbsp;: corde 5, case 3.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Les 5 formes CAGED · Guitar Flow</span><span>3 / 10</span></div>
+</section>
+
+<!-- ============ 4. FORME A ============ -->
+<section class="page">
+  <div class="top">
+    <a class="logo" href="https://www.guitarflow.fr/">Guitar Flow<span class="logo__sq"></span></a>
+    <span class="top__label">02 · Les 5 formes</span>
+  </div>
+  <div class="form-head">
+    <div class="form-head__letter">A</div>
+    <div>
+      <div class="eyebrow">Forme 2 / 5</div>
+      <h2>La forme de La</h2>
+      <p>Trois notes alignées sur la même case, la fondamentale sur la corde 5.</p>
+    </div>
+  </div>
+  <div class="form-main">
+    <figure style="margin:0"><span class="card"><svg viewBox="0 0 550 825" role="img" aria-label="Carte CAGED La, recto : intervalles"><use href="#int-A"/></svg></span><figcaption class="card-cap">Recto · intervalles</figcaption></figure>
+    <figure style="margin:0"><span class="card"><svg viewBox="0 0 550 825" role="img" aria-label="Carte CAGED La, verso : notes"><use href="#not-A"/></svg></span><figcaption class="card-cap">Verso · notes</figcaption></figure>
+    <div class="facts">
+      <div><div class="fact__label">Fondamentales</div><div class="fact__value">2</div><div class="fact__sub">cordes 5 et 3</div></div>
+      <div><div class="fact__label">Ancre</div><div class="fact__value">Corde 5</div><div class="fact__sub">la fondamentale la plus grave</div></div>
+      <div><div class="fact__label">Cases</div><div class="fact__value">0 à 2</div><div class="fact__sub">en La, à vide</div></div>
+    </div>
+  </div>
+  <table class="strings">
+    <thead><tr><th></th><th>6<small>Mi grave</small></th><th>5<small>La</small></th><th>4<small>Ré</small></th><th>3<small>Sol</small></th><th>2<small>Si</small></th><th>1<small>Mi aigu</small></th></tr></thead>
+    <tbody>
+      <tr><th>Case</th><td class="muted">×</td><td>à vide</td><td>2</td><td>2</td><td>2</td><td>à vide</td></tr>
+      <tr><th>Intervalle</th><td class="muted">—</td><td><span class="chip chip--r">R</span></td><td><span class="chip chip--p5">P5</span></td><td><span class="chip chip--r">R</span></td><td><span class="chip chip--m3">M3</span></td><td><span class="chip chip--p5">P5</span></td></tr>
+      <tr><th>Note</th><td class="muted">—</td><td class="note"><b>A</b> <span>La</span></td><td class="note"><b>E</b> <span>Mi</span></td><td class="note"><b>A</b> <span>La</span></td><td class="note"><b>C#</b> <span>Do#</span></td><td class="note"><b>E</b> <span>Mi</span></td></tr>
+    </tbody>
+  </table>
+  <div class="form-notes">
+    <div>
+      <h3>Pour la déplacer</h3>
+      <p>Ton index barre les cordes 5 à 1 à la place du sillet. Version courte&nbsp;: les cordes 4 à 2, sur la même case (quinte, fondamentale, tierce).</p>
+    </div>
+    <div>
+      <h3>Sur le manche</h3>
+      <p>Au-dessous, la forme de Do. Au-dessus, la forme de Sol, qui partage la fondamentale de la corde 3. Pour un Do&nbsp;: corde 3, case 5.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Les 5 formes CAGED · Guitar Flow</span><span>4 / 10</span></div>
+</section>
+
+<!-- ============ 5. FORME G ============ -->
+<section class="page">
+  <div class="top">
+    <a class="logo" href="https://www.guitarflow.fr/">Guitar Flow<span class="logo__sq"></span></a>
+    <span class="top__label">02 · Les 5 formes</span>
+  </div>
+  <div class="form-head">
+    <div class="form-head__letter">G</div>
+    <div>
+      <div class="eyebrow">Forme 3 / 5</div>
+      <h2>La forme de Sol</h2>
+      <p>Trois fondamentales, les six cordes jouées.</p>
+    </div>
+  </div>
+  <div class="form-main">
+    <figure style="margin:0"><span class="card"><svg viewBox="0 0 550 825" role="img" aria-label="Carte CAGED Sol, recto : intervalles"><use href="#int-G"/></svg></span><figcaption class="card-cap">Recto · intervalles</figcaption></figure>
+    <figure style="margin:0"><span class="card"><svg viewBox="0 0 550 825" role="img" aria-label="Carte CAGED Sol, verso : notes"><use href="#not-G"/></svg></span><figcaption class="card-cap">Verso · notes</figcaption></figure>
+    <div class="facts">
+      <div><div class="fact__label">Fondamentales</div><div class="fact__value">3</div><div class="fact__sub">cordes 6, 3 et 1</div></div>
+      <div><div class="fact__label">Ancre</div><div class="fact__value">Corde 6</div><div class="fact__sub">la fondamentale la plus grave</div></div>
+      <div><div class="fact__label">Cases</div><div class="fact__value">0 à 3</div><div class="fact__sub">en Sol, à vide</div></div>
+    </div>
+  </div>
+  <table class="strings">
+    <thead><tr><th></th><th>6<small>Mi grave</small></th><th>5<small>La</small></th><th>4<small>Ré</small></th><th>3<small>Sol</small></th><th>2<small>Si</small></th><th>1<small>Mi aigu</small></th></tr></thead>
+    <tbody>
+      <tr><th>Case</th><td>3</td><td>2</td><td>à vide</td><td>à vide</td><td>3</td><td>3</td></tr>
+      <tr><th>Intervalle</th><td><span class="chip chip--r">R</span></td><td><span class="chip chip--m3">M3</span></td><td><span class="chip chip--p5">P5</span></td><td><span class="chip chip--r">R</span></td><td><span class="chip chip--p5">P5</span></td><td><span class="chip chip--r">R</span></td></tr>
+      <tr><th>Note</th><td class="note"><b>G</b> <span>Sol</span></td><td class="note"><b>B</b> <span>Si</span></td><td class="note"><b>D</b> <span>Ré</span></td><td class="note"><b>G</b> <span>Sol</span></td><td class="note"><b>D</b> <span>Ré</span></td><td class="note"><b>G</b> <span>Sol</span></td></tr>
+    </tbody>
+  </table>
+  <div class="form-notes">
+    <div>
+      <h3>Pour la déplacer</h3>
+      <p>Déplacée, elle s'étale sur quatre cases. Version courte&nbsp;: les cordes 5 à 3 (tierce, quinte, fondamentale). Sur la carte, la corde 2 est à la case 3&nbsp;: elle joue la quinte, pas la tierce.</p>
+    </div>
+    <div>
+      <h3>Sur le manche</h3>
+      <p>Elle partage la fondamentale de la corde 3 avec la forme de La, et celles des cordes 6 et 1 avec la forme de Mi. Pour un Do&nbsp;: case 8 sur les cordes 6 et 1.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Les 5 formes CAGED · Guitar Flow</span><span>5 / 10</span></div>
+</section>
+
+<!-- ============ 6. FORME E ============ -->
+<section class="page">
+  <div class="top">
+    <a class="logo" href="https://www.guitarflow.fr/">Guitar Flow<span class="logo__sq"></span></a>
+    <span class="top__label">02 · Les 5 formes</span>
+  </div>
+  <div class="form-head">
+    <div class="form-head__letter">E</div>
+    <div>
+      <div class="eyebrow">Forme 4 / 5</div>
+      <h2>La forme de Mi</h2>
+      <p>Tu la connais déjà&nbsp;: montée d'une case, c'est le barré de Fa.</p>
+    </div>
+  </div>
+  <div class="form-main">
+    <figure style="margin:0"><span class="card"><svg viewBox="0 0 550 825" role="img" aria-label="Carte CAGED Mi, recto : intervalles"><use href="#int-E"/></svg></span><figcaption class="card-cap">Recto · intervalles</figcaption></figure>
+    <figure style="margin:0"><span class="card"><svg viewBox="0 0 550 825" role="img" aria-label="Carte CAGED Mi, verso : notes"><use href="#not-E"/></svg></span><figcaption class="card-cap">Verso · notes</figcaption></figure>
+    <div class="facts">
+      <div><div class="fact__label">Fondamentales</div><div class="fact__value">3</div><div class="fact__sub">cordes 6, 4 et 1</div></div>
+      <div><div class="fact__label">Ancre</div><div class="fact__value">Corde 6</div><div class="fact__sub">la fondamentale la plus grave</div></div>
+      <div><div class="fact__label">Cases</div><div class="fact__value">0 à 2</div><div class="fact__sub">en Mi, à vide</div></div>
+    </div>
+  </div>
+  <table class="strings">
+    <thead><tr><th></th><th>6<small>Mi grave</small></th><th>5<small>La</small></th><th>4<small>Ré</small></th><th>3<small>Sol</small></th><th>2<small>Si</small></th><th>1<small>Mi aigu</small></th></tr></thead>
+    <tbody>
+      <tr><th>Case</th><td>à vide</td><td>2</td><td>2</td><td>1</td><td>à vide</td><td>à vide</td></tr>
+      <tr><th>Intervalle</th><td><span class="chip chip--r">R</span></td><td><span class="chip chip--p5">P5</span></td><td><span class="chip chip--r">R</span></td><td><span class="chip chip--m3">M3</span></td><td><span class="chip chip--p5">P5</span></td><td><span class="chip chip--r">R</span></td></tr>
+      <tr><th>Note</th><td class="note"><b>E</b> <span>Mi</span></td><td class="note"><b>B</b> <span>Si</span></td><td class="note"><b>E</b> <span>Mi</span></td><td class="note"><b>G#</b> <span>Sol#</span></td><td class="note"><b>B</b> <span>Si</span></td><td class="note"><b>E</b> <span>Mi</span></td></tr>
+    </tbody>
+  </table>
+  <div class="form-notes">
+    <div>
+      <h3>Pour la déplacer</h3>
+      <p>Ton index barre les six cordes à la place du sillet. Version courte&nbsp;: les cordes 4 à 1 (fondamentale, tierce, quinte, fondamentale).</p>
+    </div>
+    <div>
+      <h3>Sur le manche</h3>
+      <p>Elle partage les fondamentales des cordes 6 et 1 avec la forme de Sol, et celle de la corde 4 avec la forme de Ré. Pour un Do&nbsp;: corde 4, case 10.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Les 5 formes CAGED · Guitar Flow</span><span>6 / 10</span></div>
+</section>
+
+<!-- ============ 7. FORME D ============ -->
+<section class="page">
+  <div class="top">
+    <a class="logo" href="https://www.guitarflow.fr/">Guitar Flow<span class="logo__sq"></span></a>
+    <span class="top__label">02 · Les 5 formes</span>
+  </div>
+  <div class="form-head">
+    <div class="form-head__letter">D</div>
+    <div>
+      <div class="eyebrow">Forme 5 / 5</div>
+      <h2>La forme de Ré</h2>
+      <p>Quatre cordes seulement. Celle qui se déplace sans barré.</p>
+    </div>
+  </div>
+  <div class="form-main">
+    <figure style="margin:0"><span class="card"><svg viewBox="0 0 550 825" role="img" aria-label="Carte CAGED Ré, recto : intervalles"><use href="#int-D"/></svg></span><figcaption class="card-cap">Recto · intervalles</figcaption></figure>
+    <figure style="margin:0"><span class="card"><svg viewBox="0 0 550 825" role="img" aria-label="Carte CAGED Ré, verso : notes"><use href="#not-D"/></svg></span><figcaption class="card-cap">Verso · notes</figcaption></figure>
+    <div class="facts">
+      <div><div class="fact__label">Fondamentales</div><div class="fact__value">2</div><div class="fact__sub">cordes 4 et 2</div></div>
+      <div><div class="fact__label">Ancre</div><div class="fact__value">Corde 4</div><div class="fact__sub">la fondamentale la plus grave</div></div>
+      <div><div class="fact__label">Cases</div><div class="fact__value">0 à 3</div><div class="fact__sub">en Ré, à vide</div></div>
+    </div>
+  </div>
+  <table class="strings">
+    <thead><tr><th></th><th>6<small>Mi grave</small></th><th>5<small>La</small></th><th>4<small>Ré</small></th><th>3<small>Sol</small></th><th>2<small>Si</small></th><th>1<small>Mi aigu</small></th></tr></thead>
+    <tbody>
+      <tr><th>Case</th><td class="muted">×</td><td class="muted">×</td><td>à vide</td><td>2</td><td>3</td><td>2</td></tr>
+      <tr><th>Intervalle</th><td class="muted">—</td><td class="muted">—</td><td><span class="chip chip--r">R</span></td><td><span class="chip chip--p5">P5</span></td><td><span class="chip chip--r">R</span></td><td><span class="chip chip--m3">M3</span></td></tr>
+      <tr><th>Note</th><td class="muted">—</td><td class="muted">—</td><td class="note"><b>D</b> <span>Ré</span></td><td class="note"><b>A</b> <span>La</span></td><td class="note"><b>D</b> <span>Ré</span></td><td class="note"><b>F#</b> <span>Fa#</span></td></tr>
+    </tbody>
+  </table>
+  <div class="form-notes">
+    <div>
+      <h3>Pour la déplacer</h3>
+      <p>Pas de barré complet&nbsp;: ton index prend la corde 4, les trois autres doigts suivent. Version courte&nbsp;: les cordes 3 à 1 (quinte, fondamentale, tierce).</p>
+    </div>
+    <div>
+      <h3>Sur le manche</h3>
+      <p>Au-dessus, la forme de Do revient, une octave plus haut. Elles partagent la fondamentale de la corde 2. Pour un Do&nbsp;: corde 2, case 13.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Les 5 formes CAGED · Guitar Flow</span><span>7 / 10</span></div>
+</section>
+
+<!-- ============ 8. LE MÊME DO À CINQ ENDROITS ============ -->
+<section class="page">
+  <div class="top">
+    <a class="logo" href="https://www.guitarflow.fr/">Guitar Flow<span class="logo__sq"></span></a>
+    <span class="top__label">02 · Les 5 formes</span>
+  </div>
+  <div class="eyebrow">Mettre les cinq bout à bout</div>
+  <h2>Le même Do à cinq endroits.</h2>
+  <p style="margin-top:4mm">Prends chaque forme et fais-la monter jusqu'à ce que sa fondamentale tombe sur un Do. Elles se posent l'une après l'autre, dans l'ordre C-A-G-E-D, et se chevauchent sur une fondamentale commune. Les ronds ci-dessous sont tous les Do du manche jusqu'à la case 15.</p>
+  <div class="neck">
+    <!-- manche:début (généré) -->
+    <svg viewBox="0 0 1000 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Manche de guitare, cases 0 à 15 : tous les Do, et les cinq formes C, A, G, E, D qui se suivent"><rect x="70.0" y="18" width="197.4" height="32" rx="6" fill="#1C1B18"/><text x="82.0" y="39" font-size="15" font-weight="700" fill="#fff">C</text><text x="257.4" y="39" font-size="12" fill="#fff" text-anchor="end">0–3</text><rect x="213.9" y="60" width="172.4" height="32" rx="6" fill="#1C1B18"/><text x="225.9" y="81" font-size="15" font-weight="700" fill="#fff">A</text><text x="376.3" y="81" font-size="12" fill="#fff" text-anchor="end">3–5</text><rect x="332.9" y="18" width="231.9" height="32" rx="6" fill="#1C1B18"/><text x="344.9" y="39" font-size="15" font-weight="700" fill="#fff">G</text><text x="554.7" y="39" font-size="12" fill="#fff" text-anchor="end">5–8</text><rect x="511.3" y="60" width="172.4" height="32" rx="6" fill="#1C1B18"/><text x="523.3" y="81" font-size="15" font-weight="700" fill="#fff">E</text><text x="673.7" y="81" font-size="12" fill="#fff" text-anchor="end">8–10</text><rect x="630.2" y="18" width="231.9" height="32" rx="6" fill="#1C1B18"/><text x="642.2" y="39" font-size="15" font-weight="700" fill="#fff">D</text><text x="852.1" y="39" font-size="12" fill="#fff" text-anchor="end">10–13</text><rect x="749.1" y="60" width="231.9" height="32" rx="6" fill="#6B6860"/><text x="761.1" y="81" font-size="15" font-weight="700" fill="#fff">C</text><text x="971.0" y="81" font-size="12" fill="#fff" text-anchor="end">12–15</text><circle cx="240.7" cy="192" r="5" fill="#DCD9D0"/><circle cx="359.6" cy="192" r="5" fill="#DCD9D0"/><circle cx="478.5" cy="192" r="5" fill="#DCD9D0"/><circle cx="597.5" cy="192" r="5" fill="#DCD9D0"/><circle cx="954.3" cy="192" r="5" fill="#DCD9D0"/><circle cx="775.9" cy="168" r="5" fill="#DCD9D0"/><circle cx="775.9" cy="216" r="5" fill="#DCD9D0"/><line x1="151.5" y1="132" x2="151.5" y2="252" stroke="#BFBBB0" stroke-width="1.5"/><line x1="210.9" y1="132" x2="210.9" y2="252" stroke="#BFBBB0" stroke-width="1.5"/><line x1="270.4" y1="132" x2="270.4" y2="252" stroke="#BFBBB0" stroke-width="1.5"/><line x1="329.9" y1="132" x2="329.9" y2="252" stroke="#BFBBB0" stroke-width="1.5"/><line x1="389.3" y1="132" x2="389.3" y2="252" stroke="#BFBBB0" stroke-width="1.5"/><line x1="448.8" y1="132" x2="448.8" y2="252" stroke="#BFBBB0" stroke-width="1.5"/><line x1="508.3" y1="132" x2="508.3" y2="252" stroke="#BFBBB0" stroke-width="1.5"/><line x1="567.7" y1="132" x2="567.7" y2="252" stroke="#BFBBB0" stroke-width="1.5"/><line x1="627.2" y1="132" x2="627.2" y2="252" stroke="#BFBBB0" stroke-width="1.5"/><line x1="686.7" y1="132" x2="686.7" y2="252" stroke="#BFBBB0" stroke-width="1.5"/><line x1="746.1" y1="132" x2="746.1" y2="252" stroke="#BFBBB0" stroke-width="1.5"/><line x1="805.6" y1="132" x2="805.6" y2="252" stroke="#BFBBB0" stroke-width="1.5"/><line x1="865.1" y1="132" x2="865.1" y2="252" stroke="#BFBBB0" stroke-width="1.5"/><line x1="924.5" y1="132" x2="924.5" y2="252" stroke="#BFBBB0" stroke-width="1.5"/><line x1="984.0" y1="132" x2="984.0" y2="252" stroke="#BFBBB0" stroke-width="1.5"/><rect x="88" y="130" width="5" height="124" fill="#1C1B18"/><line x1="92" y1="132" x2="984" y2="132" stroke="#6B6860" stroke-width="1.05"/><text x="78" y="136" font-size="11" fill="#6B6860" text-anchor="end">1 · Mi</text><line x1="92" y1="156" x2="984" y2="156" stroke="#6B6860" stroke-width="1.3"/><text x="78" y="160" font-size="11" fill="#6B6860" text-anchor="end">2 · Si</text><line x1="92" y1="180" x2="984" y2="180" stroke="#6B6860" stroke-width="1.55"/><text x="78" y="184" font-size="11" fill="#6B6860" text-anchor="end">3 · Sol</text><line x1="92" y1="204" x2="984" y2="204" stroke="#6B6860" stroke-width="1.8"/><text x="78" y="208" font-size="11" fill="#6B6860" text-anchor="end">4 · Ré</text><line x1="92" y1="228" x2="984" y2="228" stroke="#6B6860" stroke-width="2.05"/><text x="78" y="232" font-size="11" fill="#6B6860" text-anchor="end">5 · La</text><line x1="92" y1="252" x2="984" y2="252" stroke="#6B6860" stroke-width="2.3"/><text x="78" y="256" font-size="11" fill="#6B6860" text-anchor="end">6 · Mi</text><text x="121.7" y="282" font-size="11" fill="#6B6860" text-anchor="middle">1</text><text x="181.2" y="282" font-size="11" fill="#6B6860" text-anchor="middle">2</text><text x="240.7" y="282" font-size="11" fill="#6B6860" text-anchor="middle">3</text><text x="300.1" y="282" font-size="11" fill="#6B6860" text-anchor="middle">4</text><text x="359.6" y="282" font-size="11" fill="#6B6860" text-anchor="middle">5</text><text x="419.1" y="282" font-size="11" fill="#6B6860" text-anchor="middle">6</text><text x="478.5" y="282" font-size="11" fill="#6B6860" text-anchor="middle">7</text><text x="538.0" y="282" font-size="11" fill="#6B6860" text-anchor="middle">8</text><text x="597.5" y="282" font-size="11" fill="#6B6860" text-anchor="middle">9</text><text x="656.9" y="282" font-size="11" fill="#6B6860" text-anchor="middle">10</text><text x="716.4" y="282" font-size="11" fill="#6B6860" text-anchor="middle">11</text><text x="775.9" y="282" font-size="11" fill="#6B6860" text-anchor="middle">12</text><text x="835.3" y="282" font-size="11" fill="#6B6860" text-anchor="middle">13</text><text x="894.8" y="282" font-size="11" fill="#6B6860" text-anchor="middle">14</text><text x="954.3" y="282" font-size="11" fill="#6B6860" text-anchor="middle">15</text><circle cx="538.0" cy="132" r="10.5" fill="#475569"/><text x="538.0" y="136" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">C</text><circle cx="121.7" cy="156" r="10.5" fill="#475569"/><text x="121.7" y="160" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">C</text><circle cx="835.3" cy="156" r="10.5" fill="#475569"/><text x="835.3" y="160" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">C</text><circle cx="359.6" cy="180" r="10.5" fill="#475569"/><text x="359.6" y="184" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">C</text><circle cx="656.9" cy="204" r="10.5" fill="#475569"/><text x="656.9" y="208" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">C</text><circle cx="240.7" cy="228" r="10.5" fill="#475569"/><text x="240.7" y="232" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">C</text><circle cx="954.3" cy="228" r="10.5" fill="#475569"/><text x="954.3" y="232" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">C</text><circle cx="538.0" cy="252" r="10.5" fill="#475569"/><text x="538.0" y="256" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">C</text></svg>
+    <!-- manche:fin -->
+  </div>
+  <table class="positions">
+    <thead><tr><th>Forme</th><th>Décalage</th><th>Cases</th><th>Fondamentale la plus grave</th><th>Fondamentale partagée avec la suivante</th></tr></thead>
+    <tbody>
+      <tr><td>C</td><td class="m">à vide</td><td class="m">0 à 3</td><td class="m">corde 5, case 3</td><td class="m">corde 5, case 3 (forme A)</td></tr>
+      <tr><td>A</td><td class="m">+3 cases</td><td class="m">3 à 5</td><td class="m">corde 5, case 3</td><td class="m">corde 3, case 5 (forme G)</td></tr>
+      <tr><td>G</td><td class="m">+5 cases</td><td class="m">5 à 8</td><td class="m">corde 6, case 8</td><td class="m">cordes 6 et 1, case 8 (forme E)</td></tr>
+      <tr><td>E</td><td class="m">+8 cases</td><td class="m">8 à 10</td><td class="m">corde 6, case 8</td><td class="m">corde 4, case 10 (forme D)</td></tr>
+      <tr><td>D</td><td class="m">+10 cases</td><td class="m">10 à 13</td><td class="m">corde 4, case 10</td><td class="m">corde 2, case 13 (forme C)</td></tr>
+      <tr class="again"><td>C</td><td class="m">+12 cases</td><td class="m">12 à 15</td><td class="m">corde 5, case 15</td><td class="m">et ça recommence, une octave plus haut</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:5mm">Pour un autre accord, décale tout le tableau&nbsp;: un Ré, c'est deux cases plus haut sur chaque ligne. La forme de Do à vide devient alors la forme de Do en case 2, avec un barré.</p>
+  <div class="foot"><span>Les 5 formes CAGED · Guitar Flow</span><span>8 / 10</span></div>
+</section>
+
+<!-- ============ 9. EXERCICES ============ -->
+<section class="page">
+  <div class="top">
+    <a class="logo" href="https://www.guitarflow.fr/">Guitar Flow<span class="logo__sq"></span></a>
+    <span class="top__label">03 · Guitare en main</span>
+  </div>
+  <div class="eyebrow">Guitare en main</div>
+  <h2>Trois façons de les jouer ce soir.</h2>
+  <p style="margin-top:4mm">Ce sont les trois modes de jeu des cartes CAGED du deck. Une forme, une contrainte, et tu joues.</p>
+  <div class="ex-list">
+    <div class="ex">
+      <div><div class="ex__name">Transposition</div><div class="ex__tag">Déplacer une forme</div></div>
+      <div>
+        <ol>
+          <li>Choisis une forme. Par exemple la forme de Mi, fondamentale sur la corde 6.</li>
+          <li>Joue Sol, Do, Ré avec elle seule&nbsp;: case 3, case 8, case 10.</li>
+          <li>Recommence avec la forme de La, fondamentale sur la corde 5&nbsp;: Sol en case 10, Do en case 3, Ré en case 5.</li>
+        </ol>
+        <p class="rule"><b>Contrainte</b> Quatre temps par accord, sans t'arrêter. Avant chaque changement, trouve d'abord la fondamentale.</p>
+      </div>
+    </div>
+    <div class="ex">
+      <div><div class="ex__name">Prison</div><div class="ex__tag">Ne pas sortir d'une forme</div></div>
+      <div>
+        <ol>
+          <li>Pose une forme quelque part. Par exemple la forme de Mi en case 5&nbsp;: c'est un La, sur les cases 5 à 7.</li>
+          <li>Pendant cinq minutes, improvise ou cherche un riff sans quitter ces trois cases.</li>
+          <li>Seulement les notes de la forme&nbsp;: fondamentale, tierce, quinte. Change l'ordre, le rythme, les silences.</li>
+        </ol>
+        <p class="rule"><b>Contrainte</b> Termine chaque phrase sur la tierce (M3), jamais sur la fondamentale.</p>
+      </div>
+    </div>
+    <div class="ex">
+      <div><div class="ex__name">Liaison</div><div class="ex__tag">Relier deux formes</div></div>
+      <div>
+        <ol>
+          <li>Prends deux formes voisines pour le même accord&nbsp;: Do en forme de Do (cases 0 à 3) et Do en forme de La (cases 3 à 5).</li>
+          <li>Leur point commun&nbsp;: la fondamentale de la corde 5, case 3. C'est ton pivot.</li>
+          <li>Joue les notes de la première forme une à une, passe par le pivot, termine dans la seconde. Sans couper le son.</li>
+        </ol>
+        <p class="rule"><b>Contrainte</b> Quand ça passe, ajoute la forme suivante (Sol, cases 5 à 8). Puis les cinq, avec le tableau de la page 8.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Les 5 formes CAGED · Guitar Flow</span><span>9 / 10</span></div>
+</section>
+
+<!-- ============ 10. LE DECK ============ -->
+<section class="page deck-page">
+  <div class="top">
+    <a class="logo" href="https://www.guitarflow.fr/">Guitar Flow<span class="logo__sq"></span></a>
+    <span class="top__label">04 · Le deck</span>
+  </div>
+  <div class="eyebrow">D'où viennent ces cartes</div>
+  <h2>Ces cartes viennent d'un deck de 83.</h2>
+  <div class="deck-fan" aria-hidden="true">
+    <span class="card"><svg viewBox="0 0 550 825"><use href="#deck-1"/></svg></span>
+    <span class="card"><svg viewBox="0 0 550 825"><use href="#deck-2"/></svg></span>
+    <span class="card"><svg viewBox="0 0 550 825"><use href="#deck-3"/></svg></span>
+  </div>
+  <p>Les cinq formes de ce PDF sont cinq des <strong>35 cartes CAGED</strong> de Guitar Flow&nbsp;: chaque forme en sept accords (majeur, mineur, 7, maj7, m7, sus2, sus4), les intervalles au recto, les notes au verso.</p>
+  <p>À côté, <strong>48 défis créatifs</strong> pour composer et improviser autrement&nbsp;: contrainte, structure, technique, rythme, gimmick, harmonie. Pas d'écran, rien à lire avant de jouer&nbsp;: tu tires une carte, tu joues.</p>
+  <div class="stats">
+    <div><div class="stat__n">83</div><div class="stat__l">cartes physiques, à poser sur l'ampli</div></div>
+    <div><div class="stat__n">48</div><div class="stat__l">défis créatifs pour composer et improviser</div></div>
+    <div><div class="stat__n">35</div><div class="stat__l">positions CAGED, recto-verso</div></div>
+  </div>
+  <a class="cta" href="https://www.guitarflow.fr/">
+    <span class="cta__text">Le deck complet, et l'ouverture des ventes&nbsp;:</span>
+    <span class="cta__url">www.guitarflow.fr →</span>
+  </a>
+  <div class="foot"><span>Les 5 formes CAGED · Guitar Flow</span><span>10 / 10</span></div>
+</section>
+
+</body>
+</html>
