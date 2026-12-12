@@ -39,6 +39,7 @@ src/
   pages/index.astro           accueil (+ JSON-LD Organization / WebSite)
   pages/blog/index.astro      liste des articles par thème (+ JSON-LD Blog)
   pages/blog/[slug].astro     gabarit d'article (+ JSON-LD BlogPosting / BreadcrumbList)
+  pages/404.astro             page introuvable (noindex), servie par Vercel avec le statut 404 ; lien vers le dernier article publié
   content/blog/*.md           les articles, un fichier = une page
   content.config.ts           champs autorisés en tête d'article (schéma)
   lib/blog.ts                 tri, thèmes, temps de lecture, articles liés

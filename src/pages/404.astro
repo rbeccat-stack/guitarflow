@@ -1,0 +1,145 @@
+---
+/* Page « introuvable ». Astro la génère en dist/404.html ; Vercel la sert avec
+   le statut 404 pour toute adresse inconnue. noindex : elle ne doit jamais
+   apparaître dans Google. La carte montrée est une vraie carte du deck
+   (CONTRAINTE_HONORE-L-ERREUR), choisie parce qu'elle parle de fausse note. */
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import { getPosts, postUrl } from "../lib/blog";
+
+const [latest] = await getPosts();
+---
+<Base
+  title="Page introuvable · Guitar Flow"
+  description="Cette page n'existe pas ou a changé d'adresse. Repars de l'accueil ou du blog Guitar Flow."
+  noindex
+>
+  <a href="#contenu" class="skip-link">Aller au contenu</a>
+  <Nav/>
+
+  <main id="contenu" class="nf">
+    <div class="container nf__inner">
+      <div class="nf__copy">
+        <h1 class="nf__title">Fausse note.</h1>
+        <p class="nf__sub">Cette page n'existe pas, ou elle a changé d'adresse. Vérifie le lien, ou repars d'ici.</p>
+        <div class="nf__actions">
+          <a href="/" class="btn btn--primary btn--lg">Retour à l'accueil</a>
+          <a href="/blog/" class="btn btn--ghost btn--lg">Lire le blog</a>
+        </div>
+        {latest && (
+          <p class="nf__latest">
+            Le dernier article : <a href={postUrl(latest)}>{latest.data.title}</a>
+          </p>
+        )}
+      </div>
+
+      <figure class="nf__card">
+        <img
+          src="/visuelles-cartes/CONTRAINTE_HONORE-L-ERREUR.svg"
+          alt="Carte Guitar Flow « Honore l'erreur » : ta prochaine fausse note est la bonne."
+          width="554" height="829" decoding="async"
+        />
+        <figcaption>Dans le deck, une carte en a fait une règle : <strong>Honore l'erreur</strong>.</figcaption>
+      </figure>
+    </div>
+  </main>
+
+  <Footer/>
+</Base>
+
+<style>
+  .nf {
+    padding: 88px 0 96px;
+  }
+  .nf__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+    gap: 64px;
+    align-items: center;
+  }
+  .nf__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(48px, 8vw, 96px);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    color: var(--ink-900);
+    margin: 0;
+  }
+  .nf__sub {
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--fg-2);
+    max-width: 40ch;
+    margin: 24px 0 0;
+  }
+  .nf__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .nf__latest {
+    margin: 32px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-1);
+    max-width: 52ch;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--fg-3);
+  }
+  .nf__latest a {
+    color: var(--ink-900);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-500);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .nf__latest a:hover { text-decoration-color: var(--ink-900); }
+
+  .nf__card { margin: 0; }
+  .nf__card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.18));
+    transform: rotate(-5deg);
+    transition: transform var(--dur-slow) cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .nf__card:hover img { transform: rotate(-2deg) translateY(-6px); }
+  .nf__card figcaption {
+    margin-top: 28px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--fg-3);
+    max-width: 30ch;
+  }
+  .nf__card strong { color: var(--ink-900); font-weight: 600; }
+
+  /* Une colonne : le texte d'abord, la carte ensuite, plus petite */
+  @media (max-width: 899px) {
+    .nf { padding: 56px 0 72px; }
+    .nf__inner { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .nf__card {
+      display: grid;
+      grid-template-columns: 168px minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+    }
+    .nf__card figcaption { margin-top: 0; }
+    /* La rotation fait dépasser les coins d'environ 10px : on les rentre dans la colonne */
+    .nf__card img { width: calc(100% - 20px); margin: 0 10px; }
+  }
+  @media (max-width: 480px) {
+    .nf { padding: 40px 0 56px; }
+    .nf__sub { font-size: 17px; }
+    .nf__actions .btn { flex: 1 1 100%; }
+    .nf__card { grid-template-columns: 112px minmax(0, 1fr); gap: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nf__card img { transition: none; }
+    .nf__card:hover img { transform: rotate(-5deg); }
+  }
+</style>
