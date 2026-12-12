@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import App from "../components/home/App.jsx";
+
+const title = "Guitar Flow : le jeu de cartes créatif pour guitaristes";
+const description =
+  "83 cartes pour composer et improviser à la guitare : 48 défis créatifs et 35 positions du système CAGED. Tire une carte, joue. Inscris-toi pour la sortie.";
+
+// Données structurées. Pas de « Product » avant l'ouverture des ventes : sans
+// offre (prix, disponibilité), Google le signale en erreur dans la Search Console.
+const jsonld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.guitarflow.fr/#organization",
+      name: "Guitar Flow",
+      url: "https://www.guitarflow.fr/",
+      logo: "https://www.guitarflow.fr/apple-touch-icon.png",
+      description: "Jeu de 83 cartes physiques pour guitaristes : défis créatifs et système CAGED.",
+      founder: { "@type": "Person", name: "Rémi", jobTitle: "Guitariste" },
+      address: { "@type": "PostalAddress", addressLocality: "Lyon", addressCountry: "FR" },
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.guitarflow.fr/#website",
+      url: "https://www.guitarflow.fr/",
+      name: "Guitar Flow",
+      inLanguage: "fr-FR",
+      publisher: { "@id": "https://www.guitarflow.fr/#organization" },
+    },
+  ],
+};
+---
+<Base title={title} description={description} path="/" home>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonld)}/>
+  <a href="#solution" class="skip-link">Aller au contenu</a>
+  <Nav home/>
+  <div id="root"><App client:load/></div>
+  <Footer home/>
+</Base>

@@ -1,0 +1,18 @@
+---
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+---
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__left">
+      <a href={home ? "#top" : "/"} class="logo">Guitar Flow<span class="logo__sq" aria-hidden="true"></span></a>
+    </div>
+    <div class="footer__right">
+      <a href="/blog/">Blog</a>
+      <a href="mailto:remibekka@gmail.com">Contact</a>
+      <a href="/mentions-legales/">Mentions légales</a>
+      <a href="/confidentialite/">Confidentialité</a>
+      <span>From Lyon with love 🎸❤️</span>
+    </div>
+  </div>
+</footer>

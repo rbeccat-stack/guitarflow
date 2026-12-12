@@ -1,0 +1,118 @@
+---
+/* Gabarit commun à toutes les pages Astro : <head> complet (SEO, partage,
+   mesure) + <body>. Les pages légales et /cours vivent dans public/ et ont
+   leur propre <head> : elles ne passent pas par ici.
+
+   Ordre du <head> à respecter :
+   1. GF_CONFIG puis tracking.js, synchrones, avant tout le reste : tracking.js
+      pose le consentement « refusé » AVANT d'injecter GTM, et charge hubspot.js.
+   2. Sur l'accueil seulement, le script vision-pending (après tracking.js, qui
+      a déjà recopié ?vision= dans localStorage). */
+import "../styles/colors_and_type.css";
+import "../styles/styles.css";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Chemin canonique (ex. "/blog/approprier-un-lick/"). Défaut : l'URL de la page. */
+  path?: string;
+  ogType?: "website" | "article";
+  ogImage?: string;
+  ogImageAlt?: string;
+  /** Page d'accueil : masque la page tant que la vision CAGED n'est pas appliquée. */
+  home?: boolean;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  path = Astro.url.pathname,
+  ogType = "website",
+  ogImage = "/assets/og-image.png",
+  ogImageAlt = "Trois cartes Guitar Flow en éventail et le titre « Tire une carte et kiffe. »",
+  home = false,
+  noindex = false,
+} = Astro.props;
+
+const site = Astro.site ?? new URL("https://www.guitarflow.fr");
+const canonical = new URL(path, site).href;
+const ogImageUrl = new URL(ogImage, site).href;
+const isDefaultOg = ogImage === "/assets/og-image.png";
+---
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>{title}</title>
+<meta name="description" content={description}/>
+{noindex && <meta name="robots" content="noindex"/>}
+<meta name="theme-color" content="#FAFAF7"/>
+<!-- Un seul thème, clair : empêche le « mode sombre forcé » de Chrome Android
+     et de Samsung Internet de repeindre la page -->
+<meta name="color-scheme" content="light only"/>
+<meta name="facebook-domain-verification" content="pcrvjd531s1qy8geavl0ei6mtfnw5n"/>
+<link rel="canonical" href={canonical}/>
+
+<meta property="og:type" content={ogType}/>
+<meta property="og:site_name" content="Guitar Flow"/>
+<meta property="og:locale" content="fr_FR"/>
+<meta property="og:title" content={title}/>
+<meta property="og:description" content={description}/>
+<meta property="og:url" content={canonical}/>
+<meta property="og:image" content={ogImageUrl}/>
+{isDefaultOg && <meta property="og:image:width" content="1200"/>}
+{isDefaultOg && <meta property="og:image:height" content="630"/>}
+<meta property="og:image:alt" content={ogImageAlt}/>
+<meta name="twitter:card" content="summary_large_image"/>
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+<!-- iOS ignore le SVG pour l'écran d'accueil : sans ce PNG, il prend une capture de la page -->
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="sitemap" href="/sitemap-index.xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"/>
+
+<!-- ------------------------------------------------------------------
+     TRACKING — configuration du site (avant tout script de mesure)
+     - hubspot : portail et formulaire HubSpot qui reçoivent les inscriptions
+       (API Forms, adresse publique : aucune clé secrète ici). Prioritaire sur
+       formEndpoint dès que formId est renseigné.
+     - formEndpoint : autre URL qui reçoit les inscriptions en JSON (webhook
+       Make, n8n, Formspree…). Si ni hubspot.formId ni formEndpoint ne sont
+       renseignés, le formulaire simule le succès sans rien envoyer.
+     - gtmId : identifiant Google Tag Manager. tracking.js injecte le conteneur
+       après avoir posé le consentement refusé par défaut ; GA4, Google Ads et
+       le pixel Meta se configurent dans GTM, pas ici.
+     ------------------------------------------------------------------ -->
+<script is:inline>
+  window.GF_CONFIG = {
+    hubspot: { portalId: "149861633", formId: "39b3f4d9-a88e-4d2c-8660-9b1c150b3583" },
+    formEndpoint: "",
+    gtmId: "GTM-5CZRC24J",
+    hubspotId: "149861633", // portail HubSpot (code de suivi) ; vide = désactivé
+    hubspotRegion: "eu1"     // "na1" ou "eu1"
+  };
+</script>
+<script is:inline src="/tracking.js"></script>
+{home && (
+  <script is:inline>
+    /* Vision CAGED mémorisée : la page est rendue en « défis » côté serveur et
+       ne bascule qu'après l'hydratation React. On la masque d'ici là (App.jsx
+       retire la classe), avec un filet de sécurité si le JS échoue. */
+    try {
+      if (localStorage.getItem("gf:vision") === "caged") {
+        document.documentElement.classList.add("vision-pending");
+        setTimeout(function () { document.documentElement.classList.remove("vision-pending"); }, 2500);
+      }
+    } catch (e) { /* stockage bloqué : vision par défaut, rien à masquer */ }
+  </script>
+)}
+<slot name="head"/>
+</head>
+<body data-palette="base" data-density="breathing" data-vision="defis">
+<slot/>
+</body>
+</html>

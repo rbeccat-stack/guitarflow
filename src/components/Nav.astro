@@ -1,0 +1,35 @@
+---
+/* Navigation partagée par toutes les pages Astro.
+   home = true sur l'accueil : les liens restent des ancres locales (#solution…). */
+interface Props { home?: boolean; current?: "blog" }
+const { home = false, current } = Astro.props;
+const base = home ? "" : "/";
+---
+<nav class="nav" id="nav" aria-label="Navigation principale">
+  <div class="container nav__inner">
+    <a href={home ? "#top" : "/"} class="logo" aria-label={home ? "Guitar Flow, retour en haut" : "Guitar Flow, accueil"}>
+      Guitar Flow<span class="logo__sq" aria-hidden="true"></span>
+    </a>
+    <div class="nav__links">
+      <a href={`${base}#solution`}>Le deck</a>
+      <a href={`${base}#comment`}>Comment jouer</a>
+      <a href={`${base}#categories`}>Catégories</a>
+      <a href="/blog/" class={current === "blog" ? "nav-current" : "nav__blog"} aria-current={current === "blog" ? "page" : undefined}>Blog</a>
+    </div>
+    <a href={`${base}#cta`} class="btn btn--primary" data-track-cta="nav">Rejoindre la liste</a>
+  </div>
+</nav>
+
+<script is:inline>
+  (function () {
+    var nav = document.getElementById("nav");
+    if (!nav) return;
+    var onScroll = function () { nav.classList.toggle("is-scrolled", window.scrollY > 12); };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    var cta = nav.querySelector("[data-track-cta]");
+    if (cta) cta.addEventListener("click", function () {
+      if (typeof window.gfTrack === "function") window.gfTrack("cta_click", { location: cta.getAttribute("data-track-cta") });
+    });
+  })();
+</script>

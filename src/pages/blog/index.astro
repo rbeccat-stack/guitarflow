@@ -1,0 +1,106 @@
+---
+/* Liste des articles, regroupés par thème. Les thèmes préfigurent les futurs
+   piliers du cocon (/composer-a-la-guitare/, /systeme-caged/), qui ne sont pas
+   encore construits : pas de page par thème pour l'instant. */
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import { getPosts, postUrl, formatDate, readingTime, THEMES } from "../../lib/blog";
+import "../../styles/blog.css";
+
+const posts = await getPosts();
+const [featured, ...rest] = posts;
+const groups = (Object.keys(THEMES) as (keyof typeof THEMES)[])
+  .map((key) => ({ key, ...THEMES[key], posts: rest.filter((p) => p.data.theme === key) }))
+  .filter((g) => g.posts.length > 0);
+
+const title = "Blog Guitar Flow : composer, improviser et explorer le manche";
+const description =
+  "Des idées à tester guitare en main : sortir des automatismes, composer, improviser, comprendre le système CAGED. Par un guitariste, pour les guitaristes.";
+
+const jsonld = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "@id": "https://www.guitarflow.fr/blog/#blog",
+  name: "Blog Guitar Flow",
+  url: "https://www.guitarflow.fr/blog/",
+  inLanguage: "fr-FR",
+  publisher: { "@id": "https://www.guitarflow.fr/#organization" },
+  blogPost: posts.map((p) => ({
+    "@type": "BlogPosting",
+    headline: p.data.title,
+    url: new URL(postUrl(p), Astro.site).href,
+    datePublished: p.data.date.toISOString(),
+  })),
+};
+---
+<Base title={title} description={description} path="/blog/">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonld)}/>
+  <a href="#contenu" class="skip-link">Aller au contenu</a>
+  <Nav current="blog"/>
+
+  <main id="contenu">
+    <header class="blog-hero">
+      <div class="container">
+        <p class="blog-hero__eyebrow post-meta"><span class="post-meta__cat">Le blog</span></p>
+        <h1>Guitare en main.</h1>
+        <p class="blog-hero__sub">Des idées à essayer tout de suite pour sortir de tes automatismes, composer, improviser et mieux connaître ton manche.</p>
+      </div>
+    </header>
+
+    <div class="container post-list">
+      {featured && (
+        <article class="post-feat">
+          <div>
+            <div class="post-meta post-feat__meta">
+              <span class="post-meta__cat">{THEMES[featured.data.theme].label}</span>
+              <span class="post-meta__dot" aria-hidden="true"></span>
+              <time datetime={featured.data.date.toISOString()}>{formatDate(featured.data.date)}</time>
+              <span class="post-meta__dot" aria-hidden="true"></span>
+              <span>{readingTime(featured.body)} min</span>
+            </div>
+            <h2 class="post-feat__title"><a href={postUrl(featured)}>{featured.data.title}</a></h2>
+            <p class="post-feat__excerpt">{featured.data.description}</p>
+            <a href={postUrl(featured)} class="read-more" aria-hidden="true" tabindex="-1">Lire l'article <span class="read-more__arrow">→</span></a>
+          </div>
+          {featured.data.image ? (
+            <a href={postUrl(featured)} class="post-feat__art post-feat__art--photo" aria-hidden="true" tabindex="-1">
+              <img src={featured.data.image} alt="" width="1200" height="900" loading="eager" decoding="async"/>
+            </a>
+          ) : featured.data.card && (
+            <a href={postUrl(featured)} class="post-feat__art" aria-hidden="true" tabindex="-1">
+              <img src={`/visuelles-cartes/${featured.data.card}.svg`} alt="" width="550" height="825" decoding="async"/>
+            </a>
+          )}
+        </article>
+      )}
+
+      {groups.map((g) => (
+        <section class="theme-group" aria-labelledby={`theme-${g.key}`}>
+          <header class="theme-group__head">
+            <h2 class="theme-group__title" id={`theme-${g.key}`}>{g.label}</h2>
+            <p class="theme-group__blurb">{g.blurb}</p>
+          </header>
+          {g.posts.map((p) => (
+            <a href={postUrl(p)} class="post">
+              <div class="post__meta-col post-meta">
+                <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+              </div>
+              <div>
+                <h3 class="post__title">{p.data.title}</h3>
+                <p class="post__excerpt">{p.data.description}</p>
+              </div>
+              <span class="post__more" aria-hidden="true">→</span>
+            </a>
+          ))}
+        </section>
+      ))}
+
+      {posts.length <= 1 && (
+        <p class="blog-soon">D'autres articles arrivent en janvier : composer sans partir d'une page blanche, apprivoiser le système CAGED, improviser avec une contrainte.</p>
+      )}
+    </div>
+  </main>
+
+  <Footer/>
+</Base>

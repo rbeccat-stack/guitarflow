@@ -1,5 +1,4 @@
-﻿/* global React, MiniCard, BigCard, HeroCards */
-const { useState: useS, useEffect: useE, useRef: useR } = React;
+import { useState as useS, useEffect as useE, useRef as useR } from "react";
 
 /* ============== TRACKING (no-op si tracking.js absent) ============== */
 const track = (ev, p) => { if (typeof window.gfTrack === "function") window.gfTrack(ev, p); };
@@ -8,7 +7,7 @@ const track = (ev, p) => { if (typeof window.gfTrack === "function") window.gfTr
    Retourne les handlers pointer à poser sur un deck : un glissement horizontal
    de 40px+ appelle onLeft/onRight, un tap (peu de mouvement) laisse le onClick
    du parent faire son travail. Fonctionne souris, doigt et stylet. */
-function useSwipe(onLeft, onRight) {
+export function useSwipe(onLeft, onRight) {
   const start = useR(null);
   const moved = useR(false);
   return {
@@ -73,7 +72,7 @@ function buildLeadRequest(email, location, attribution) {
 }
 
 /* ============== EMAIL FIELD ============== */
-function EmailField({ variant = "light", location = "hero", onSuccess }) {
+export function EmailField({ variant = "light", location = "hero", onSuccess }) {
   const [email, setEmail] = useS("");
   const [hp, setHp] = useS("");           // honeypot : un humain ne le remplit jamais
   const [error, setError] = useS("");
@@ -152,35 +151,8 @@ function EmailField({ variant = "light", location = "hero", onSuccess }) {
     </div>);
 }
 
-/* ============== NAV ============== */
-function Nav() {
-  const [scrolled, setScrolled] = useS(false);
-  useE(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  return (
-    <nav className={"nav" + (scrolled ? " is-scrolled" : "")} aria-label="Navigation principale">
-      <div className="container nav__inner">
-        <a href="#top" className="logo" aria-label="Guitar Flow, retour en haut">
-          Guitar Flow<span className="logo__sq" aria-hidden="true"></span>
-        </a>
-        <div className="nav__links">
-          <a href="#solution">Le deck</a>
-          <a href="#comment">Comment jouer</a>
-          <a href="#categories">Catégories</a>
-          {/* <a href="Blog.html" className="nav__blog">Blog</a> */}
-        </div>
-        <a href="#cta" className="btn btn--primary" onClick={() => track("cta_click", { location: "nav" })}>Rejoindre la liste</a>
-      </div>
-    </nav>);
-
-}
-
 /* ============== HERO ============== */
-function Hero({ density = "breathing", cardStyle = "illustrated", vision = "defis", onSetVision }) {
+export function Hero({ density = "breathing", cardStyle = "illustrated", vision = "defis", onSetVision }) {
   const isCaged = vision === "caged";
   const deckRef = useR(null);
   useE(() => {
@@ -262,7 +234,7 @@ function Hero({ density = "breathing", cardStyle = "illustrated", vision = "defi
             ncQueues.sort((a, b) => b.cards.length - a.cards.length);
             const pick = ncQueues.find(q => q.cards.length > 0 && q.cat !== lastNcCat)
                       || ncQueues.find(q => q.cards.length > 0);
-            nonCaged.push("visuelles-cartes/" + pick.cards.shift() + ".svg");
+            nonCaged.push("/visuelles-cartes/" + pick.cards.shift() + ".svg");
             lastNcCat = pick.cat;
           }
 
@@ -274,9 +246,9 @@ function Hero({ density = "breathing", cardStyle = "illustrated", vision = "defi
           const HERO_ROUNDS = 12;
           const interleaved = [];
           for (let i = 0; i < HERO_ROUNDS; i++) {
-            interleaved.push("visuelles-cartes/" + cagedCI[i] + ".svg");
+            interleaved.push("/visuelles-cartes/" + cagedCI[i] + ".svg");
             interleaved.push(nonCaged[i * 2]);
-            interleaved.push("visuelles-cartes/" + cagedCN[i] + ".svg");
+            interleaved.push("/visuelles-cartes/" + cagedCN[i] + ".svg");
             interleaved.push(nonCaged[i * 2 + 1]);
           }
 
@@ -305,41 +277,8 @@ function Hero({ density = "breathing", cardStyle = "illustrated", vision = "defi
       </div>
     </section>);}
 
-/* ============== PROBLÈME ============== */
-function Problem() {
-  const items = [
-  { q: "Je m'assois avec ma guitare et je joue les 4 mêmes accords depuis six mois. Je m'en rends compte. Je continue quand même.", who: "Mathieu", initial: "M", age: 29 },
-  { q: "J'ai trente fragments enregistrés sur mon tel. Aucun n'est terminé. Je tourne en rond et je le sais.", who: "Léa", initial: "L", age: 33 },
-  { q: "Je connais la théorie. Modes, gammes, harmonisation. Mais quand je prends la guitare : rien. Le vide.", who: "Antoine", initial: "A", age: 26 }];
-
-  return (
-    <section className="section section--alt" id="probleme">
-      <div className="container">
-        <div className="section__head">
-          <h2 className="h-section">Tu connais tes accords.<br />Mais rien ne sort.</h2>
-        </div>
-        <div className="problem-grid">
-          {items.map((v, i) =>
-          <article className="verbatim" key={i}>
-              <span className="verbatim__qmark">"</span>
-              <p className="verbatim__quote">{v.q}</p>
-              <div className="verbatim__author">
-                <span className="verbatim__avatar">{v.initial}.</span>
-                <div>
-                  <div className="verbatim__name">{v.who[0]}. — {v.age} ans</div>
-                  <div className="verbatim__src">Guitariste, Reddit</div>
-                </div>
-              </div>
-            </article>
-          )}
-        </div>
-      </div>
-    </section>);
-
-}
-
 /* ============== SHOWCASE CARD DECK ============== */
-function ShowcaseCardDeck({ cards }) {
+export function ShowcaseCardDeck({ cards }) {
   const [idx, setIdx] = useS(0);
   const n = cards.length;
   const next = () => { setIdx((p) => (p + 1) % n); track("deck_interact", { deck: "showcase" }); };
@@ -377,13 +316,13 @@ function ShowcaseCardDeck({ cards }) {
 }
 
 /* ============== SHOWCASE CONTRAINTES ============== */
-function Showcase_contraintes() {
+export function Showcase_contraintes() {
   const cards = [
-  "visuelles-cartes/RYTHME_SILENCE-TEMPS-FORT.svg",
-  "visuelles-cartes/HARMONIE_AVOID-NOTES.svg",
-  "visuelles-cartes/GIMMICK_LINE-CLICHE.svg",
-  "visuelles-cartes/CONTRAINTE_HORIZONTAL.svg",
-  "visuelles-cartes/TECHNIQUE_VIBRATO.svg"];
+  "/visuelles-cartes/RYTHME_SILENCE-TEMPS-FORT.svg",
+  "/visuelles-cartes/HARMONIE_AVOID-NOTES.svg",
+  "/visuelles-cartes/GIMMICK_LINE-CLICHE.svg",
+  "/visuelles-cartes/CONTRAINTE_HORIZONTAL.svg",
+  "/visuelles-cartes/TECHNIQUE_VIBRATO.svg"];
 
   return (
     <section className="section" id="solution">
@@ -405,15 +344,15 @@ function Showcase_contraintes() {
 }
 
 /* ============== SHOWCASE CAGED ============== */
-function Showcase_CAGED() {
+export function Showcase_CAGED() {
   const cards = [
-  "visuelles-cartes/CAGED-INTERVALLES_D.svg",
-  "visuelles-cartes/CAGED-NOTES_Dm.svg",
-  "visuelles-cartes/CAGED-INTERVALLES_Dsus2.svg",
-  "visuelles-cartes/CAGED-NOTES_Dsus4.svg",
-  "visuelles-cartes/CAGED-INTERVALLES_Dmaj7.svg",
-  "visuelles-cartes/CAGED-NOTES_Dm7.svg",
-  "visuelles-cartes/CAGED-INTERVALLES_D7.svg"];
+  "/visuelles-cartes/CAGED-INTERVALLES_D.svg",
+  "/visuelles-cartes/CAGED-NOTES_Dm.svg",
+  "/visuelles-cartes/CAGED-INTERVALLES_Dsus2.svg",
+  "/visuelles-cartes/CAGED-NOTES_Dsus4.svg",
+  "/visuelles-cartes/CAGED-INTERVALLES_Dmaj7.svg",
+  "/visuelles-cartes/CAGED-NOTES_Dm7.svg",
+  "/visuelles-cartes/CAGED-INTERVALLES_D7.svg"];
 
   return (
     <section className="section" id="solution">
@@ -434,11 +373,8 @@ function Showcase_CAGED() {
 
 }
 
-window.ShowcaseCardDeck = ShowcaseCardDeck;
-window.Showcase_contraintes = Showcase_contraintes;
-window.Showcase_CAGED = Showcase_CAGED;
 /* ============== COMMENT ÇA MARCHE ============== */
-function HowTo({ vision = "defis" }) {
+export function HowTo({ vision = "defis" }) {
   const allGroups = [
   {
     cat: "Créatif",
@@ -506,7 +442,7 @@ function HowTo({ vision = "defis" }) {
 }
 
 /* ============== CATÉGORIES (2x2) ============== */
-function CatCard({ c, color }) {
+export function CatCard({ c, color }) {
   const [idx, setIdx] = useS(0);
   const n = c.cards.length;
   const next = () => { setIdx((p) => (p + 1) % n); track("deck_interact", { deck: "categories" }); };
@@ -574,132 +510,132 @@ function CatCard({ c, color }) {
 
 }
 
-function Categories({ vision = "defis" }) {
+export function Categories({ vision = "defis" }) {
   const allCats = [
   { color: "var(--orange-500)", title: "Créatif", desc: <>48 possibilités de penser différemment et apporter de la fraîcheur à ton jeu.</>,
     stats: [{num:"48",lbl:"Cartes"},{num:"5",lbl:"Catégories"},{num:"∞",lbl:"Combinaisons"}],
     cards: [
-    "visuelles-cartes/CONTRAINTE_CLUSTER.svg",
-    "visuelles-cartes/CONTRAINTE_CONTRAINTE-LIBRE.svg",
-    "visuelles-cartes/CONTRAINTE_HONORE-L-ERREUR.svg",
-    "visuelles-cartes/CONTRAINTE_HORIZONTAL.svg",
-    "visuelles-cartes/CONTRAINTE_L-OPPOSE.svg",
-    "visuelles-cartes/CONTRAINTE_MOINS-PLUS.svg",
-    "visuelles-cartes/CONTRAINTE_OCTAVE.svg",
-    "visuelles-cartes/CONTRAINTE_PREMIER-JET-FINAL.svg",
-    "visuelles-cartes/CONTRAINTE_SLOW-MOTION.svg",
-    "visuelles-cartes/CONTRAINTE_ZONE-AVEUGLE.svg",
-    "visuelles-cartes/GIMMICK_ACCORD-CHROMATIQUE.svg",
-    "visuelles-cartes/GIMMICK_ACCORD-SUSPENDU.svg",
-    "visuelles-cartes/GIMMICK_ADD9.svg",
-    "visuelles-cartes/GIMMICK_HARMONIQUE-NATURELLES.svg",
-    "visuelles-cartes/GIMMICK_LINE-CLICHE.svg",
-    "visuelles-cartes/GIMMICK_OPEN-VOICINGS.svg",
-    "visuelles-cartes/HARMONIE_ACCORD-D-EMPRUNT.svg",
-    "visuelles-cartes/HARMONIE_AVOID-NOTES.svg",
-    "visuelles-cartes/HARMONIE_BLUE-NOTE.svg",
-    "visuelles-cartes/HARMONIE_CHROMATISME.svg",
-    "visuelles-cartes/HARMONIE_PENTATONIQUE-STRICTE.svg",
-    "visuelles-cartes/RYTHME_CROCHE-POINTEE.svg",
-    "visuelles-cartes/RYTHME_DECALAGE-DEMI-TEMPS.svg",
-    "visuelles-cartes/RYTHME_DOUBLE-CROCHE.svg",
-    "visuelles-cartes/RYTHME_ONE-NOTE-GROOVE.svg",
-    "visuelles-cartes/RYTHME_SILENCE-TEMPS-FORT.svg",
-    "visuelles-cartes/RYTHME_STACCATO.svg",
-    "visuelles-cartes/RYTHME_SYNCOPE-ET-DU-DEUX.svg",
-    "visuelles-cartes/RYTHME_TRIOLET.svg",
-    "visuelles-cartes/STRUCTURE_ASYMETRIE.svg",
-    "visuelles-cartes/STRUCTURE_BOUCLE-EVOLUTIVE.svg",
-    "visuelles-cartes/STRUCTURE_CLIMAX.svg",
-    "visuelles-cartes/STRUCTURE_CRESCENDO.svg",
-    "visuelles-cartes/STRUCTURE_DIALOGUE.svg",
-    "visuelles-cartes/STRUCTURE_FAUSSE-FIN.svg",
-    "visuelles-cartes/STRUCTURE_FORME-ABA.svg",
-    "visuelles-cartes/STRUCTURE_LONGUE-INTRO.svg",
-    "visuelles-cartes/STRUCTURE_QUESTION-REPONSE.svg",
-    "visuelles-cartes/STRUCTURE_SUITE-ENCHAINEE.svg",
-    "visuelles-cartes/TECHNIQUE_BEND.svg",
-    "visuelles-cartes/TECHNIQUE_GHOST-NOTES.svg",
-    "visuelles-cartes/TECHNIQUE_HAMMER-ON.svg",
-    "visuelles-cartes/TECHNIQUE_HARMONIQUE-ARTIFICIELLE.svg",
-    "visuelles-cartes/TECHNIQUE_LEGATO.svg",
-    "visuelles-cartes/TECHNIQUE_PULL-OFF.svg",
-    "visuelles-cartes/TECHNIQUE_SLIDE.svg",
-    "visuelles-cartes/TECHNIQUE_TREMOLO.svg",
-    "visuelles-cartes/TECHNIQUE_VIBRATO.svg"] },
+    "/visuelles-cartes/CONTRAINTE_CLUSTER.svg",
+    "/visuelles-cartes/CONTRAINTE_CONTRAINTE-LIBRE.svg",
+    "/visuelles-cartes/CONTRAINTE_HONORE-L-ERREUR.svg",
+    "/visuelles-cartes/CONTRAINTE_HORIZONTAL.svg",
+    "/visuelles-cartes/CONTRAINTE_L-OPPOSE.svg",
+    "/visuelles-cartes/CONTRAINTE_MOINS-PLUS.svg",
+    "/visuelles-cartes/CONTRAINTE_OCTAVE.svg",
+    "/visuelles-cartes/CONTRAINTE_PREMIER-JET-FINAL.svg",
+    "/visuelles-cartes/CONTRAINTE_SLOW-MOTION.svg",
+    "/visuelles-cartes/CONTRAINTE_ZONE-AVEUGLE.svg",
+    "/visuelles-cartes/GIMMICK_ACCORD-CHROMATIQUE.svg",
+    "/visuelles-cartes/GIMMICK_ACCORD-SUSPENDU.svg",
+    "/visuelles-cartes/GIMMICK_ADD9.svg",
+    "/visuelles-cartes/GIMMICK_HARMONIQUE-NATURELLES.svg",
+    "/visuelles-cartes/GIMMICK_LINE-CLICHE.svg",
+    "/visuelles-cartes/GIMMICK_OPEN-VOICINGS.svg",
+    "/visuelles-cartes/HARMONIE_ACCORD-D-EMPRUNT.svg",
+    "/visuelles-cartes/HARMONIE_AVOID-NOTES.svg",
+    "/visuelles-cartes/HARMONIE_BLUE-NOTE.svg",
+    "/visuelles-cartes/HARMONIE_CHROMATISME.svg",
+    "/visuelles-cartes/HARMONIE_PENTATONIQUE-STRICTE.svg",
+    "/visuelles-cartes/RYTHME_CROCHE-POINTEE.svg",
+    "/visuelles-cartes/RYTHME_DECALAGE-DEMI-TEMPS.svg",
+    "/visuelles-cartes/RYTHME_DOUBLE-CROCHE.svg",
+    "/visuelles-cartes/RYTHME_ONE-NOTE-GROOVE.svg",
+    "/visuelles-cartes/RYTHME_SILENCE-TEMPS-FORT.svg",
+    "/visuelles-cartes/RYTHME_STACCATO.svg",
+    "/visuelles-cartes/RYTHME_SYNCOPE-ET-DU-DEUX.svg",
+    "/visuelles-cartes/RYTHME_TRIOLET.svg",
+    "/visuelles-cartes/STRUCTURE_ASYMETRIE.svg",
+    "/visuelles-cartes/STRUCTURE_BOUCLE-EVOLUTIVE.svg",
+    "/visuelles-cartes/STRUCTURE_CLIMAX.svg",
+    "/visuelles-cartes/STRUCTURE_CRESCENDO.svg",
+    "/visuelles-cartes/STRUCTURE_DIALOGUE.svg",
+    "/visuelles-cartes/STRUCTURE_FAUSSE-FIN.svg",
+    "/visuelles-cartes/STRUCTURE_FORME-ABA.svg",
+    "/visuelles-cartes/STRUCTURE_LONGUE-INTRO.svg",
+    "/visuelles-cartes/STRUCTURE_QUESTION-REPONSE.svg",
+    "/visuelles-cartes/STRUCTURE_SUITE-ENCHAINEE.svg",
+    "/visuelles-cartes/TECHNIQUE_BEND.svg",
+    "/visuelles-cartes/TECHNIQUE_GHOST-NOTES.svg",
+    "/visuelles-cartes/TECHNIQUE_HAMMER-ON.svg",
+    "/visuelles-cartes/TECHNIQUE_HARMONIQUE-ARTIFICIELLE.svg",
+    "/visuelles-cartes/TECHNIQUE_LEGATO.svg",
+    "/visuelles-cartes/TECHNIQUE_PULL-OFF.svg",
+    "/visuelles-cartes/TECHNIQUE_SLIDE.svg",
+    "/visuelles-cartes/TECHNIQUE_TREMOLO.svg",
+    "/visuelles-cartes/TECHNIQUE_VIBRATO.svg"] },
   { color: "var(--blue-500)", title: "CAGED", desc: <>Cartographie complète du manche — positions majeures, mineures, septièmes et suspendues.</>,
     stats: [{num:"35",lbl:"Cartes recto-verso"},{num:"5",lbl:"Formes"},{num:"∞",lbl:"Combinaisons"}],
     cards: [
-    "visuelles-cartes/CAGED-INTERVALLES_C.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_C7.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_Cm.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_Cm7.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_Cmaj7.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_Csus2.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_Csus4.svg",
-    "visuelles-cartes/CAGED-NOTES_C.svg",
-    "visuelles-cartes/CAGED-NOTES_C7.svg",
-    "visuelles-cartes/CAGED-NOTES_Cm.svg",
-    "visuelles-cartes/CAGED-NOTES_Cm7.svg",
-    "visuelles-cartes/CAGED-NOTES_Cmaj7.svg",
-    "visuelles-cartes/CAGED-NOTES_Csus2.svg",
-    "visuelles-cartes/CAGED-NOTES_Csus4.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_A.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_A7.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_Am.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_Am7.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_Amaj7.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_Asus2.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_Asus4.svg",
-    "visuelles-cartes/CAGED-NOTES_A.svg",
-    "visuelles-cartes/CAGED-NOTES_A7.svg",
-    "visuelles-cartes/CAGED-NOTES_Am.svg",
-    "visuelles-cartes/CAGED-NOTES_Am7.svg",
-    "visuelles-cartes/CAGED-NOTES_Amaj7.svg",
-    "visuelles-cartes/CAGED-NOTES_Asus2.svg",
-    "visuelles-cartes/CAGED-NOTES_Asus4.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_G.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_G7.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_Gm.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_Gm7.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_Gmaj7.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_Gsus2.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_Gsus4.svg",
-    "visuelles-cartes/CAGED-NOTES_G.svg",
-    "visuelles-cartes/CAGED-NOTES_G7.svg",
-    "visuelles-cartes/CAGED-NOTES_Gm.svg",
-    "visuelles-cartes/CAGED-NOTES_Gm7.svg",
-    "visuelles-cartes/CAGED-NOTES_Gmaj7.svg",
-    "visuelles-cartes/CAGED-NOTES_Gsus2.svg",
-    "visuelles-cartes/CAGED-NOTES_Gsus4.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_E.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_E7.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_Em.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_Em7.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_Emaj7.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_Esus2.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_Esus4.svg",
-    "visuelles-cartes/CAGED-NOTES_E.svg",
-    "visuelles-cartes/CAGED-NOTES_E7.svg",
-    "visuelles-cartes/CAGED-NOTES_Em.svg",
-    "visuelles-cartes/CAGED-NOTES_Em7.svg",
-    "visuelles-cartes/CAGED-NOTES_Emaj7.svg",
-    "visuelles-cartes/CAGED-NOTES_Esus2.svg",
-    "visuelles-cartes/CAGED-NOTES_Esus4.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_D.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_D7.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_Dm.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_Dm7.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_Dmaj7.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_Dsus2.svg",
-    "visuelles-cartes/CAGED-INTERVALLES_Dsus4.svg",
-    "visuelles-cartes/CAGED-NOTES_D.svg",
-    "visuelles-cartes/CAGED-NOTES_D7.svg",
-    "visuelles-cartes/CAGED-NOTES_Dm.svg",
-    "visuelles-cartes/CAGED-NOTES_Dm7.svg",
-    "visuelles-cartes/CAGED-NOTES_Dmaj7.svg",
-    "visuelles-cartes/CAGED-NOTES_Dsus2.svg",
-    "visuelles-cartes/CAGED-NOTES_Dsus4.svg"] }];
+    "/visuelles-cartes/CAGED-INTERVALLES_C.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_C7.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_Cm.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_Cm7.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_Cmaj7.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_Csus2.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_Csus4.svg",
+    "/visuelles-cartes/CAGED-NOTES_C.svg",
+    "/visuelles-cartes/CAGED-NOTES_C7.svg",
+    "/visuelles-cartes/CAGED-NOTES_Cm.svg",
+    "/visuelles-cartes/CAGED-NOTES_Cm7.svg",
+    "/visuelles-cartes/CAGED-NOTES_Cmaj7.svg",
+    "/visuelles-cartes/CAGED-NOTES_Csus2.svg",
+    "/visuelles-cartes/CAGED-NOTES_Csus4.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_A.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_A7.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_Am.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_Am7.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_Amaj7.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_Asus2.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_Asus4.svg",
+    "/visuelles-cartes/CAGED-NOTES_A.svg",
+    "/visuelles-cartes/CAGED-NOTES_A7.svg",
+    "/visuelles-cartes/CAGED-NOTES_Am.svg",
+    "/visuelles-cartes/CAGED-NOTES_Am7.svg",
+    "/visuelles-cartes/CAGED-NOTES_Amaj7.svg",
+    "/visuelles-cartes/CAGED-NOTES_Asus2.svg",
+    "/visuelles-cartes/CAGED-NOTES_Asus4.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_G.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_G7.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_Gm.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_Gm7.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_Gmaj7.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_Gsus2.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_Gsus4.svg",
+    "/visuelles-cartes/CAGED-NOTES_G.svg",
+    "/visuelles-cartes/CAGED-NOTES_G7.svg",
+    "/visuelles-cartes/CAGED-NOTES_Gm.svg",
+    "/visuelles-cartes/CAGED-NOTES_Gm7.svg",
+    "/visuelles-cartes/CAGED-NOTES_Gmaj7.svg",
+    "/visuelles-cartes/CAGED-NOTES_Gsus2.svg",
+    "/visuelles-cartes/CAGED-NOTES_Gsus4.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_E.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_E7.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_Em.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_Em7.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_Emaj7.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_Esus2.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_Esus4.svg",
+    "/visuelles-cartes/CAGED-NOTES_E.svg",
+    "/visuelles-cartes/CAGED-NOTES_E7.svg",
+    "/visuelles-cartes/CAGED-NOTES_Em.svg",
+    "/visuelles-cartes/CAGED-NOTES_Em7.svg",
+    "/visuelles-cartes/CAGED-NOTES_Emaj7.svg",
+    "/visuelles-cartes/CAGED-NOTES_Esus2.svg",
+    "/visuelles-cartes/CAGED-NOTES_Esus4.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_D.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_D7.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_Dm.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_Dm7.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_Dmaj7.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_Dsus2.svg",
+    "/visuelles-cartes/CAGED-INTERVALLES_Dsus4.svg",
+    "/visuelles-cartes/CAGED-NOTES_D.svg",
+    "/visuelles-cartes/CAGED-NOTES_D7.svg",
+    "/visuelles-cartes/CAGED-NOTES_Dm.svg",
+    "/visuelles-cartes/CAGED-NOTES_Dm7.svg",
+    "/visuelles-cartes/CAGED-NOTES_Dmaj7.svg",
+    "/visuelles-cartes/CAGED-NOTES_Dsus2.svg",
+    "/visuelles-cartes/CAGED-NOTES_Dsus4.svg"] }];
 
   // Même logique que HowTo : une seule catégorie affichée selon la vision
   const cats = [allCats[vision === "caged" ? 1 : 0]];
@@ -720,41 +656,8 @@ function Categories({ vision = "defis" }) {
 
 }
 
-/* ============== PREUVE SOCIALE ============== */
-function SocialProof() {
-  const t = [
-  { q: "J'ai composé plus en 2 semaines avec ce deck que pendant les 6 derniers mois à noodler tout seul. Je sais pas pourquoi ça marche, ça marche.", who: "Marc", initial: "M", age: 31 },
-  { q: "Je connaissais la théorie par cœur. Le deck m'a forcé à arrêter de réfléchir et à jouer. Première vraie chanson finie depuis 2 ans.", who: "Laura", initial: "L", age: 28 },
-  { q: "Le format physique change tout. Pas de scroll, pas de notif, pas d'onglet. Tu piochesˌ tu joues. C'est con. C'est génial.", who: "Adrien", initial: "A", age: 35 }];
-
-  return (
-    <section className="section section--alt" id="preuve">
-      <div className="container">
-        <div className="section__head">
-          <h2 className="h-section">Ils tournaient en rond.<br />Ils ont décroché.</h2>
-        </div>
-        <div className="testimonials">
-          {t.map((v, i) =>
-          <article className="verbatim" key={i}>
-              <span className="verbatim__qmark">"</span>
-              <p className="verbatim__quote">{v.q}</p>
-              <div className="verbatim__author">
-                <span className="verbatim__avatar">{v.initial}.</span>
-                <div>
-                  <div className="verbatim__name">{v.who[0]}. — {v.age} ans</div>
-                  <div className="verbatim__src">Guitariste, Reddit</div>
-                </div>
-              </div>
-            </article>
-          )}
-        </div>
-      </div>
-    </section>);
-
-}
-
 /* ============== OBJECTION ============== */
-function Objection() {
+export function Objection() {
   return (
     <section className="section" id="objection">
       <div className="container">
@@ -784,7 +687,7 @@ function Objection() {
 }
 
 /* ============== POURQUOI GUITAR FLOW ============== */
-function WhySection() {
+export function WhySection() {
   const pillars = [
     {
       icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>,
@@ -833,7 +736,7 @@ function WhySection() {
 }
 
 /* ============== CTA FINAL ============== */
-function FinalCTA({ bg = "dark" }) {
+export function FinalCTA({ bg = "dark" }) {
   return (
     <section className={"cta cta--" + bg} id="cta">
       <div className="container cta__inner">
@@ -850,46 +753,3 @@ function FinalCTA({ bg = "dark" }) {
     </section>);
 
 }
-
-/* ============== FOOTER ============== */
-function Footer() {
-  return (
-    <footer className="footer">
-      <div className="container footer__inner">
-        <div className="footer__left">
-          <a href="#top" className="logo">Guitar Flow<span className="logo__sq" aria-hidden="true"></span></a>
-        </div>
-        <div className="footer__right">
-          {/* <a href="Blog.html">Blog</a> */}
-          <a href="mailto:remibekka@gmail.com">Contact</a>
-          <a href="/mentions-legales/">Mentions légales</a>
-          <a href="/confidentialite/">Confidentialité</a>
-          <span>From Lyon with love 🎸❤️</span>
-        </div>
-      </div>
-    </footer>);
-
-}
-
-window.Nav = Nav;
-window.Hero = Hero;
-window.Problem = Problem;
-window.HowTo = HowTo;
-window.Categories = Categories;
-window.SocialProof = SocialProof;
-window.Objection = Objection;
-window.WhySection = WhySection;
-window.FinalCTA = FinalCTA;
-window.Footer = Footer;
-
-
-
-
-
-
-
-
-
-
-
-
