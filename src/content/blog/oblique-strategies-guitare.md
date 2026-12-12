@@ -13,11 +13,11 @@ Tu en as peut-être entendu parler dans une interview, un podcast ou un document
 
 ## Ce que sont les Oblique Strategies
 
-Les Oblique Strategies sont un jeu de cartes créé par le musicien et producteur Brian Eno et le peintre Peter Schmidt. En français, on parle parfois de stratégies obliques. La première édition date de 1975, avec un sous-titre qui annonce la couleur : *Over One Hundred Worthwhile Dilemmas*, « plus de cent dilemmes qui en valent la peine ». Plusieurs éditions ont suivi, avec un nombre de cartes qui varie de l'une à l'autre. [À VÉRIFIER : nombre exact de cartes par édition, d'après une source fiable.]
+Les Oblique Strategies sont un jeu de cartes créé par le musicien et producteur Brian Eno et le peintre Peter Schmidt. En français, on parle parfois de stratégies obliques. Le jeu sort en 1975, tiré à 500 exemplaires, avec un sous-titre qui annonce la couleur : *Over One Hundred Worthwhile Dilemmas*, « plus de cent dilemmes qui en valent la peine ». Deux rééditions suivent en 1978 et 1979, puis d'autres, jusqu'à une cinquième édition en 2009, accompagnée d'une application iPhone. Le nombre et le texte des cartes changent d'une édition à l'autre.
 
 Le principe tient en une ligne : quand une session est coincée, tu tires une carte et tu suis la consigne. Pas de théorie, pas de mode d'emploi. Une phrase courte, souvent énigmatique, qui t'oblige à regarder le problème de biais.
 
-Eno s'en est servi en studio, notamment sur des disques de David Bowie. [À VÉRIFIER : quels albums et quels titres exactement, avec une source fiable avant publication.] Pour les dates et l'histoire des éditions, [la page Wikipédia en anglais](https://en.wikipedia.org/wiki/Oblique_Strategies) est un bon point de départ.
+Eno s'en est servi en studio avec David Bowie. Sur l'album *« Heroes »* (1977), les deux musiciens les utilisent pour les morceaux instrumentaux. D'après Eno, « Sense of Doubt » a été fait presque entièrement avec les cartes : avant chaque nouvelle piste enregistrée, chacun tirait une carte et suivait la consigne sans la montrer à l'autre. Sur *Lodger* (1979), des techniques inspirées des cartes vont jusqu'à faire échanger leurs instruments aux musiciens, comme sur « Boys Keep Swinging ». Pour les dates et l'histoire des éditions, [la page Wikipédia en anglais](https://en.wikipedia.org/wiki/Oblique_Strategies) est un bon point de départ.
 
 **À essayer :** repense à ta dernière session qui a tourné en rond. Note sur un papier, en une phrase, à quel moment elle s'est coincée. Tu en auras besoin plus bas.
 
@@ -43,9 +43,9 @@ Les Oblique Strategies ont été écrites pour un producteur, dans un studio. Be
 
 C'est leur force en studio. Guitare en main, c'est un obstacle : une consigne abstraite te laisse devant le manche avec la même question qu'avant. Qu'est-ce que je joue, maintenant ?
 
-Trois exemples de consignes, attribuées à Eno et Schmidt [À VÉRIFIER : formulation exacte de ces trois consignes dans l'édition citée] :
+Trois consignes du jeu :
 
-- *Honor thy error as a hidden intention* : « honore ton erreur comme une intention cachée » ;
+- *Honour thy error as a hidden intention* : « honore ton erreur comme une intention cachée » ;
 - *Repetition is a form of change* : « la répétition est une forme de changement » ;
 - *Use an old idea* : « utilise une vieille idée ».
 
