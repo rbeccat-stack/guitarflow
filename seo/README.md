@@ -1,0 +1,118 @@
+# Stratégie SEO Guitar Flow : lis-moi d'abord
+
+> Point d'entrée de toute session (Claude, ChatGPT…) qui reprend le SEO de guitarflow.fr. Il dit où on en est, ce qui a été décidé et où sont les choses.
+> **Mis à jour le 12 déc. 2026.** Toute session qui fait avancer le SEO met à jour les sections « Journal » et « À faire » avant de commiter.
+
+## En 30 secondes
+
+- **Produit** : deck de 83 cartes pour guitaristes, avec 48 défis créatifs et 35 positions CAGED. Prix prévu : 19,10 €.
+- **Calendrier** : ouverture des ventes fin janvier 2027.
+- **Objectifs** : collecter des emails avant le lancement, puis vendre le deck.
+- **À garder en tête** : le SEO ne portera pas le lancement. On pose les fondations et des aimants à emails ; le trafic organique arrivera entre février et mai 2027.
+- **État au 12 déc.** :
+  - site Astro en ligne, rendu en HTML que Google lit ;
+  - 1 article publié, 3 brouillons pour janvier, 3 briefs d'avance ;
+  - PDF aimant prêt ;
+  - Search Console branchée.
+- **Constat clé des données** : personne ne cherche « jeu de cartes guitare ». La demande porte sur des problèmes (composer, improviser, le manche, le CAGED), sur le cadeau (« idée cadeau guitariste ») et sur « oblique strategies ». Le trafic viendra donc du blog, qui renvoie vers la home. Le détail est dans [cocon.md](cocon.md).
+
+## Décisions de Rémi (ne pas les remettre en cause sans lui)
+
+- **Migration vers Astro** : faite et en ligne depuis le 12 déc.
+- **Blog maison en Markdown** (`src/content/blog/`), avec des URLs plates `/blog/<slug>/`. Aucune URL ne bougera quand les piliers arriveront.
+- **Piliers différés** : `/composer-a-la-guitare/`, `/systeme-caged/`, les pages catégories et les pages cartes passent en phase 4, après le tri des cartes et en principe après le lancement.
+- **Circuit des articles** :
+  1. Claude écrit le brief (`briefs/`) ;
+  2. ChatGPT ([prompt-chatgpt-redacteur.md](prompt-chatgpt-redacteur.md)) ou Claude écrit le brouillon ;
+  3. Rémi ajoute son vécu ;
+  4. Claude intègre et publie.
+- **Pas d'offre (prix) dans les données structurées** avant l'ouverture des ventes. Le title de la home reste « le jeu de cartes créatif pour guitaristes » jusqu'au lancement.
+- **Oblique Strategies** : l'œuvre de Brian Eno et Peter Schmidt peut être citée comme inspiration, sans laisser croire à un partenariat ni reproduire le jeu.
+- **Script HubSpot** : le différer est un levier de performance connu, mais Rémi n'a pas décidé. Ne pas l'appliquer ni le reproposer sans qu'il en parle.
+
+## Journal
+
+| Date | Fait | Où |
+|---|---|---|
+| 11 déc. | Audit (voir ci-dessous) et plan d'exécution | plan d'origine : `~/.claude/plans/hello-va-dans-hidden-token-of-c8d3d757-079c-49b3-80af-3039d7be6c9d.md` |
+| 11 déc. | Migration Astro : HTML rendu au build, `robots.txt`, sitemap, JSON-LD, redirections 301 des anciennes `.html`, encadré d'inscription dans les articles (`location: article`) | PR rbeccat-stack/guitarflow#7 |
+| 11 déc. | Phase 2 : 45 mots-clés tirés de l'autocomplétion Google FR, carte du cocon, prompt ChatGPT, 3 premiers briefs, guide Search Console | `seo/` |
+| 12 déc. | PDF « Les 5 formes CAGED », 3 brouillons de janvier, 3 briefs suivants, en-têtes de cache, page 404 | `public/assets/pdf/`, `src/content/blog/`, `vercel.json`, `src/pages/404.astro` |
+| 12 déc. | HubSpot réparé : option `article` de la propriété `location`, création de contacts réactivée sur le formulaire | voir les pièges HubSpot dans `CLAUDE.md` |
+| 12 déc. | **PR #7 mergée, prod vérifiée** : redirections, sitemap, JSON-LD, `/cours/`, `/api/cours` | guitarflow.fr |
+| 12 déc. | **Inscription réelle testée en prod** depuis le blog : contact HubSpot créé avec « Article de blog » | HubSpot |
+| 12 déc. | **Search Console** : propriété Domaine validée, liée à GA4, sitemap envoyé, indexation demandée pour `/` et `/blog/`. Piège rencontré : Chrome était connecté au compte de démo Google, d'où le blocage de la liaison GA4 | [guide-search-console.md](guide-search-console.md) |
+| 12 déc. | Faits de l'article Oblique Strategies sourcés : éditions, albums de Bowie, texte des cartes | `src/content/blog/oblique-strategies-guitare.md` |
+
+**Audit du 11 déc.** :
+- la home était rendue à 100 % dans le navigateur (React et Babel) : HTML vide pour Google, Bing et les IA ;
+- pas de `robots.txt` ni de sitemap ;
+- blog orphelin, sans balises SEO ni capture d'email ;
+- aucune donnée structurée.
+
+**Performance mobile** (Lighthouse, la référence pour comparer plus tard) :
+
+| Mesure | Avant, en prod | Après, en local |
+|---|---|---|
+| Score de performance | 26 | 42 |
+| Affichage du plus grand élément (LCP) | 11,3 s | 5,9 s |
+| Temps de blocage (TBT) | 6,7 s | 1,9 s |
+
+À re-mesurer en prod avec PageSpeed. Le plus gros coût restant est le script d'analyse HubSpot.
+
+## Phases
+
+| Phase | Contenu | État |
+|---|---|---|
+| 1. Fondations techniques | Astro, robots, sitemap, JSON-LD, redirections, cache, 404 | ✅ en ligne le 12 déc. |
+| 1 bis. Search Console | Propriété, TXT chez Hostinger, GA4, sitemap | ✅ 12 déc. Reste à vérifier le sitemap le 15 déc. |
+| 2. Mots-clés et cocon | `mots-cles.csv`, `cocon.md`, briefs, PDF | ✅ sauf les **volumes** (colonne vide) |
+| 3. Contenu, janvier | 1 article par semaine, calendrier dans [cocon.md](cocon.md#calendrier-phase-3-janvier-2027-lancement-fin-janvier) | brouillons prêts, en attente du vécu de Rémi |
+| Lancement, fin janvier | Prix et disponibilité dans les données structurées de la home, page `/cadeau-guitariste/`, title de la home revu avec les volumes | à faire |
+| 4. Piliers et pages cartes | 2 piliers, 6 catégories, pages cartes et positions, puis pilotage mensuel avec la Search Console | différé |
+
+## À faire
+
+**Rémi** (rappel Google Agenda le 31 déc. à 9 h 30, avec le détail de chaque trou des brouillons) :
+- 13 déc. : trier les cartes, puis donner la liste finale à Claude, qui vérifie qu'aucun brouillon ne cite une carte retirée.
+- 15 déc. : vérifier que le sitemap est en « Opération effectuée » dans la Search Console.
+- Avant le 5 janv. :
+  - mesurer les volumes (Keyword Planner, ou DidYouSEO via `/mcp`), à reporter dans `mots-cles.csv`, puis choisir l'article du 26 janv. (improviser ou apprendre le manche) ;
+  - créer dans HubSpot l'e-mail automatique qui envoie le PDF ;
+  - écrire le vécu de l'article CAGED.
+- Avant le 12 janv. : vécu de l'article Composer, et jouer ses 3 grilles d'accords.
+- Avant le 19 janv. : vécu de l'article Oblique Strategies, et valider l'hommage à Eno.
+
+**Claude** (sur demande de Rémi) :
+- Intégrer le vécu que Rémi dicte, puis publier : retirer `draft`, transformer les `[LIEN : …]` en vrais liens, lancer un build et vérifier.
+- Remplir le `<!-- TODO PDF -->` de l'article CAGED une fois l'e-mail HubSpot en place.
+- Réécrire l'article sur les licks (brief prêt dans `briefs/approprier-un-lick.md`), une fois le vécu de Rémi obtenu.
+- Mettre à jour les priorités de `cocon.md` avec les volumes.
+- Préparer le lancement, puis la phase 4.
+
+## Où sont les choses
+
+| Quoi | Où |
+|---|---|
+| Carte du cocon, maillage, calendrier de janvier, statut de chaque article | [cocon.md](cocon.md) |
+| Mots-clés : cluster, intention, page cible, priorité (volumes à remplir) | [mots-cles.csv](mots-cles.csv) (UTF-8, séparateur `;`) |
+| Briefs d'articles | [briefs/](briefs/) |
+| Prompt de rédaction pour ChatGPT : voix, interdits, marqueurs | [prompt-chatgpt-redacteur.md](prompt-chatgpt-redacteur.md) |
+| Branchement de la Search Console | [guide-search-console.md](guide-search-console.md) |
+| Source et script du PDF CAGED | [pdf-caged/](pdf-caged/) ; régénération décrite dans `CLAUDE.md` |
+| Articles et brouillons | `../src/content/blog/` |
+| Architecture, conventions des brouillons, pièges HubSpot, en-têtes de cache | `../CLAUDE.md` |
+| Ton, cible, mots interdits | `../PRODUCT.md` |
+| Journal de bord de Rémi | Notion, base « Carte de la quête », quête Guitar Flow (entrée seulement quand Rémi le demande) |
+
+## Règles pour une session qui reprend
+
+1. Lire `../CLAUDE.md`, `../PRODUCT.md`, ce fichier, puis `cocon.md`.
+2. Travailler sur `main` : un push déclenche le déploiement Vercel. Lancer `npm run build` avant chaque commit, puis vérifier qu'aucun brouillon n'apparaît dans `dist/`.
+3. Ne jamais inventer de vécu, de témoignage, de chiffre ou de citation. Utiliser les marqueurs `[VÉCU RÉMI : …]` et `[À VÉRIFIER : …]`, et sourcer tout fait historique ou musical.
+4. HubSpot : une preview `*.vercel.app` ne peut pas tester l'inscription. Tester en prod. Ne pas modifier les propriétés ni le formulaire sans Rémi.
+5. Mesure :
+   - GTM `GTM-5CZRC24J` et GA4 `G-L77LNK88ZH` ne comptent qu'après l'accord cookies ;
+   - **la Search Console est la source de vérité du SEO** ;
+   - les leads se lisent dans HubSpot (`location` vaut `hero`, `cta` ou `article`).
+6. En fin de session : mettre à jour le Journal, les Phases et l'À faire de ce fichier, ainsi que le statut des articles dans `cocon.md`.

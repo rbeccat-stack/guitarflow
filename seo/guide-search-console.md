@@ -1,5 +1,14 @@
 # Guide : brancher Google Search Console (≈ 15 min)
 
+> **Fait le 12 déc. 2026** :
+> - propriété Domaine `guitarflow.fr` validée et liée à GA4 ;
+> - `sitemap-index.xml` envoyé ;
+> - indexation demandée pour `/` et `/blog/`.
+>
+> **Reste** : vérifier le 15 déc. que le sitemap est passé en « Opération effectuée ».
+>
+> **Piège rencontré** : si la liaison GA4 ne propose pas la bonne propriété, vérifier le compte Google actif dans Chrome (il était sur le compte de démo Google).
+
 La Search Console est **la source de vérité du SEO** : GA4 ne compte que les visiteurs qui acceptent les cookies, alors que la Search Console voit toutes les recherches, tous les clics et les problèmes d'indexation.
 
 Les étapes 1 à 4 peuvent se faire **tout de suite**, avant le merge de la PR. Les étapes 5 et 6 se font **après le merge**.

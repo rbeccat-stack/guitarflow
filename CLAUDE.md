@@ -48,7 +48,8 @@ public/                       servi tel quel : tracking.js, hubspot.js, robots.t
                               assets/ (dont assets/pdf/), visuelles-cartes/, cours/, mentions-legales/, confidentialite/
 api/cours.js                  fonction Vercel (CommonJS) : NE PAS ajouter "type": "module" à package.json
 vercel.json                   build + redirections 301 des anciennes URL (.html) + en-têtes HTTP (cache, noindex PDF)
-seo/                          stratégie SEO, non servie : cocon.md, mots-cles.csv, briefs/, pdf-caged/ (source du PDF)
+seo/                          stratégie SEO, non servie. Point d'entrée : seo/README.md (état, décisions,
+                              journal, à faire). Puis cocon.md, mots-cles.csv, briefs/, pdf-caged/ (source du PDF)
 ```
 
 **Rendu serveur (SSR) :** tout ce qui touche `window`, `document` ou `localStorage` doit vivre dans un `useEffect` ou un gestionnaire d'événement, jamais dans le corps d'un composant : le build tourne dans Node et plante sinon. L'accueil est rendu en vision `defis` ; si le visiteur avait choisi CAGED, un script du `<head>` (Base.astro, `home`) pose `html.vision-pending` qui masque `#root` le temps que `App.jsx` applique la vision (filet de sécurité 2,5 s).

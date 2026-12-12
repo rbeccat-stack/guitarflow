@@ -1,5 +1,7 @@
 # Cocon sémantique Guitar Flow
 
+> Vue d'ensemble de la stratégie, journal et à faire : [README.md](README.md).
+
 > Carte dessinée le 11 déc. 2026 à partir des suggestions de recherche Google réelles (France, `hl=fr`) : voir `mots-cles.csv`.
 > Les **volumes mensuels restent à mesurer** (Google Keyword Planner, ou DidYouSEO une fois authentifié). Les priorités ci-dessous sont des hypothèses à confirmer avec eux.
 
@@ -58,9 +60,9 @@ Chaque article porte déjà son futur pilier dans le champ `theme` (`composer` o
 
 ## Calendrier phase 3 (janvier 2027, lancement fin janvier)
 
-| Semaine | Article | Mot-clé principal | Pourquoi maintenant | Statut (11 déc. 2026) |
+| Semaine | Article | Mot-clé principal | Pourquoi maintenant | Statut (12 déc. 2026) |
 |---|---|---|---|---|
-| 5 janv. | `/blog/systeme-caged-guitare/` + PDF 5 formes | système caged guitare | Moitié du deck, demande PDF = aimant à emails | Brouillon écrit (`draft: true`) · PDF prêt (`public/assets/pdf/`) · reste : `[VÉCU RÉMI]` ×3, option HubSpot `article`, e-mail qui envoie le PDF |
+| 5 janv. | `/blog/systeme-caged-guitare/` + PDF 5 formes | système caged guitare | Moitié du deck, demande PDF = aimant à emails | Brouillon écrit (`draft: true`) · PDF prêt (`public/assets/pdf/`) · option HubSpot `article` faite · reste : `[VÉCU RÉMI]` ×3, e-mail HubSpot qui envoie le PDF, puis le `<!-- TODO PDF -->` |
 | 5 janv. | Réécriture `/blog/approprier-un-lick/` | lick guitare (+ lick blues guitare) | Déjà en ligne, ajouter le vécu de Rémi | Brief écrit (`briefs/approprier-un-lick.md`) · réécriture à faire |
 | 12 janv. | `/blog/composer-une-chanson-guitare/` | comment composer une chanson à la guitare | Cœur du problème des défis créatifs | Brouillon écrit · reste : `[VÉCU RÉMI]` ×3, `[À VÉRIFIER]` ×1 |
 | 19 janv. | `/blog/oblique-strategies-guitare/` | oblique strategies | Concurrence FR faible, adéquation produit maximale | Brouillon écrit · reste : `[VÉCU RÉMI]` ×2, faits historiques sourcés le 12 déc. · `[À VÉRIFIER]` ×1 (validation de l'hommage à Eno) |
