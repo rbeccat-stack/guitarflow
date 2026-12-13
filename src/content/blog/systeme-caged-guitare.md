@@ -122,7 +122,7 @@ Quand ça passe, ajoute la forme suivante. Puis les cinq.
 
 Si tu cherches une méthode CAGED pour débutant, la seule règle à garder est là : peu de formes, beaucoup de jeu.
 
-[VÉCU RÉMI : l'erreur que tu as faite toi-même en découvrant le CAGED, et ce qui t'a fait décrocher (ou tenir).]
+Mon erreur à moi, c'était de croire que c'était compliqué. En fait, c'est très simple, mais il faut se creuser la tête un minimum. On n'en a juste plus l'habitude.
 
 ## Ta prochaine session
 
