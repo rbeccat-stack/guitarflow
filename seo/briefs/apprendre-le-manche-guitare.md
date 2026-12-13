@@ -1,6 +1,6 @@
 # Brief : Apprendre le manche de la guitare
 
-> En concurrence avec `improviser-a-la-guitare` pour le créneau du 26 janv. : Rémi tranche avec les volumes (Keyword Planner ou DidYouSEO). L'autre passe en février.
+> Créneau du 26 janv. Le brief concurrent `improviser-a-la-guitare` a été retiré le 13 déc. 2026 : le deck ne se présente plus comme un outil d'impro (voir `PRODUCT.md`).
 
 ## Vue d'ensemble
 - **URL** : `/blog/apprendre-le-manche-guitare/` (fichier `src/content/blog/apprendre-le-manche-guitare.md`)
@@ -37,7 +37,7 @@
 - **H2 Les octaves : une note, toutes ses positions** : les formes d'octave pour passer d'une corde à l'autre (règle des 2 cases, puis 3 cases au passage de la corde de Si). Exercice : trouver tous les Do entre la case 1 et la case 15, chronomètre en main.
 - **H2 Le système CAGED comme carte du manche** : cinq formes d'accords qui s'emboîtent couvrent tout le manche ; chaque forme est une zone, pas un accord. Lien vers l'article CAGED ; mention du PDF (voir dépendances). Pas de redite de l'article CAGED : 150 à 250 mots, schéma des 5 zones.
 - **H2 4 exercices pour connaître son manche** (cœur de l'article, une H3 par exercice, chacun reprend une carte du deck, texte vérifié sur les SVG) :
-  - *H3 Une seule corde* : carte CONTRAINTE_HORIZONTAL (« ne jouer que sur une seule corde », repérer sa gamme sur toute la corde et improviser).
+  - *H3 Une seule corde* : carte CONTRAINTE_HORIZONTAL (« ne jouer que sur une seule corde », repérer sa gamme sur toute la corde et y chercher un riff ou une mélodie).
   - *H3 La même phrase à l'octave* : carte CONTRAINTE_OCTAVE (une phrase dans les graves, puis répétée à l'octave supérieure).
   - *H3 Ta zone d'ombre* : carte CONTRAINTE_ZONE-AVEUGLE (identifier l'endroit du manche qui fait peur et y rester jusqu'à ce qu'il devienne familier).
   - *H3 Une forme tirée au sort* : une carte CAGED du deck, un accord à jouer dans cette forme et nulle part ailleurs. [VÉCU RÉMI : ce que tu fais quand tu tires une carte CAGED]
@@ -64,7 +64,7 @@ Pas de FAQ.
 
 ## Maillage interne
 - [LIEN : /blog/systeme-caged-guitare/ | système CAGED] dans le H2 CAGED (même pilier)
-- [LIEN : /blog/improviser-a-la-guitare/ | improviser à la guitare] dans l'exercice « Une seule corde » (pont caged ↔ composer)
+- [LIEN : /blog/composer-une-chanson-guitare/ | composer une chanson à la guitare] dans l'exercice « Une seule corde » : le riff trouvé sur une corde devient une idée de morceau (pont caged ↔ composer)
 - [LIEN : /blog/approprier-un-lick/ | transposer un lick] dans le H2 octaves (lien réel, article publié)
 - [LIEN futur : /blog/notes-manche-guitare/ | les notes du manche] (quand l'article existera)
 - `/#categories` : les 35 positions CAGED du deck (lien réel)

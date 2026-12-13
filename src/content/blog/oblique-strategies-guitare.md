@@ -63,7 +63,7 @@ Si une des trois manque, tu retombes dans tes habitudes au bout de trente second
 
 Traduire, c'est transformer une idée en geste précis : une corde, une case, un rythme, une durée. Trois traductions possibles.
 
-**Honorer l'erreur.** Improvise sur une boucle ou une suite d'accords. À la première fausse note, arrête-toi. Rejoue-la, volontairement. Puis construis une phrase qui y mène, comme si tu l'avais voulue. La fausse note devient le centre de la phrase.
+**Honorer l'erreur.** Cherche une idée de morceau sur une boucle ou une suite d'accords. À la première fausse note, arrête-toi. Rejoue-la, volontairement. Puis construis une phrase qui y mène, comme si tu l'avais voulue. La fausse note devient le centre de la phrase.
 
 Le deck Guitar Flow a sa propre carte « Honore l'erreur », un clin d'œil assumé à celle d'Eno. [À VÉRIFIER : Rémi valide qu'on présente cette carte comme un hommage ; sinon, retirer cette phrase.]
 

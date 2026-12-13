@@ -46,7 +46,7 @@ Ici, on modifie la nature même de la phrase. Prends ton lick mineur et adapte-l
 
 ## Le laboratoire d'appropriation
 
-C'est la phase finale. Garde le squelette harmonique du plan et utilise-le comme gamme de référence pour improviser. Modifie les autres variables :
+C'est la phase finale. Garde le squelette harmonique du plan et utilise-le comme gamme de référence pour écrire une phrase à toi : un riff, une intro, un pont pour un de tes morceaux. Modifie les autres variables :
 
 - **Rythme** : alterne le débit, décale les accents.
 - **Intention** : change la dynamique, joue sur l'attaque du médiator et les silences.

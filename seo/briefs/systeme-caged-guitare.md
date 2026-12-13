@@ -29,7 +29,7 @@
 - **H2 Lire les intervalles, pas seulement les notes** : fondamentale, tierce, quinte dans chaque forme. Pourquoi c'est la clé pour passer au mineur, aux 7e et aux sus (on bouge une seule note). Mentionner que les cartes CAGED du deck ont les intervalles au recto et les noms des notes au verso.
 - **H2 3 exercices guitare en main** (cœur de l'article, reprend les modes de jeu du deck) :
   - *Transposition* : une progression que tu connais, rejouée dans une autre forme ;
-  - *Prison* : improviser 5 minutes sans quitter une seule forme ;
+  - *Prison* : chercher un riff ou une mélodie 5 minutes sans quitter une seule forme ;
   - *Liaison* : enchaîner deux formes voisines sans couper le son.
 - **H2 Les erreurs qui font décrocher** : apprendre les 5 formes d'un coup ; les voir comme des accords et pas comme des zones ; oublier de chanter les intervalles. [VÉCU RÉMI]
 - **H2 Ta prochaine session** : une forme par semaine, une contrainte par session. Proposition concrète pour les 7 prochains jours.
@@ -63,7 +63,7 @@ Pas de FAQ (le format numéroté couvre déjà les questions).
 ## Concurrence (FR)
 - guitare-improvisation.com : PDF et vidéo sur les 5 positions de Do, approche théorique.
 - Skillshare : cours payants. Contenu anglophone abondant (Premier Guitar, D'Addario).
-- **Ce qui manque en français** : des exercices concrets pour *utiliser* le CAGED en compo et en impro, pas seulement le comprendre.
+- **Ce qui manque en français** : des exercices concrets pour *utiliser* le CAGED pour composer, pas seulement le comprendre.
 
 ## Différenciation
 - Approche par **contraintes** (Transposition, Prison, Liaison) : on joue au lieu d'apprendre des schémas.

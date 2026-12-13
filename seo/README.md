@@ -28,6 +28,7 @@
   4. Claude intègre et publie.
 - **Pas d'offre (prix) dans les données structurées** avant l'ouverture des ventes. Le title de la home reste « le jeu de cartes créatif pour guitaristes » jusqu'au lancement.
 - **Oblique Strategies** : l'œuvre de Brian Eno et Peter Schmidt peut être citée comme inspiration, sans laisser croire à un partenariat ni reproduire le jeu.
+- **Composer, pas improviser (13 déc.)** : testé en impro, le deck demande un niveau d'expert que ni Rémi ni la cible n'ont. Il se présente uniquement pour composer ; les deux decks (défis créatifs et CAGED) restent. Le cluster « improviser » est abandonné et son brief retiré : détail dans [cocon.md](cocon.md) et `../PRODUCT.md`.
 - **Script HubSpot** : le différer est un levier de performance connu, mais Rémi n'a pas décidé. Ne pas l'appliquer ni le reproposer sans qu'il en parle.
 
 ## Journal
@@ -44,6 +45,7 @@
 | 12 déc. | **Search Console** : propriété Domaine validée, liée à GA4, sitemap envoyé, indexation demandée pour `/` et `/blog/`. Piège rencontré : Chrome était connecté au compte de démo Google, d'où le blocage de la liaison GA4 | [guide-search-console.md](guide-search-console.md) |
 | 12 déc. | Faits de l'article Oblique Strategies sourcés : éditions, albums de Bowie, texte des cartes | `src/content/blog/oblique-strategies-guitare.md` |
 | 13 déc. | Prod revérifiée : `robots.txt`, sitemap à 3 URL sans brouillon, brouillons en 404, anciennes `.html` et domaine nu en 308, PDF en `noindex`, cache `/_astro/` à 1 an. Perf mobile mesurée en prod | section « Performance mobile » ci-dessous |
+| 13 déc. | **Impro retirée du site** : hero, modes de jeu (Hardcore mode supprimé), meta, blog, PDF CAGED régénéré, brief `improviser-a-la-guitare` supprimé, 26 janv. attribué à `apprendre-le-manche-guitare` | PR « Recentrer le site sur la composition » |
 | 13 déc. | Mesure des volumes tentée : DidYouSEO indisponible (et réglé sur les US), Google Trends sous le seuil pour toutes les requêtes ciblées. Keyword Planner reste la seule source | `cocon.md`, « À trancher par Rémi » |
 
 **Audit du 11 déc.** :
@@ -84,7 +86,7 @@ Mesure du 13 déc. : Lighthouse 12 lancé depuis le PC de Rémi contre la prod, 
 - 13 déc. : trier les cartes, puis donner la liste finale à Claude, qui vérifie qu'aucun brouillon ne cite une carte retirée.
 - 15 déc. : vérifier que le sitemap est en « Opération effectuée » dans la Search Console.
 - Avant le 5 janv. :
-  - mesurer les volumes avec Keyword Planner (France, français), à reporter dans `mots-cles.csv`, puis choisir l'article du 26 janv. (improviser ou apprendre le manche). DidYouSEO renvoie des volumes US et Google Trends est trop grossier pour ces requêtes : voir « À trancher » dans `cocon.md`. Rémi s'occupe de l'accès Google Ads ; Claude remplit ensuite le CSV et les priorités ;
+  - mesurer les volumes avec Keyword Planner (France, français), à reporter dans `mots-cles.csv`, (le 26 janv. est attribué à « apprendre le manche » depuis le retrait de l'impro ; inutile de mesurer le cluster « improviser »). DidYouSEO renvoie des volumes US et Google Trends est trop grossier pour ces requêtes : voir « À trancher » dans `cocon.md`. Rémi s'occupe de l'accès Google Ads ; Claude remplit ensuite le CSV et les priorités ;
   - créer dans HubSpot l'e-mail automatique qui envoie le PDF ;
   - écrire le vécu de l'article CAGED.
 - Avant le 12 janv. : vécu de l'article Composer, et jouer ses 3 grilles d'accords.

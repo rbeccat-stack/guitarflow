@@ -857,7 +857,8 @@ body[data-density="tight"] .hero__sub { font-size: 17px; }
 }
 /* Une seule vision affichée à la fois : le panneau prend toute la largeur du
    container (bridé à 780px, il laissait un vide à droite sur grand écran) et
-   ses trois modes de jeu passent en colonnes dès qu'il y a la place. */
+   ses modes de jeu passent en colonnes dès qu'il y a la place (une colonne par
+   mode : --uses, posé inline par HowTo ; 2 en vision défis, 3 en vision CAGED). */
 .usage-grid--single { grid-template-columns: minmax(0, 1fr); }
 /* Bande de couleur de catégorie : 1px de bordure + 2px d'ombre interne.
    Un border-top de 3px sur un coin arrondi s'effilait en biseau vers le
@@ -927,7 +928,7 @@ body[data-density="tight"] .hero__sub { font-size: 17px; }
   .usage-grid--single .usage-panel { padding: 36px 40px 38px; }
   .usage-grid--single .usage-list {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--uses, 3), minmax(0, 1fr));
     margin-top: 32px;
     padding-top: 28px;
     border-top: 1px solid var(--border-1);
@@ -940,7 +941,7 @@ body[data-density="tight"] .hero__sub { font-size: 17px; }
   }
   .usage-grid--single .use-case:first-child { padding-left: 0; border-left: 0; }
   .usage-grid--single .use-case:last-child { padding-right: 0; }
-  /* nom puis étiquette empilés : même structure dans les trois colonnes,
+  /* nom puis étiquette empilés : même structure dans toutes les colonnes,
      quelle que soit la longueur du nom */
   .usage-grid--single .use-case__line {
     flex-direction: column; align-items: flex-start; gap: 10px;

@@ -5,8 +5,8 @@ export type Post = CollectionEntry<"blog">;
 
 export const THEMES: Record<Post["data"]["theme"], { label: string; blurb: string }> = {
   composer: {
-    label: "Composer & improviser",
-    blurb: "Sortir des automatismes, finir ses idées, improviser autrement.",
+    label: "Composer",
+    blurb: "Sortir des automatismes, trouver ses idées et aller au bout de ses morceaux.",
   },
   caged: {
     label: "Le manche & le CAGED",

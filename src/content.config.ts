@@ -15,7 +15,7 @@ const blog = defineCollection({
     description: z.string().max(170),
     /** Chapeau affiché sous le titre. */
     lede: z.string().optional(),
-    /** Thème = futur pilier du cocon : composer (créativité, compo, impro) ou caged (manche). */
+    /** Thème = futur pilier du cocon : composer (créativité, compo) ou caged (manche). */
     theme: z.enum(["composer", "caged"]),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
