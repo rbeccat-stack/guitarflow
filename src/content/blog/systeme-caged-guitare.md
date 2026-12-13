@@ -136,6 +136,6 @@ Une forme par semaine, une contrainte par session. Pour les sept prochains jours
 6. **Jour 6** : Liaison entre la forme de Do et la forme de La, pivot corde 5.
 7. **Jour 7** : écris C, A, G, E, D sur cinq papiers. Tires-en un. Dix minutes de Prison dans cette forme.
 
-[VÉCU RÉMI : ce que tu fais toi, concrètement, quand tu tires une carte CAGED avant de jouer.]
+Un usage que j'aime bien : quand tu apprends un morceau, il reste souvent dans une seule zone CAGED. Tire une carte CAGED et essaie de le jouer dans une autre zone du manche. Tu peux même la combiner avec une carte défi.
 
 Commence ce soir par la forme de Mi : c'est celle que tes doigts connaissent déjà.
