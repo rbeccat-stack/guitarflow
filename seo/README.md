@@ -1,7 +1,7 @@
 # Stratégie SEO Guitar Flow : lis-moi d'abord
 
 > Point d'entrée de toute session (Claude, ChatGPT…) qui reprend le SEO de guitarflow.fr. Il dit où on en est, ce qui a été décidé et où sont les choses.
-> **Mis à jour le 12 déc. 2026.** Toute session qui fait avancer le SEO met à jour les sections « Journal » et « À faire » avant de commiter.
+> **Mis à jour le 13 déc. 2026.** Toute session qui fait avancer le SEO met à jour les sections « Journal » et « À faire » avant de commiter.
 
 ## En 30 secondes
 
@@ -43,6 +43,7 @@
 | 12 déc. | **Inscription réelle testée en prod** depuis le blog : contact HubSpot créé avec « Article de blog » | HubSpot |
 | 12 déc. | **Search Console** : propriété Domaine validée, liée à GA4, sitemap envoyé, indexation demandée pour `/` et `/blog/`. Piège rencontré : Chrome était connecté au compte de démo Google, d'où le blocage de la liaison GA4 | [guide-search-console.md](guide-search-console.md) |
 | 12 déc. | Faits de l'article Oblique Strategies sourcés : éditions, albums de Bowie, texte des cartes | `src/content/blog/oblique-strategies-guitare.md` |
+| 13 déc. | Prod revérifiée : `robots.txt`, sitemap à 3 URL sans brouillon, brouillons en 404, anciennes `.html` et domaine nu en 308, PDF en `noindex`, cache `/_astro/` à 1 an. Perf mobile mesurée en prod | section « Performance mobile » ci-dessous |
 
 **Audit du 11 déc.** :
 - la home était rendue à 100 % dans le navigateur (React et Babel) : HTML vide pour Google, Bing et les IA ;
@@ -52,13 +53,18 @@
 
 **Performance mobile** (Lighthouse, la référence pour comparer plus tard) :
 
-| Mesure | Avant, en prod | Après, en local |
-|---|---|---|
-| Score de performance | 26 | 42 |
-| Affichage du plus grand élément (LCP) | 11,3 s | 5,9 s |
-| Temps de blocage (TBT) | 6,7 s | 1,9 s |
+| Mesure | Avant, en prod (11 déc.) | Après, en local (11 déc.) | Après, en prod (13 déc.) : accueil | Après, en prod (13 déc.) : article |
+|---|---|---|---|---|
+| Score de performance | 26 | 42 | 43 à 51 | 49 à 50 |
+| Affichage du plus grand élément (LCP) | 11,3 s | 5,9 s | 4,0 à 4,6 s | 4,7 à 4,8 s |
+| Temps de blocage (TBT) | 6,7 s | 1,9 s | 2,5 à 2,7 s | 1,7 à 1,8 s |
+| Décalage de mise en page (CLS) | | | 0 | 0 |
 
-À re-mesurer en prod avec PageSpeed. Le plus gros coût restant est le script d'analyse HubSpot.
+Mesure du 13 déc. : Lighthouse 12 lancé depuis le PC de Rémi contre la prod, en mobile, 2 passages par page (`/` et `/blog/approprier-un-lick/`). L'API PageSpeed avait épuisé son quota gratuit ce jour-là.
+- Le chiffre local du 11 déc. n'a pas été pris dans les mêmes conditions : la comparaison utile est celle avec la prod d'avant (26 → environ 47).
+- L'antivirus Kaspersky du PC injecte un script dans chaque page (environ 50 ms de blocage) : une mesure sur pagespeed.web.dev sera un peu plus propre.
+- D'où vient le TBT : script d'analyse HubSpot (`hs-analytics`) 2,2 s sur l'accueil et 1,5 s sur l'article, GTM 0,3 à 0,4 s.
+- Élément LCP : une carte SVG du deck sur l'accueil, le chapeau (`.article__intro`) sur l'article.
 
 ## Phases
 
