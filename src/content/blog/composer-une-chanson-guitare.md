@@ -58,6 +58,8 @@ Trois formes qui marchent :
 
 Un repère pour la durée : à 100 battements par minute en 4/4, une mesure dure 2,4 secondes. Un morceau de trois minutes, c'est donc environ 75 mesures. La structure d'exemple ci-dessus en compte 48 : un peu moins de deux minutes à ce tempo. C'est un bon squelette. La longueur viendra en répétant, pas en ajoutant des parties.
 
+Où trouver ces cadres ? Dans les morceaux des autres, à condition de les apprendre en entier. Beaucoup de guitaristes, moi le premier, n'en apprennent que les parties intéressantes : le riff, le solo. C'est justement pour ça qu'on ne sait pas finir les siens. Apprendre un morceau du début à la fin, c'est intégrer comment il démarre, comment il tient au milieu et comment il se termine. Ensuite, tu fais pareil avec les tiens.
+
 **Contrainte :** la structure tient sur une ligne. Une case vide est un trou à remplir, pas une raison d'abandonner.
 
 ## Fais naître le refrain par le contraste
