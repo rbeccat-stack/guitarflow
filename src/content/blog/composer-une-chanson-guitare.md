@@ -102,8 +102,6 @@ La règle : enregistre le morceau en entier, tel quel, avec ses défauts. Puis i
 
 C'est une des cartes du deck Guitar Flow, « Premier jet final » : joue ou enregistre comme si c'était le live de ta vie, sans revenir en arrière. Tirer la consigne au hasard, plutôt que la choisir, t'évite de négocier avec toi-même. C'est le principe des cartes qui servent à [LIEN : /blog/oblique-strategies-guitare/ | piocher une contrainte au hasard].
 
-[VÉCU RÉMI : un morceau que tu as fini grâce à cette règle, ou un que tu as perdu à force de le retoucher.]
-
 Pourquoi 24 heures ? Parce que juste après avoir joué, tu entends ce que tu voulais faire. Le lendemain, tu entends ce que tu as fait, comme quelqu'un d'autre l'entendrait. Et pourquoi une seule passe : parce que la deuxième ouvre la troisième. Dans cette passe, trois choses au maximum. Un tempo, une transition, un mot.
 
 **Contrainte :** une prise. Si tu te trompes, tu continues. L'erreur fait partie du morceau.
@@ -118,6 +116,6 @@ Un minuteur, ta guitare, ton téléphone pour enregistrer. Pas plus.
 4. **25 à 35 min :** construis le refrain en changeant une seule chose.
 5. **35 à 45 min :** enregistre le squelette en entier, yaourt compris. Une prise.
 
-[VÉCU RÉMI : ce qui est sorti la première fois que tu as fait une session de ce genre, même si c'était bancal.]
+Moi, en général, je prends une idée et je la file aussi loin que possible, sans réfléchir à la qualité. C'est important : il faut faire beaucoup de bouses pour espérer en sortir une bonne.
 
 À la fin, tu n'as pas une chanson parfaite. Tu as une chanson finie, que tu peux améliorer. C'est exactement ce qui manquait à tous tes mémos.
