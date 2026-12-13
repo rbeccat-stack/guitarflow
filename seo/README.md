@@ -47,6 +47,7 @@
 | 13 déc. | Prod revérifiée : `robots.txt`, sitemap à 3 URL sans brouillon, brouillons en 404, anciennes `.html` et domaine nu en 308, PDF en `noindex`, cache `/_astro/` à 1 an. Perf mobile mesurée en prod | section « Performance mobile » ci-dessous |
 | 13 déc. | **Impro retirée du site** : hero, modes de jeu (Hardcore mode supprimé), meta, blog, PDF CAGED régénéré, brief `improviser-a-la-guitare` supprimé, 26 janv. attribué à `apprendre-le-manche-guitare` | PR « Recentrer le site sur la composition » |
 | 13 déc. | Mesure des volumes tentée : DidYouSEO indisponible (et réglé sur les US), Google Trends sous le seuil pour toutes les requêtes ciblées. Keyword Planner reste la seule source | `cocon.md`, « À trancher par Rémi » |
+| 13 déc. | **Volumes FR mesurés dans Keyword Planner** (compte Google Ads « RémiBK », France, 12 derniers mois) : 45 mots-clés du CSV + 15 requêtes composition, et 175 idées autour de la composition | `mots-cles.csv` (colonne `volume_mensuel`), section « Volumes » ci-dessous |
 
 **Audit du 11 déc.** :
 - la home était rendue à 100 % dans le navigateur (React et Babel) : HTML vide pour Google, Bing et les IA ;
@@ -69,13 +70,33 @@ Mesure du 13 déc. : Lighthouse 12 lancé depuis le PC de Rémi contre la prod, 
 - D'où vient le TBT : script d'analyse HubSpot (`hs-analytics`) 2,2 s sur l'accueil et 1,5 s sur l'article, GTM 0,3 à 0,4 s.
 - Élément LCP : une carte SVG du deck sur l'accueil, le chapeau (`.article__intro`) sur l'article.
 
+## Volumes (Keyword Planner, 13 déc. 2026)
+
+Mesurés le 13 déc. sur le compte Google Ads « RémiBK », France, déc. 2025 à nov. 2026. Détail par mot-clé dans [mots-cles.csv](mots-cles.csv).
+
+**Limite à connaître** : le compte n'a jamais diffusé de campagne, donc Google ne donne que des **fourchettes** (10–100, 100–1k…), pas de chiffre exact. « <10 » veut dire que l'outil n'affiche aucune donnée. Le filtre de langue est bloqué sur « Toutes les langues » dans la vue « volume de recherche » ; la recherche d'idées, elle, était en français. Aucune campagne lancée, aucun moyen de paiement saisi (le compte affiche « ne peut pas diffuser d'annonces », c'est normal).
+
+| Fourchette | Requêtes |
+|---|---|
+| **1k–10k** | riff guitare, guitare riff |
+| **100–1k** | écrire une chanson (et écrire chanson, écriture chanson, écrire musique), riff de guitare, riff guitare facile, riff guitare électrique, système caged guitare, oblique strategies, idée cadeau guitariste, cadeau guitariste, arpèges guitare, improviser à la guitare |
+| **10–100** | comment composer une chanson à la guitare, comment écrire une chanson à la guitare, composer à la guitare, composer une chanson, composer de la musique, composer un solo de guitare, créativité musicale, inspiration guitare, routine guitare, progression d'accords guitare, système caged pdf / pour les nuls / méthode débutant, notes sur le manche guitare, oblique strategies cards, jeu de cartes musique, cadeaux secondaires, pages cartes (add9, sus2, legato, harmonique artificielle, syncope) |
+| **<10** | jeu de cartes guitare, cartes guitare, page blanche (musique, chanson), comment composer un morceau à la guitare, composer un riff de guitare, apprendre / comprendre le manche guitare, générateur de progression d'accords, exercices bend / triolet / CAGED, ghost notes |
+
+**Ce que ça dit, avec le recentrage sur la composition (décision du 13 déc.)** :
+- La composition « à la guitare » est une longue traîne à 10–100 par requête. Le volume composition est du côté de **« écrire une chanson »** (100–1k, sans « guitare »), et surtout du **riff** (1k–10k, la requête la plus forte de toute la liste, concurrence faible). Un article « composer un riff de guitare » (inventer ses riffs, avec les cartes) est la meilleure piste nouvelle ; « riff guitare » est surtout cherché pour apprendre des riffs connus, l'intention reste à vérifier dans les résultats Google.
+- **Impro** : « improviser à la guitare » (100–1k), « apprendre à improviser », « comment improviser un solo », « improvisation pentatonique » (10–100), « lick guitare », « lick blues guitare » (10–100). Ce cluster `improviser` du CSV porte sur l'impro abandonnée ; à sortir du cocon ou à réorienter (le lick peut se traiter sous l'angle « composer à partir d'un lick »).
+- **CAGED** confirmé : « système caged guitare » est à 100–1k. « apprendre le manche guitare » est à <10 : l'article du 26 janv. vaut surtout comme soutien du CAGED, pas pour son volume.
+- **Oblique strategies** (100–1k) et **cadeau guitariste** (100–1k, pic décembre) confirment les deux autres paris.
+- La catégorie produit n'existe pas (« jeu de cartes guitare » <10), comme l'autocomplétion le montrait.
+
 ## Phases
 
 | Phase | Contenu | État |
 |---|---|---|
 | 1. Fondations techniques | Astro, robots, sitemap, JSON-LD, redirections, cache, 404 | ✅ en ligne le 12 déc. |
 | 1 bis. Search Console | Propriété, TXT chez Hostinger, GA4, sitemap | ✅ 12 déc. Reste à vérifier le sitemap le 15 déc. |
-| 2. Mots-clés et cocon | `mots-cles.csv`, `cocon.md`, briefs, PDF | ✅ sauf les **volumes** (colonne vide) |
+| 2. Mots-clés et cocon | `mots-cles.csv`, `cocon.md`, briefs, PDF | ✅ volumes mesurés le 13 déc. (fourchettes Keyword Planner) |
 | 3. Contenu, janvier | 1 article par semaine, calendrier dans [cocon.md](cocon.md#calendrier-phase-3-janvier-2027-lancement-fin-janvier) | brouillons prêts, en attente du vécu de Rémi |
 | Lancement, fin janvier | Prix et disponibilité dans les données structurées de la home, page `/cadeau-guitariste/`, title de la home revu avec les volumes | à faire |
 | 4. Piliers et pages cartes | 2 piliers, 6 catégories, pages cartes et positions, puis pilotage mensuel avec la Search Console | différé |
