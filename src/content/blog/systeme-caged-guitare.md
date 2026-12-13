@@ -66,7 +66,7 @@ Pose toujours le doigt sur la fondamentale ancre en premier. Le reste de l'accor
 
 Les formes de Sol et de Do, une fois déplacées, sont raides à tenir en entier. Tu n'es pas obligé. Un fragment de trois ou quatre cordes suffit, tant qu'il contient la fondamentale, la tierce et la quinte. Pour la forme de Sol en Do, les cordes 5 à 3 : 7-5-5. Pour la forme de Do déplacée, les cordes 5 à 2.
 
-[VÉCU RÉMI : la forme qui t'a posé le plus de problèmes quand tu as attaqué le CAGED, et comment tu l'as contournée (fragment, doigté, autre astuce).]
+Pour moi, c'est la forme de Sol qui a coincé. J'ai fini par changer le doigté. Ça ne sert à rien de la jouer avec chaque note : il faut chercher tes propres doigtés, en suivant tes oreilles. C'est ça, l'intérêt du CAGED. Il ne fera pas de musique à ta place, mais il peut t'aider à découvrir des formes d'accord.
 
 **À jouer :** les cinq formes de Do à la suite, quatre temps chacune, en montant puis en redescendant. Lentement. Le but n'est pas la vitesse, c'est de ne jamais chercher la fondamentale.
 
