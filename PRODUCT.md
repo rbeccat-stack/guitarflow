@@ -7,7 +7,7 @@
 web
 
 ## Users
-Guitariste intermédiaire (3–7 ans de pratique) qui joue régulièrement mais tourne en rond. Ses sessions de compo ou d'impro démarrent mal ou finissent par répéter les mêmes patterns. Il cherche une porte d'entrée rapide et concrète — pas une nouvelle méthode à lire.
+Guitariste intermédiaire (3–7 ans de pratique) qui joue régulièrement mais tourne en rond. Ses sessions de compo démarrent mal ou finissent par répéter les mêmes patterns, et ses idées restent à l'état de fragments. Il cherche une porte d'entrée rapide et concrète — pas une nouvelle méthode à lire.
 
 ## Product Purpose
 Guitar Flow est un deck de cartes physiques pour guitaristes. Chaque carte propose une contrainte musicale, un point de vue sur le manche, ou un point de départ créatif. Le deck débloque les sessions en moins de 30 secondes : tire une carte, commence. Succès = le guitariste sort de sa zone de confort et crée quelque chose de nouveau.
@@ -15,11 +15,11 @@ Guitar Flow est un deck de cartes physiques pour guitaristes. Chaque carte propo
 Le site (www.guitarflow.fr) est une page de pré-lancement : il présente le deck et collecte des emails pour prévenir à l'ouverture des ventes.
 
 ## Positioning
-Un déclencheur, pas une méthode : un objet physique qu'on pioche en 30 secondes, sans écran, au lieu d'un cours à suivre. La créativité passe par la contrainte — une seule idée tirée au hasard parmi toutes, pour contourner la paralysie du choix. Un seul deck de 83 cartes porte deux usages : 48 défis créatifs et 35 positions CAGED recto-verso (intervalles au recto, noms des notes au verso).
+Un déclencheur, pas une méthode : un objet physique qu'on pioche en 30 secondes, sans écran, au lieu d'un cours à suivre. La créativité passe par la contrainte — une seule idée tirée au hasard parmi toutes, pour contourner la paralysie du choix. **Le deck sert à composer, pas à improviser** (décision de Rémi, 13 déc. 2026 : testé en impro, il demande un niveau d'expert que ni Rémi ni la cible n'ont ; en compo, il fonctionne). Ne jamais présenter le deck comme un outil d'impro, ni sur le site ni dans les articles. Un seul deck de 83 cartes porte deux usages : 48 défis créatifs et 35 positions CAGED recto-verso (intervalles au recto, noms des notes au verso).
 
 ## Operating Context
 - Le deck se pose sur l'ampli ; on tire une carte avant ou pendant la session, guitare en main.
-- Modes de jeu des défis créatifs : **Page blanche** (nouvelle compo), **Transformation** (compo existante), **Hardcore mode** (impro).
+- Modes de jeu des défis créatifs : **Page blanche** (nouvelle compo), **Transformation** (compo existante). L'ancien **Hardcore mode** (impro) est retiré du site depuis le 13 déc. 2026.
 - Modes de jeu CAGED : **Transposition** (déplacer), **Prison** (se limiter à une position tirée), **Liaison** (connecter plusieurs positions).
 - Le site a deux lectures, « Défis créatifs » et « Système CAGED », qui présentent le même produit — jamais deux produits distincts.
 

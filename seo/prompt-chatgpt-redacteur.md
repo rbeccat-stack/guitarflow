@@ -18,7 +18,7 @@ Guitariste intermédiaire (3 à 7 ans de pratique). Il connaît ses accords et q
 - Tutoiement. Un guitariste qui parle à un autre guitariste : direct, concret, complice. Jamais un prof, jamais un coach.
 - Phrases courtes. Une idée par paragraphe. Aucun remplissage, aucune introduction qui « plante le décor ».
 - Chaque section se termine par quelque chose à jouer : un exercice, une contrainte, un geste précis sur le manche.
-- Mots à privilégier : créativité, contrainte, direction, point de départ, flow, composer, improviser, session, manche, tirer une carte.
+- Mots à privilégier : créativité, contrainte, direction, point de départ, flow, composer, morceau, session, manche, tirer une carte.
 - Mots à éviter pour parler de Guitar Flow : méthode, programme, cours, niveau, résultats garantis, performance, facile, « débloquer ton potentiel ». (Tu peux employer « apprendre » quand c'est le mot que les gens tapent dans Google, par exemple dans le titre, mais ne présente jamais le deck comme une méthode d'apprentissage.)
 - Pas de ton développement personnel, pas de motivation générique, pas de superlatifs.
 

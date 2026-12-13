@@ -14,9 +14,9 @@ const groups = (Object.keys(THEMES) as (keyof typeof THEMES)[])
   .map((key) => ({ key, ...THEMES[key], posts: rest.filter((p) => p.data.theme === key) }))
   .filter((g) => g.posts.length > 0);
 
-const title = "Blog Guitar Flow : composer, improviser et explorer le manche";
+const title = "Blog Guitar Flow : composer à la guitare et explorer le manche";
 const description =
-  "Des idées à tester guitare en main : sortir des automatismes, composer, improviser, comprendre le système CAGED. Par un guitariste, pour les guitaristes.";
+  "Des idées à tester guitare en main : sortir des automatismes, composer, comprendre le système CAGED. Par un guitariste, pour les guitaristes.";
 
 const jsonld = {
   "@context": "https://schema.org",
@@ -44,7 +44,7 @@ const jsonld = {
       <div class="container">
         <p class="blog-hero__eyebrow post-meta"><span class="post-meta__cat">Le blog</span></p>
         <h1>Guitare en main.</h1>
-        <p class="blog-hero__sub">Des idées à essayer tout de suite pour sortir de tes automatismes, composer, improviser et mieux connaître ton manche.</p>
+        <p class="blog-hero__sub">Des idées à essayer tout de suite pour sortir de tes automatismes, composer et mieux connaître ton manche.</p>
       </div>
     </header>
 
@@ -97,7 +97,7 @@ const jsonld = {
       ))}
 
       {posts.length <= 1 && (
-        <p class="blog-soon">D'autres articles arrivent en janvier : composer sans partir d'une page blanche, apprivoiser le système CAGED, improviser avec une contrainte.</p>
+        <p class="blog-soon">D'autres articles arrivent en janvier : composer sans partir d'une page blanche, apprivoiser le système CAGED, réinventer une idée avec les Oblique Strategies.</p>
       )}
     </div>
   </main>

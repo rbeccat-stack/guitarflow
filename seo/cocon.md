@@ -3,6 +3,7 @@
 > Vue d'ensemble de la stratégie, journal et à faire : [README.md](README.md).
 
 > Carte dessinée le 11 déc. 2026 à partir des suggestions de recherche Google réelles (France, `hl=fr`) : voir `mots-cles.csv`.
+> **13 déc. 2026 : l'impro sort du cocon.** Rémi a testé le deck en impro : il demande un niveau d'expert que ni lui ni la cible n'ont. Le deck se vend pour composer. Le cluster « improviser » de `mots-cles.csv` est abandonné (lignes gardées pour mémoire, à ne pas viser), le brief `improviser-a-la-guitare` est retiré, et aucun article ne présente le deck comme un outil d'impro.
 > Les **volumes mensuels restent à mesurer** (Google Keyword Planner, ou DidYouSEO une fois authentifié). Les priorités ci-dessous sont des hypothèses à confirmer avec eux.
 
 ## Ce que disent les données (et ce que ça change)
@@ -29,14 +30,14 @@
                  ▼                           ▼                           ▼
    PILIER A (différé)               /blog/ (maintenant)          PILIER B (différé)
    /composer-a-la-guitare/          index par thème              /systeme-caged/
-   composer · improviser ·                                       CAGED · manche ·
-   créativité                                                    positions
+   composer · créativité ·                                       CAGED · manche ·
+   morceaux                                                      positions
         │                                                              │
         ├─ composer-une-chanson-guitare        ★1              systeme-caged-guitare  ★1 (+ PDF)
         ├─ oblique-strategies-guitare          ★1              apprendre-le-manche-guitare ★2
-        ├─ improviser-a-la-guitare             ★2              notes-manche-guitare   ★2
-        ├─ page-blanche-musique                ★2              exercices-caged        ★2
-        ├─ progression-accords-guitare         ★2              pentatonique-caged     ★3
+        ├─ page-blanche-musique                ★2              notes-manche-guitare   ★2
+        ├─ progression-accords-guitare         ★2              exercices-caged        ★2
+        │                                              pentatonique-caged     ★3
         ├─ approprier-un-lick (existe)         ★2              arpeges-caged          ★3
         ├─ routine-guitare-creative            ★3              caged-accords-mineurs  ★3
         └─ composer-un-solo-guitare            ★3                     │
@@ -66,7 +67,7 @@ Chaque article porte déjà son futur pilier dans le champ `theme` (`composer` o
 | 5 janv. | Réécriture `/blog/approprier-un-lick/` | lick guitare (+ lick blues guitare) | Déjà en ligne, ajouter le vécu de Rémi | Brief écrit (`briefs/approprier-un-lick.md`) · réécriture à faire |
 | 12 janv. | `/blog/composer-une-chanson-guitare/` | comment composer une chanson à la guitare | Cœur du problème des défis créatifs | Brouillon écrit · reste : `[VÉCU RÉMI]` ×3, `[À VÉRIFIER]` ×1 |
 | 19 janv. | `/blog/oblique-strategies-guitare/` | oblique strategies | Concurrence FR faible, adéquation produit maximale | Brouillon écrit · reste : `[VÉCU RÉMI]` ×2, faits historiques sourcés le 12 déc. · `[À VÉRIFIER]` ×1 (validation de l'hommage à Eno) |
-| 26 janv. | `/blog/improviser-a-la-guitare/` ou `/blog/apprendre-le-manche-guitare/` | selon volumes | À trancher avec les volumes | Les deux briefs écrits (`briefs/`) · Rémi tranche, l'autre passe en février |
+| 26 janv. | `/blog/apprendre-le-manche-guitare/` | apprendre le manche de la guitare | L'impro est sortie du positionnement le 13 déc. : le manche prend le créneau | Brief écrit (`briefs/apprendre-le-manche-guitare.md`) |
 
 **Convention des brouillons** : `draft: true` (visible en dev, absent du build) ; liens vers des articles non publiés au format `[LIEN : /blog/slug/ | ancre]`, à transformer en vrais liens à la publication de la cible ; `[VÉCU RÉMI : …]` et `[À VÉRIFIER : …]` à lever avant de retirer `draft` ; `<!-- TODO PDF : … -->` tant que l'envoi du PDF n'est pas branché dans HubSpot.
 
@@ -76,6 +77,6 @@ Après le lancement : `/cadeau-guitariste/` (page commerciale avec offre), puis 
 
 - **Volumes** : passer la colonne `mot_cle` de `mots-cles.csv` dans Google Keyword Planner (gratuit avec un compte Google Ads, ciblage France + français). Je mets les priorités à jour ensuite. Essayé le 13 déc. sans succès :
   - **DidYouSEO** : service indisponible, et son outil de volumes renvoie des chiffres **US par défaut**, sans réglage de pays : inutilisable pour des requêtes françaises tant que ce n'est pas réglé.
-  - **Google Trends France** (5 ans) : « improvisation guitare », « improviser guitare », « notes manche guitare », « apprendre manche guitare » et « caged guitare » sont toutes **sous le seuil de mesure**. Ça confirme une longue traîne à faible volume, mais ça ne départage pas improviser et manche. « manche guitare » seul ressort (moyenne 63, contre 25 pour « caged »), mais il mélange l'achat d'un manche et l'apprentissage, et « caged » seul mélange le film et le mot anglais.
+  - **Google Trends France** (5 ans) : « improvisation guitare », « improviser guitare », « notes manche guitare », « apprendre manche guitare » et « caged guitare » sont toutes **sous le seuil de mesure**. Ça confirme une longue traîne à faible volume, mais ça ne départage pas improviser et manche (question close le 13 déc. : l'impro est sortie, le manche prend le 26 janv.). « manche guitare » seul ressort (moyenne 63, contre 25 pour « caged »), mais il mélange l'achat d'un manche et l'apprentissage, et « caged » seul mélange le film et le mot anglais.
 - **Title de la home** : aujourd'hui « le jeu de cartes créatif pour guitaristes » (zéro recherche, mais c'est ce que le produit *est*). On le garde jusqu'au lancement, puis on teste un angle « cadeau guitariste original » si les volumes le confirment.
 - **Oblique Strategies** : c'est une œuvre de Brian Eno et Peter Schmidt. On peut en parler et s'en réclamer comme inspiration, sans laisser croire à un partenariat ni reproduire les cartes.

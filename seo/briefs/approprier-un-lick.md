@@ -1,6 +1,7 @@
 # Brief : réécriture « Comment s'approprier un lick »
 
 > Article **déjà en ligne**. On garde l'URL, la date de publication et la structure en 5 étapes qui fonctionne ; on change la cible, on ajoute des licks concrets et le vécu de Rémi.
+> **Angle composition (13 déc. 2026)** : le deck ne se présente plus comme un outil d'impro. Le lick s'approprie pour nourrir un morceau (riff, intro, pont, solo écrit), jamais « pour improviser ». La dernière étape de l'article en ligne a été réécrite dans ce sens.
 
 ## Vue d'ensemble
 - **URL** (inchangée) : `/blog/approprier-un-lick/` (fichier `src/content/blog/approprier-un-lick.md`)
@@ -67,8 +68,7 @@
 
 ## Maillage interne
 - [LIEN : /blog/systeme-caged-guitare/ | système CAGED] dans « Analyser le contexte » (la question CAGED)
-- [LIEN : /blog/improviser-a-la-guitare/ | improviser à la guitare] dans « Le laboratoire d'appropriation »
-- [LIEN : /blog/composer-une-chanson-guitare/ | composer une chanson à la guitare] : un lick transformé devient un motif de morceau (pont, facultatif)
+- [LIEN : /blog/composer-une-chanson-guitare/ | composer une chanson à la guitare] dans « Le laboratoire d'appropriation » : un lick transformé devient un motif de morceau (angle composition, depuis le retrait de l'impro le 13 déc. 2026)
 - `/#categories` : le deck complet (lien réel)
 - **Inverse** : les 3 brouillons (CAGED, composer, Oblique) pointent déjà vers cet article ; à la publication de la réécriture, vérifier que les ancres restent cohérentes avec « lick guitare »
 

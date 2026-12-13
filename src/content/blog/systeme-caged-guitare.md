@@ -100,7 +100,7 @@ Même suite, deux endroits du manche, deux sons. C'est le même geste que pour [
 
 ### Prison
 
-Pose une forme quelque part et interdis-toi d'en sortir pendant cinq minutes. Forme de Mi case 5 : tu restes sur les cases 5 à 7. Improvise ou cherche un riff, mais seulement avec la fondamentale, la tierce et la quinte.
+Pose une forme quelque part et interdis-toi d'en sortir pendant cinq minutes. Forme de Mi case 5 : tu restes sur les cases 5 à 7. Cherche un riff ou une mélodie, mais seulement avec la fondamentale, la tierce et la quinte.
 
 La limite fait le travail. Avec trois notes, tu n'as plus le choix : tu joues sur le rythme, l'ordre, l'attaque, les silences. Règle bonus : finis chaque phrase sur la tierce, jamais sur la fondamentale.
 

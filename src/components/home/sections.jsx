@@ -190,11 +190,11 @@ export function Hero({ density = "breathing", cardStyle = "illustrated", vision 
             <p className="hero__deckline">Les deux jeux dans un seul deck de 83 cartes.</p>
           </div>
           <h1 className="h-display">
-            {isCaged ? "Maîtrise ton manche" : "Mets ton jeu à l'épreuve."}
+            {isCaged ? "Maîtrise ton manche" : "Compose autrement."}
           </h1>
           {isCaged ?
             <p className="lead hero__sub"><b>35 positions d'accord</b> pour cartographier ton manche.</p> :
-            <p className="lead hero__sub"><b>48 défis créatifs</b> pour développer ton jeu et kiffer un maximum.</p>
+            <p className="lead hero__sub"><b>48 défis créatifs</b> pour lancer tes compos et sortir de tes automatismes.</p>
           }
         </div>
 
@@ -335,7 +335,7 @@ export function Showcase_contraintes() {
             <ShowcaseCardDeck cards={cards} />
           </div>
           <div className="solution-side">
-            <p className="lead">Chaque carte est une contrainte créative. Le but n'est pas d'apprendre mais passer à l'action et commencer simplement, sans prise de tête.</p>
+            <p className="lead">Chaque carte est une contrainte créative. Le but n'est pas d'apprendre mais de passer à l'action : un point de départ pour une nouvelle compo, ou un angle neuf sur un morceau que tu as déjà.</p>
           </div>
         </div>
       </div>
@@ -383,8 +383,7 @@ export function HowTo({ vision = "defis" }) {
     sub: ["5 catégories", "Rythme, Harmonie, Technique, Structure, Gimmick."],
     uses: [
     { name: "Page blanche", ctx: "nouvelle compo", desc: "Pioche des contraintes et place les dans tes compos." },
-    { name: "Transformation", ctx: "compo existante", desc: "Enrichi un de tes morceaux déjà existant et laisse les cartes décider." },
-    { name: "Hardcore mode", ctx: "impro", desc: "Place une des contraintes pendant ton impro." }] },
+    { name: "Transformation", ctx: "compo existante", desc: "Enrichi un de tes morceaux déjà existant et laisse les cartes décider." }] },
 
   {
     cat: "CAGED",
@@ -393,7 +392,7 @@ export function HowTo({ vision = "defis" }) {
     sub: ["2 visions", "intervalles et noms des notes."],
     uses: [
     { name: "Transposition", ctx: "déplacer", desc: "Redécouvre un plan ou une progression dans une autre position." },
-    { name: "Prison", ctx: "se limiter", desc: "Impose toi de composer ou d'improviser dans une position tirée au sort." },
+    { name: "Prison", ctx: "se limiter", desc: "Impose toi de composer dans une position tirée au sort." },
     { name: "Liaison", ctx: "explorer", desc: "Pioche plusieurs positions, connecte les et redécouvre ton manche." }] }];
 
   // Créatif en vision défis, CAGED en vision CAGED — jamais les deux
@@ -422,7 +421,7 @@ export function HowTo({ vision = "defis" }) {
                 </span>
                 {g.sub[1]}
               </p>
-              <ol className="usage-list">
+              <ol className="usage-list" style={{ "--uses": g.uses.length }}>
                 {g.uses.map((u, j) =>
               <li className="use-case" key={j}>
                     <div className="use-case__line">
@@ -512,7 +511,7 @@ export function CatCard({ c, color }) {
 
 export function Categories({ vision = "defis" }) {
   const allCats = [
-  { color: "var(--orange-500)", title: "Créatif", desc: <>48 possibilités de penser différemment et apporter de la fraîcheur à ton jeu.</>,
+  { color: "var(--orange-500)", title: "Créatif", desc: <>48 possibilités de penser différemment et d'apporter de la fraîcheur à tes compos.</>,
     stats: [{num:"48",lbl:"Cartes"},{num:"5",lbl:"Catégories"},{num:"∞",lbl:"Combinaisons"}],
     cards: [
     "/visuelles-cartes/CONTRAINTE_CLUSTER.svg",
@@ -741,7 +740,7 @@ export function FinalCTA({ bg = "dark" }) {
     <section className={"cta cta--" + bg} id="cta">
       <div className="container cta__inner">
         <h2 className="cta__title">Tire une carte et kiffe.</h2>
-        <p className="cta__sub">Pas de méthode miracle. Pas de promesses démesurées. Juste un paquet de cartes pour faire de tes sessions guitare de vrais moments de découvertes.</p>
+        <p className="cta__sub">Pas de méthode miracle. Pas de promesses démesurées. Juste un paquet de cartes pour faire de tes sessions de compo de vrais moments de découverte.</p>
         <div className="cta__form">
           <EmailField variant={bg} location="cta" />
         </div>
