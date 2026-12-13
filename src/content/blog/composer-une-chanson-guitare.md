@@ -17,7 +17,7 @@ La page blanche n'est presque jamais blanche. Elle est saturée : vingt débuts 
 
 Ton point de départ peut être un riff, une suite de deux à quatre accords, ou une phrase qui sonne. Une seule. Les autres attendent, ou disparaissent.
 
-[VÉCU RÉMI : ton dossier de mémos vocaux (combien d'enregistrements, depuis combien de temps) et ce que tu as fait pour en sortir.]
+Je suis le premier concerné : une cinquantaine de mémos vocaux en trois ans, sans compter les tablatures sur papier. Je n'en suis pas encore sorti. Ce chemin, c'est celui que je m'applique maintenant.
 
 Si l'idée qui te parle est un plan piqué à quelqu'un d'autre, ce n'est pas un problème. Commence par [transformer un plan existant](/blog/approprier-un-lick/) pour qu'il devienne le tien.
 
