@@ -9,8 +9,8 @@
 - **Calendrier** : ouverture des ventes fin janvier 2027.
 - **Objectifs** : collecter des emails avant le lancement, puis vendre le deck.
 - **À garder en tête** : le SEO ne portera pas le lancement. On pose les fondations et des aimants à emails ; le trafic organique arrivera entre février et mai 2027.
-- **État au 12 déc.** :
-  - site Astro en ligne, rendu en HTML que Google lit ;
+- **État au 13 déc.** :
+  - site Astro en ligne, rendu en HTML que Google lit ; perf mobile en prod autour de 47/100 (26 avant) ;
   - 1 article publié, 3 brouillons pour janvier, 3 briefs d'avance ;
   - PDF aimant prêt ;
   - Search Console branchée.
@@ -34,7 +34,7 @@
 
 | Date | Fait | Où |
 |---|---|---|
-| 11 déc. | Audit (voir ci-dessous) et plan d'exécution | plan d'origine : `~/.claude/plans/hello-va-dans-hidden-token-of-c8d3d757-079c-49b3-80af-3039d7be6c9d.md` |
+| 11 déc. | Audit (voir ci-dessous) et plan d'exécution | plan d'origine : `~/.claude/plans/hello-va-dans-hidden-token-of-c8d3d757-079c-49b3-80af-3039d7be6c9d.md` (fichier local du PC de Rémi, absent du dépôt) |
 | 11 déc. | Migration Astro : HTML rendu au build, `robots.txt`, sitemap, JSON-LD, redirections 301 des anciennes `.html`, encadré d'inscription dans les articles (`location: article`) | PR rbeccat-stack/guitarflow#7 |
 | 11 déc. | Phase 2 : 45 mots-clés tirés de l'autocomplétion Google FR, carte du cocon, prompt ChatGPT, 3 premiers briefs, guide Search Console | `seo/` |
 | 12 déc. | PDF « Les 5 formes CAGED », 3 brouillons de janvier, 3 briefs suivants, en-têtes de cache, page 404 | `public/assets/pdf/`, `src/content/blog/`, `vercel.json`, `src/pages/404.astro` |
@@ -44,6 +44,7 @@
 | 12 déc. | **Search Console** : propriété Domaine validée, liée à GA4, sitemap envoyé, indexation demandée pour `/` et `/blog/`. Piège rencontré : Chrome était connecté au compte de démo Google, d'où le blocage de la liaison GA4 | [guide-search-console.md](guide-search-console.md) |
 | 12 déc. | Faits de l'article Oblique Strategies sourcés : éditions, albums de Bowie, texte des cartes | `src/content/blog/oblique-strategies-guitare.md` |
 | 13 déc. | Prod revérifiée : `robots.txt`, sitemap à 3 URL sans brouillon, brouillons en 404, anciennes `.html` et domaine nu en 308, PDF en `noindex`, cache `/_astro/` à 1 an. Perf mobile mesurée en prod | section « Performance mobile » ci-dessous |
+| 13 déc. | Mesure des volumes tentée : DidYouSEO indisponible (et réglé sur les US), Google Trends sous le seuil pour toutes les requêtes ciblées. Keyword Planner reste la seule source | `cocon.md`, « À trancher par Rémi » |
 
 **Audit du 11 déc.** :
 - la home était rendue à 100 % dans le navigateur (React et Babel) : HTML vide pour Google, Bing et les IA ;
@@ -83,7 +84,7 @@ Mesure du 13 déc. : Lighthouse 12 lancé depuis le PC de Rémi contre la prod, 
 - 13 déc. : trier les cartes, puis donner la liste finale à Claude, qui vérifie qu'aucun brouillon ne cite une carte retirée.
 - 15 déc. : vérifier que le sitemap est en « Opération effectuée » dans la Search Console.
 - Avant le 5 janv. :
-  - mesurer les volumes (Keyword Planner, ou DidYouSEO via `/mcp`), à reporter dans `mots-cles.csv`, puis choisir l'article du 26 janv. (improviser ou apprendre le manche) ;
+  - mesurer les volumes avec Keyword Planner (France, français), à reporter dans `mots-cles.csv`, puis choisir l'article du 26 janv. (improviser ou apprendre le manche). DidYouSEO renvoie des volumes US et Google Trends est trop grossier pour ces requêtes : voir « À trancher » dans `cocon.md`. Rémi s'occupe de l'accès Google Ads ; Claude remplit ensuite le CSV et les priorités ;
   - créer dans HubSpot l'e-mail automatique qui envoie le PDF ;
   - écrire le vécu de l'article CAGED.
 - Avant le 12 janv. : vécu de l'article Composer, et jouer ses 3 grilles d'accords.

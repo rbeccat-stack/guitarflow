@@ -74,6 +74,8 @@ Après le lancement : `/cadeau-guitariste/` (page commerciale avec offre), puis 
 
 ## À trancher par Rémi
 
-- **Volumes** : passer la colonne `mot_cle` de `mots-cles.csv` dans Google Keyword Planner (gratuit avec un compte Google Ads), ou autoriser DidYouSEO via `/mcp`. Je mets les priorités à jour ensuite.
+- **Volumes** : passer la colonne `mot_cle` de `mots-cles.csv` dans Google Keyword Planner (gratuit avec un compte Google Ads, ciblage France + français). Je mets les priorités à jour ensuite. Essayé le 13 déc. sans succès :
+  - **DidYouSEO** : service indisponible, et son outil de volumes renvoie des chiffres **US par défaut**, sans réglage de pays : inutilisable pour des requêtes françaises tant que ce n'est pas réglé.
+  - **Google Trends France** (5 ans) : « improvisation guitare », « improviser guitare », « notes manche guitare », « apprendre manche guitare » et « caged guitare » sont toutes **sous le seuil de mesure**. Ça confirme une longue traîne à faible volume, mais ça ne départage pas improviser et manche. « manche guitare » seul ressort (moyenne 63, contre 25 pour « caged »), mais il mélange l'achat d'un manche et l'apprentissage, et « caged » seul mélange le film et le mot anglais.
 - **Title de la home** : aujourd'hui « le jeu de cartes créatif pour guitaristes » (zéro recherche, mais c'est ce que le produit *est*). On le garde jusqu'au lancement, puis on teste un angle « cadeau guitariste original » si les volumes le confirment.
 - **Oblique Strategies** : c'est une œuvre de Brian Eno et Peter Schmidt. On peut en parler et s'en réclamer comme inspiration, sans laisser croire à un partenariat ni reproduire les cartes.
