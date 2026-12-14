@@ -105,7 +105,7 @@ Pose une forme quelque part et interdis-toi d'en sortir pendant cinq minutes. Fo
 
 La limite fait le travail. Avec trois notes, tu n'as plus le choix : tu joues sur le rythme, l'ordre, l'attaque, les silences. Règle bonus : finis chaque phrase sur la tierce, jamais sur la fondamentale.
 
-Un riff trouvé en Prison fait un très bon point de départ pour composer une chanson à la guitare.
+Un riff trouvé en Prison fait un très bon point de départ pour [composer une chanson à la guitare](/blog/composer-une-chanson-guitare/).
 
 ### Liaison
 

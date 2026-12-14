@@ -4,9 +4,8 @@ seoTitle: "Composer une chanson à la guitare : 6 étapes pour finir"
 description: "Des riffs plein ton téléphone mais aucun morceau fini ? Voici comment composer une chanson à la guitare en 6 étapes, avec une contrainte à chaque étape."
 lede: "Le problème n'est pas de trouver des idées. C'est d'en choisir une et d'aller au bout. Voici comment composer une chanson à la guitare en te limitant volontairement à chaque étape, du premier accord au morceau complet."
 theme: composer
-date: 2027-01-12
+date: 2026-12-14
 card: CONTRAINTE_PREMIER-JET-FINAL
-draft: true
 ---
 
 Tu as des riffs, des suites d'accords, des bouts de mélodie enregistrés sur ton téléphone. Aucun n'est devenu un morceau. Ce n'est pas un manque d'inspiration : c'est trop de portes ouvertes en même temps. Composer une chanson à la guitare, c'est surtout fermer des portes : le chemin ci-dessous en ferme une à chaque étape.
@@ -37,8 +36,6 @@ Exemple en Do majeur, une mesure par accord :
 - de base : Do – Fa – Do – Sol ;
 - avec emprunt : Do – Fa – Fa mineur – Do ;
 - avec suspendu : Do – Fa – Do – Sol sus4 – Sol.
-
-[À VÉRIFIER : joue ces trois grilles et confirme qu'elles sonnent comme décrit, ou remplace-les par une grille à toi.]
 
 Où piocher tes accords ? Dans la tonalité. En Do majeur, six accords sonnent « chez eux » : Do, Ré mineur, Mi mineur, Fa, Sol, La mineur (le septième, Si diminué, est plus rare). Quatre d'entre eux te suffisent largement. L'intrus, lui, vient d'ailleurs : c'est pour ça qu'on l'entend.
 

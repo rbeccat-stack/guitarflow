@@ -29,7 +29,7 @@ Une consigne tirée au hasard règle ça de deux façons :
 - **le hasard décide à ta place.** Tu n'as plus à choisir, donc plus à hésiter ;
 - **la contrainte force une direction.** Elle ferme des portes, et celle qui reste ouverte devient évidente.
 
-C'est la créativité par la contrainte. Elle marche aussi pour aller au bout : une contrainte par étape suffit à finir un morceau.
+C'est la créativité par la contrainte. Elle marche aussi pour aller au bout : une contrainte par étape suffit à [finir un morceau](/blog/composer-une-chanson-guitare/).
 
 > **La règle du jeu**
 > Tu ne choisis pas la carte, tu la tires. Et tu la joues, même si elle ne te plaît pas. Surtout si elle ne te plaît pas.
