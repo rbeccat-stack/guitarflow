@@ -92,7 +92,7 @@ Mets les papiers dans une boîte, près de l'ampli. Un papier par session, tiré
 
 C'est comme ça que Guitar Flow a commencé, pour mon propre usage : des notes, puis des schémas et des papiers, puis un deck de cartes. Le deck en est la version finie, avec 48 défis créatifs à piocher. Mais tes dix papiers suffisent pour ce soir.
 
-[VÉCU RÉMI : tes toutes premières contraintes sur papier. Lesquelles, et celle qui a le mieux marché.]
+Mes toutes premières contraintes ne sortaient pas de nulle part : je les avais vues dans une vidéo de Florent Garcia, qui suggérait de se limiter à quelques notes, ou à une seule corde. C'est une pratique assez répandue chez les guitaristes.
 
 **À essayer :** écris tes dix contraintes maintenant. Cinq minutes, pas plus. Ne cherche pas à les rendre parfaites.
 
