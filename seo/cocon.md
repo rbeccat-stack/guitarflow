@@ -63,7 +63,7 @@ Chaque article porte déjà son futur pilier dans le champ `theme` (`composer` o
 
 | Semaine | Article | Mot-clé principal | Pourquoi maintenant | Statut (12 déc. 2026) |
 |---|---|---|---|---|
-| 5 janv. | `/blog/systeme-caged-guitare/` + PDF 5 formes | système caged guitare | Moitié du deck, demande PDF = aimant à emails | Brouillon écrit (`draft: true`) · PDF prêt (`public/assets/pdf/`) · option HubSpot `article` faite · reste : `[VÉCU RÉMI]` ×3, e-mail HubSpot qui envoie le PDF, puis le `<!-- TODO PDF -->` |
+| 5 janv. | `/blog/systeme-caged-guitare/` + PDF 5 formes | système caged guitare | Moitié du deck, demande PDF = aimant à emails | **Publié le 14 déc. 2026** (avancé) avec le vécu de Rémi et l'offre du PDF · à la publication de l'article Composer, transformer « composer une chanson à la guitare » (section Prison) en lien |
 | 5 janv. | Réécriture `/blog/approprier-un-lick/` | lick guitare (+ lick blues guitare) | Déjà en ligne, ajouter le vécu de Rémi | Brief écrit (`briefs/approprier-un-lick.md`) · réécriture à faire |
 | 12 janv. | `/blog/composer-une-chanson-guitare/` | comment composer une chanson à la guitare | Cœur du problème des défis créatifs | Brouillon écrit · reste : `[VÉCU RÉMI]` ×3, `[À VÉRIFIER]` ×1 |
 | 19 janv. | `/blog/oblique-strategies-guitare/` | oblique strategies | Concurrence FR faible, adéquation produit maximale | Brouillon écrit · reste : `[VÉCU RÉMI]` ×2, faits historiques sourcés le 12 déc. · `[À VÉRIFIER]` ×1 (validation de l'hommage à Eno) |

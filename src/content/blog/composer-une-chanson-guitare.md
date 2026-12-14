@@ -17,7 +17,7 @@ La page blanche n'est presque jamais blanche. Elle est saturée : vingt débuts 
 
 Ton point de départ peut être un riff, une suite de deux à quatre accords, ou une phrase qui sonne. Une seule. Les autres attendent, ou disparaissent.
 
-[VÉCU RÉMI : ton dossier de mémos vocaux (combien d'enregistrements, depuis combien de temps) et ce que tu as fait pour en sortir.]
+Je suis le premier concerné : une cinquantaine de mémos vocaux en trois ans, sans compter les tablatures sur papier. Je n'en suis pas encore sorti. Ce chemin, c'est celui que je m'applique maintenant.
 
 Si l'idée qui te parle est un plan piqué à quelqu'un d'autre, ce n'est pas un problème. Commence par [transformer un plan existant](/blog/approprier-un-lick/) pour qu'il devienne le tien.
 
@@ -58,13 +58,15 @@ Trois formes qui marchent :
 
 Un repère pour la durée : à 100 battements par minute en 4/4, une mesure dure 2,4 secondes. Un morceau de trois minutes, c'est donc environ 75 mesures. La structure d'exemple ci-dessus en compte 48 : un peu moins de deux minutes à ce tempo. C'est un bon squelette. La longueur viendra en répétant, pas en ajoutant des parties.
 
+Où trouver ces cadres ? Dans les morceaux des autres, à condition de les apprendre en entier. Beaucoup de guitaristes n'en apprennent que les parties intéressantes : le riff, le solo. J'ai compris récemment que c'est pour ça qu'on ne sait pas finir les siens. Apprendre un morceau du début à la fin, c'est intégrer comment il démarre, comment il tient au milieu et comment il se termine. Ensuite, tu fais pareil avec les tiens.
+
 **Contrainte :** la structure tient sur une ligne. Une case vide est un trou à remplir, pas une raison d'abandonner.
 
 ## Fais naître le refrain par le contraste
 
 Un refrain ne se cherche pas, il se construit à partir du couplet. Change une seule chose, et l'oreille entend une nouvelle partie :
 
-- **le registre** : joue plus haut sur le manche. Le même accord ailleurs sonne autrement, c'est tout l'intérêt de [LIEN : /blog/systeme-caged-guitare/ | composer dans une autre position du manche] ;
+- **le registre** : joue plus haut sur le manche. Le même accord ailleurs sonne autrement, c'est tout l'intérêt de [composer dans une autre position du manche](/blog/systeme-caged-guitare/) ;
 - **le rythme** : arpèges au couplet, grattage au refrain, ou l'inverse ;
 - **la densité** : tu enlèves des notes, ou tu en ajoutes ;
 - **la tonalité relative** : couplet en La mineur, refrain en Do majeur. Mêmes notes, autre centre.
@@ -100,8 +102,6 @@ La règle : enregistre le morceau en entier, tel quel, avec ses défauts. Puis i
 
 C'est une des cartes du deck Guitar Flow, « Premier jet final » : joue ou enregistre comme si c'était le live de ta vie, sans revenir en arrière. Tirer la consigne au hasard, plutôt que la choisir, t'évite de négocier avec toi-même. C'est le principe des cartes qui servent à [LIEN : /blog/oblique-strategies-guitare/ | piocher une contrainte au hasard].
 
-[VÉCU RÉMI : un morceau que tu as fini grâce à cette règle, ou un que tu as perdu à force de le retoucher.]
-
 Pourquoi 24 heures ? Parce que juste après avoir joué, tu entends ce que tu voulais faire. Le lendemain, tu entends ce que tu as fait, comme quelqu'un d'autre l'entendrait. Et pourquoi une seule passe : parce que la deuxième ouvre la troisième. Dans cette passe, trois choses au maximum. Un tempo, une transition, un mot.
 
 **Contrainte :** une prise. Si tu te trompes, tu continues. L'erreur fait partie du morceau.
@@ -116,6 +116,6 @@ Un minuteur, ta guitare, ton téléphone pour enregistrer. Pas plus.
 4. **25 à 35 min :** construis le refrain en changeant une seule chose.
 5. **35 à 45 min :** enregistre le squelette en entier, yaourt compris. Une prise.
 
-[VÉCU RÉMI : ce qui est sorti la première fois que tu as fait une session de ce genre, même si c'était bancal.]
+Moi, en général, je prends une idée et je la file aussi loin que possible, sans réfléchir à la qualité. C'est important : il faut faire beaucoup de bouses pour espérer en sortir une bonne.
 
 À la fin, tu n'as pas une chanson parfaite. Tu as une chanson finie, que tu peux améliorer. C'est exactement ce qui manquait à tous tes mémos.

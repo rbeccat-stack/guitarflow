@@ -4,11 +4,10 @@ seoTitle: "Système CAGED à la guitare : les 5 formes expliquées"
 description: "Le système CAGED à la guitare en clair : 5 formes d'accords qui couvrent tout le manche. Comprends le principe, puis 3 exercices à jouer tout de suite."
 lede: "Tu connais Do, La, Sol, Mi et Ré en position ouverte. Le système CAGED part de là : ces cinq formes, déplacées sur le manche, le couvrent en entier. À la fin de l'article, tu sais jouer le même accord à cinq endroits et passer de l'un à l'autre."
 theme: caged
-date: 2027-01-05
+date: 2026-12-14
 card: CAGED-INTERVALLES_C
 leadTitle: "Reçois le PDF des 5 formes CAGED."
 leadText: "10 pages à imprimer et à poser sur l'ampli : les 5 formes en intervalles et en notes, le même Do à cinq endroits et 3 exercices. Laisse ton email, le PDF part tout de suite. Tu seras aussi prévenu à l'ouverture des ventes du deck."
-draft: true
 ---
 
 Pas besoin de théorie lourde. Cinq formes que tes doigts connaissent déjà, trois intervalles, et le manche arrête d'être une suite de cases sans lien.
@@ -68,7 +67,7 @@ Pose toujours le doigt sur la fondamentale ancre en premier. Le reste de l'accor
 
 Les formes de Sol et de Do, une fois déplacées, sont raides à tenir en entier. Tu n'es pas obligé. Un fragment de trois ou quatre cordes suffit, tant qu'il contient la fondamentale, la tierce et la quinte. Pour la forme de Sol en Do, les cordes 5 à 3 : 7-5-5. Pour la forme de Do déplacée, les cordes 5 à 2.
 
-[VÉCU RÉMI : la forme qui t'a posé le plus de problèmes quand tu as attaqué le CAGED, et comment tu l'as contournée (fragment, doigté, autre astuce).]
+Pour moi, c'est la forme de Sol qui a coincé. J'ai fini par changer le doigté. Ça ne sert à rien de la jouer avec chaque note : il faut chercher tes propres doigtés, en suivant tes oreilles. C'est ça, l'intérêt du CAGED. Il ne fera pas de musique à ta place, mais il peut t'aider à découvrir des formes d'accord.
 
 **À jouer :** les cinq formes de Do à la suite, quatre temps chacune, en montant puis en redescendant. Lentement. Le but n'est pas la vitesse, c'est de ne jamais chercher la fondamentale.
 
@@ -106,7 +105,7 @@ Pose une forme quelque part et interdis-toi d'en sortir pendant cinq minutes. Fo
 
 La limite fait le travail. Avec trois notes, tu n'as plus le choix : tu joues sur le rythme, l'ordre, l'attaque, les silences. Règle bonus : finis chaque phrase sur la tierce, jamais sur la fondamentale.
 
-Un riff trouvé en Prison fait un très bon point de départ pour [LIEN : /blog/composer-une-chanson-guitare/ | composer une chanson à la guitare].
+Un riff trouvé en Prison fait un très bon point de départ pour composer une chanson à la guitare.
 
 ### Liaison
 
@@ -124,7 +123,7 @@ Les 5 formes, ces 3 exercices et le Do à cinq endroits tiennent dans un PDF de 
 
 Si tu cherches une méthode CAGED pour débutant, la seule règle à garder est là : peu de formes, beaucoup de jeu.
 
-[VÉCU RÉMI : l'erreur que tu as faite toi-même en découvrant le CAGED, et ce qui t'a fait décrocher (ou tenir).]
+Mon erreur à moi, c'était de croire que c'était compliqué. En fait, c'est très simple, mais il faut se creuser la tête un minimum. On n'en a juste plus l'habitude.
 
 ## Ta prochaine session
 
@@ -138,6 +137,6 @@ Une forme par semaine, une contrainte par session. Pour les sept prochains jours
 6. **Jour 6** : Liaison entre la forme de Do et la forme de La, pivot corde 5.
 7. **Jour 7** : écris C, A, G, E, D sur cinq papiers. Tires-en un. Dix minutes de Prison dans cette forme.
 
-[VÉCU RÉMI : ce que tu fais toi, concrètement, quand tu tires une carte CAGED avant de jouer.]
+Un usage que j'aime bien : quand tu apprends un morceau, il reste souvent dans une seule zone CAGED. Tire une carte CAGED et essaie de le jouer dans une autre zone du manche. Tu peux même la combiner avec une carte défi.
 
 Commence ce soir par la forme de Mi : c'est celle que tes doigts connaissent déjà.
