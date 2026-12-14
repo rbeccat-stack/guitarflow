@@ -4,11 +4,10 @@ seoTitle: "Système CAGED à la guitare : les 5 formes expliquées"
 description: "Le système CAGED à la guitare en clair : 5 formes d'accords qui couvrent tout le manche. Comprends le principe, puis 3 exercices à jouer tout de suite."
 lede: "Tu connais Do, La, Sol, Mi et Ré en position ouverte. Le système CAGED part de là : ces cinq formes, déplacées sur le manche, le couvrent en entier. À la fin de l'article, tu sais jouer le même accord à cinq endroits et passer de l'un à l'autre."
 theme: caged
-date: 2027-01-05
+date: 2026-12-14
 card: CAGED-INTERVALLES_C
 leadTitle: "Reçois le PDF des 5 formes CAGED."
 leadText: "10 pages à imprimer et à poser sur l'ampli : les 5 formes en intervalles et en notes, le même Do à cinq endroits et 3 exercices. Laisse ton email, le PDF part tout de suite. Tu seras aussi prévenu à l'ouverture des ventes du deck."
-draft: true
 ---
 
 Pas besoin de théorie lourde. Cinq formes que tes doigts connaissent déjà, trois intervalles, et le manche arrête d'être une suite de cases sans lien.
@@ -106,7 +105,7 @@ Pose une forme quelque part et interdis-toi d'en sortir pendant cinq minutes. Fo
 
 La limite fait le travail. Avec trois notes, tu n'as plus le choix : tu joues sur le rythme, l'ordre, l'attaque, les silences. Règle bonus : finis chaque phrase sur la tierce, jamais sur la fondamentale.
 
-Un riff trouvé en Prison fait un très bon point de départ pour [LIEN : /blog/composer-une-chanson-guitare/ | composer une chanson à la guitare].
+Un riff trouvé en Prison fait un très bon point de départ pour composer une chanson à la guitare.
 
 ### Liaison
 

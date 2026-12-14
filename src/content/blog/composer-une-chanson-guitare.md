@@ -66,7 +66,7 @@ Où trouver ces cadres ? Dans les morceaux des autres, à condition de les appre
 
 Un refrain ne se cherche pas, il se construit à partir du couplet. Change une seule chose, et l'oreille entend une nouvelle partie :
 
-- **le registre** : joue plus haut sur le manche. Le même accord ailleurs sonne autrement, c'est tout l'intérêt de [LIEN : /blog/systeme-caged-guitare/ | composer dans une autre position du manche] ;
+- **le registre** : joue plus haut sur le manche. Le même accord ailleurs sonne autrement, c'est tout l'intérêt de [composer dans une autre position du manche](/blog/systeme-caged-guitare/) ;
 - **le rythme** : arpèges au couplet, grattage au refrain, ou l'inverse ;
 - **la densité** : tu enlèves des notes, ou tu en ajoutes ;
 - **la tonalité relative** : couplet en La mineur, refrain en Do majeur. Mêmes notes, autre centre.
