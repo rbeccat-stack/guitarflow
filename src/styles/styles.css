@@ -659,6 +659,13 @@ body[data-density="tight"] .hero__sub { font-size: 17px; }
   box-shadow: 0 0 0 3px rgba(220, 99, 96, 0.18);
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--red-500) 18%, transparent);
 }
+/* Mention de consentement sous le champ : hérite de la couleur du fond (clair ou CTA sombre) */
+.field-note {
+  font-family: var(--font-body); font-size: 13px; line-height: 1.45;
+  color: inherit; opacity: 0.75;
+  margin: 0; padding-left: 14px; max-width: 52ch;
+}
+.field-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .field-error {
   font-family: var(--font-body); font-size: 14px; line-height: 1.4;
   color: var(--red-700);

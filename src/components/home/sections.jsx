@@ -44,6 +44,12 @@ function sourceAcquisition(attribution) {
   return "direct";
 }
 
+/* Base légale RGPD envoyée à HubSpot avec chaque inscription. Le portail a le
+   RGPD activé : sans elle, HubSpot crée le contact mais bloque tout e-mail
+   (dont l'envoi automatique du PDF). Le texte reprend la mention affichée sous
+   le champ (CONSENT_NOTE) ; la page /confidentialite/ annonce « votre consentement ». */
+const CONSENT_NOTE = "En t'inscrivant, tu acceptes de recevoir les e-mails de Guitar Flow : l'ouverture des ventes et le PDF des 5 formes CAGED. Désinscription en un clic.";
+
 function buildLeadRequest(email, location, attribution) {
   const cfg = window.GF_CONFIG || {};
   const hs = cfg.hubspot || {};
@@ -62,6 +68,15 @@ function buildLeadRequest(email, location, attribution) {
           { objectTypeId: "0-1", name: "location", value: location },
         ],
         context,
+        legalConsentOptions: {
+          consent: {
+            consentToProcess: true,
+            text: "J'accepte que Guitar Flow conserve et utilise mon adresse e-mail pour m'envoyer ses e-mails.",
+            communications: hs.subscriptionTypeId ? [
+              { value: true, subscriptionTypeId: Number(hs.subscriptionTypeId), text: CONSENT_NOTE },
+            ] : [],
+          },
+        },
       },
     };
   }
@@ -148,6 +163,7 @@ export function EmailField({ variant = "light", location = "hero", onSuccess }) 
         </button>
       </form>
       {error && <p className="field-error" id={errId} role="alert">{error}</p>}
+      <p className="field-note">{CONSENT_NOTE} <a href="/confidentialite/">Confidentialité</a></p>
     </div>);
 }
 
