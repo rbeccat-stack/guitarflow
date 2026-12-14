@@ -6,6 +6,8 @@ lede: "Tu connais Do, La, Sol, Mi et Ré en position ouverte. Le système CAGED 
 theme: caged
 date: 2027-01-05
 card: CAGED-INTERVALLES_C
+leadTitle: "Reçois le PDF des 5 formes CAGED."
+leadText: "10 pages à imprimer et à poser sur l'ampli : les 5 formes en intervalles et en notes, le même Do à cinq endroits et 3 exercices. Laisse ton email, le PDF part tout de suite. Tu seras aussi prévenu à l'ouverture des ventes du deck."
 draft: true
 ---
 
@@ -112,7 +114,7 @@ Deux formes voisines, un seul accord. Do en forme de Do (cases 0 à 3) et Do en 
 
 Quand ça passe, ajoute la forme suivante. Puis les cinq.
 
-<!-- TODO PDF : quand l'e-mail HubSpot qui envoie public/assets/pdf/les-5-formes-caged-guitar-flow.pdf à l'inscription (location « article ») existe, ajouter ici une phrase du type « Les 5 formes, ces 3 exercices et le Do à cinq endroits tiennent dans un PDF à imprimer : laisse ton email en bas de page pour le recevoir. » et adapter le titre et le texte de l'encadré d'inscription de cet article. Pas avant. -->
+Les 5 formes, ces 3 exercices et le Do à cinq endroits tiennent dans un PDF de 10 pages à imprimer. Laisse ton email en bas de page pour le recevoir.
 
 ## Les erreurs qui font décrocher
 

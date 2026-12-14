@@ -24,6 +24,9 @@ const blog = defineCollection({
     /** Image de partage (chemin public, ex. "/assets/illustrations/article-lick.jpg"). */
     image: z.string().optional(),
     imageAlt: z.string().optional(),
+    /** Titre et texte de l'encadré d'inscription, si l'article a une offre à lui (ex. le PDF CAGED). */
+    leadTitle: z.string().optional(),
+    leadText: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });
