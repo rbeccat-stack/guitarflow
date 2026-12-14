@@ -39,7 +39,7 @@
 | 11 déc. | Migration Astro : HTML rendu au build, `robots.txt`, sitemap, JSON-LD, redirections 301 des anciennes `.html`, encadré d'inscription dans les articles (`location: article`) | PR rbeccat-stack/guitarflow#7 |
 | 11 déc. | Phase 2 : 45 mots-clés tirés de l'autocomplétion Google FR, carte du cocon, prompt ChatGPT, 3 premiers briefs, guide Search Console | `seo/` |
 | 12 déc. | PDF « Les 5 formes CAGED », 3 brouillons de janvier, 3 briefs suivants, en-têtes de cache, page 404 | `public/assets/pdf/`, `src/content/blog/`, `vercel.json`, `src/pages/404.astro` |
-| 12 déc. | HubSpot réparé : option `article` de la propriété `location`, création de contacts réactivée sur le formulaire | voir les pièges HubSpot dans `CLAUDE.md` |
+| 12 déc. | HubSpot réparé : option `article` de la propriété `location`, création de contacts réactivée sur le formulaire | voir les pièges HubSpot dans `docs/notes-techniques.md` |
 | 12 déc. | **PR #7 mergée, prod vérifiée** : redirections, sitemap, JSON-LD, `/cours/`, `/api/cours` | guitarflow.fr |
 | 12 déc. | **Inscription réelle testée en prod** depuis le blog : contact HubSpot créé avec « Article de blog » | HubSpot |
 | 12 déc. | **Search Console** : propriété Domaine validée, liée à GA4, sitemap envoyé, indexation demandée pour `/` et `/blog/`. Piège rencontré : Chrome était connecté au compte de démo Google, d'où le blocage de la liaison GA4 | [guide-search-console.md](guide-search-console.md) |
@@ -134,9 +134,9 @@ Mesurés le 13 déc. sur le compte Google Ads « RémiBK », France, déc. 2025 
 | Briefs d'articles | [briefs/](briefs/) |
 | Prompt de rédaction pour ChatGPT : voix, interdits, marqueurs | [prompt-chatgpt-redacteur.md](prompt-chatgpt-redacteur.md) |
 | Branchement de la Search Console | [guide-search-console.md](guide-search-console.md) |
-| Source et script du PDF CAGED | [pdf-caged/](pdf-caged/) ; régénération décrite dans `CLAUDE.md` |
+| Source et script du PDF CAGED | [pdf-caged/](pdf-caged/) ; régénération décrite dans `docs/notes-techniques.md` |
 | Articles et brouillons | `../src/content/blog/` |
-| Architecture, conventions des brouillons, pièges HubSpot, en-têtes de cache | `../CLAUDE.md` |
+| Architecture, conventions des brouillons, pièges HubSpot, en-têtes de cache | `../CLAUDE.md` (résumé) puis `../docs/notes-techniques.md` (détail) |
 | Ton, cible, mots interdits | `../PRODUCT.md` |
 | Journal de bord de Rémi | Notion, base « Carte de la quête », quête Guitar Flow (entrée seulement quand Rémi le demande) |
 
