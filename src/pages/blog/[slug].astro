@@ -114,8 +114,8 @@ const jsonld = {
         <LeadForm
           client:visible
           location="article"
-          title="Le deck sort bientôt."
-          text="83 cartes : 48 défis créatifs et 35 positions CAGED. Laisse ton email pour être prévenu à l'ouverture des ventes."
+          title={post.data.leadTitle ?? "Le deck sort bientôt."}
+          text={post.data.leadText ?? "83 cartes : 48 défis créatifs et 35 positions CAGED. Laisse ton email pour être prévenu à l'ouverture des ventes."}
         />
 
         <aside class="author" aria-label="Auteur">
