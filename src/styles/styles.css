@@ -673,7 +673,7 @@ body[data-density="tight"] .hero__sub { font-size: 17px; }
 }
 
 .success {
-  display: flex; align-items: center; gap: 12px;
+  display: flex; align-items: flex-start; gap: 12px;
   padding: 16px 18px;
   border: 1px solid var(--green-500);
   background: var(--green-50);
@@ -688,6 +688,12 @@ body[data-density="tight"] .hero__sub { font-size: 17px; }
   display: inline-flex; align-items: center; justify-content: center;
   color: white; flex-shrink: 0;
 }
+.success__body { display: flex; flex-direction: column; gap: 6px; }
+.success__pdf {
+  font-family: var(--font-body); font-weight: 400; font-size: 14px; line-height: 1.45;
+  color: var(--green-700);
+}
+.success__pdf a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 
 /* ---------- Section frame ---------- */
 .section { padding: 96px 0; position: relative; }

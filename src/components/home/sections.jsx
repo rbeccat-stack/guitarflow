@@ -1,5 +1,10 @@
 import { useState as useS, useEffect as useE, useRef as useR } from "react";
 
+/* PDF aimant (aussi envoyé par e-mail via le workflow HubSpot du formulaire).
+   Le lien est affiché après l'inscription : l'e-mail du compte HubSpot gratuit
+   part d'un domaine HubSpot partagé et arrive souvent en spam. */
+const PDF_URL = "/assets/pdf/les-5-formes-caged-guitar-flow.pdf";
+
 /* ============== TRACKING (no-op si tracking.js absent) ============== */
 const track = (ev, p) => { if (typeof window.gfTrack === "function") window.gfTrack(ev, p); };
 
@@ -138,7 +143,19 @@ export function EmailField({ variant = "light", location = "hero", onSuccess }) 
         <span className="success__check">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
         </span>
-        Tu es sur la liste. On te tient au courant.
+        <span className="success__body">
+          Tu es sur la liste. On te tient au courant.
+          <span className="success__pdf">
+            Ton PDF « Les 5 formes CAGED » part par e-mail (regarde aussi tes spams). Tu peux aussi le{" "}
+            <a
+              href={PDF_URL}
+              target="_blank"
+              rel="noopener"
+              onClick={() => track("pdf_download", { location })}>
+              télécharger tout de suite
+            </a>.
+          </span>
+        </span>
       </div>);
   }
   return (
