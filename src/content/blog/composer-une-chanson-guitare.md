@@ -100,7 +100,7 @@ C'est ici que la plupart des morceaux meurent : on retouche, on recommence, on c
 
 La règle : enregistre le morceau en entier, tel quel, avec ses défauts. Puis interdis-toi d'y toucher pendant 24 heures. Après, une seule passe de corrections. Pas deux.
 
-C'est une des cartes du deck Guitar Flow, « Premier jet final » : joue ou enregistre comme si c'était le live de ta vie, sans revenir en arrière. Tirer la consigne au hasard, plutôt que la choisir, t'évite de négocier avec toi-même. C'est le principe des cartes qui servent à [LIEN : /blog/oblique-strategies-guitare/ | piocher une contrainte au hasard].
+C'est une des cartes du deck Guitar Flow, « Premier jet final » : joue ou enregistre comme si c'était le live de ta vie, sans revenir en arrière. Tirer la consigne au hasard, plutôt que la choisir, t'évite de négocier avec toi-même. C'est le principe des cartes qui servent à [piocher une contrainte au hasard](/blog/oblique-strategies-guitare/).
 
 Pourquoi 24 heures ? Parce que juste après avoir joué, tu entends ce que tu voulais faire. Le lendemain, tu entends ce que tu as fait, comme quelqu'un d'autre l'entendrait. Et pourquoi une seule passe : parce que la deuxième ouvre la troisième. Dans cette passe, trois choses au maximum. Un tempo, une transition, un mot.
 

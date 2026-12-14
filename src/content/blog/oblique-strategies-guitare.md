@@ -4,9 +4,8 @@ seoTitle: "Oblique Strategies (Brian Eno) : la version guitare"
 description: "Les Oblique Strategies de Brian Eno, ces cartes qui débloquent une session en studio, appliquées à la guitare : principe, exemples et comment t'en servir."
 lede: "En 1975, Brian Eno et Peter Schmidt publient les Oblique Strategies, un jeu de cartes pour sortir des impasses en studio. Une consigne par carte, souvent énigmatique. L'idée tient toujours, et elle marche particulièrement bien guitare en main."
 theme: composer
-date: 2027-01-19
+date: 2026-12-14
 card: CONTRAINTE_HONORE-L-ERREUR
-draft: true
 ---
 
 Tu en as peut-être entendu parler dans une interview, un podcast ou un documentaire de studio. Voici ce que sont ces cartes, pourquoi elles marchent, et comment les traduire en gestes sur un manche.
@@ -30,7 +29,7 @@ Une consigne tirée au hasard règle ça de deux façons :
 - **le hasard décide à ta place.** Tu n'as plus à choisir, donc plus à hésiter ;
 - **la contrainte force une direction.** Elle ferme des portes, et celle qui reste ouverte devient évidente.
 
-C'est la créativité par la contrainte. Elle marche aussi pour aller au bout : une contrainte par étape suffit à [LIEN : /blog/composer-une-chanson-guitare/ | finir un morceau avec une contrainte par étape].
+C'est la créativité par la contrainte. Elle marche aussi pour aller au bout : une contrainte par étape suffit à finir un morceau.
 
 > **La règle du jeu**
 > Tu ne choisis pas la carte, tu la tires. Et tu la joues, même si elle ne te plaît pas. Surtout si elle ne te plaît pas.
@@ -65,7 +64,7 @@ Traduire, c'est transformer une idée en geste précis : une corde, une case, un
 
 **Honorer l'erreur.** Cherche une idée de morceau sur une boucle ou une suite d'accords. À la première fausse note, arrête-toi. Rejoue-la, volontairement. Puis construis une phrase qui y mène, comme si tu l'avais voulue. La fausse note devient le centre de la phrase.
 
-Le deck Guitar Flow a sa propre carte « Honore l'erreur », un clin d'œil assumé à celle d'Eno. [À VÉRIFIER : Rémi valide qu'on présente cette carte comme un hommage ; sinon, retirer cette phrase.]
+Le deck Guitar Flow a sa propre carte « Honore l'erreur », un clin d'œil assumé à celle d'Eno.
 
 Parfois, je me trompe d'une note ou d'une case dans un doigté, et j'entends quelque chose de nouveau. Alors je regarde ce qui a changé, l'intervalle, la forme. Et je découvre quelque chose.
 
