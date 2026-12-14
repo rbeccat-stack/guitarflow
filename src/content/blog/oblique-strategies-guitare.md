@@ -67,7 +67,7 @@ Traduire, c'est transformer une idée en geste précis : une corde, une case, un
 
 Le deck Guitar Flow a sa propre carte « Honore l'erreur », un clin d'œil assumé à celle d'Eno. [À VÉRIFIER : Rémi valide qu'on présente cette carte comme un hommage ; sinon, retirer cette phrase.]
 
-Ça m'arrive souvent : je me trompe d'une note ou d'une case dans un doigté, et j'entends quelque chose de nouveau. Alors je regarde ce qui a changé, l'intervalle, la forme. Et je découvre quelque chose.
+Parfois, je me trompe d'une note ou d'une case dans un doigté, et j'entends quelque chose de nouveau. Alors je regarde ce qui a changé, l'intervalle, la forme. Et je découvre quelque chose.
 
 **La répétition comme changement.** Prends un riff de deux mesures. Joue-le en boucle pendant trois minutes, sans changer une seule note. Change seulement le reste : l'attaque, le volume, l'endroit du médiator sur la corde, les silences. Les notes ne bougent pas, la musique si.
 
