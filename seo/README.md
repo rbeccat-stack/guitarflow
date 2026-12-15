@@ -49,6 +49,7 @@
 | 13 déc. | Mesure des volumes tentée : DidYouSEO indisponible (et réglé sur les US), Google Trends sous le seuil pour toutes les requêtes ciblées. Keyword Planner reste la seule source | `cocon.md`, « À trancher par Rémi » |
 | 13 déc. | **Volumes FR mesurés dans Keyword Planner** (compte Google Ads « RémiBK », France, 12 derniers mois) : 45 mots-clés du CSV + 15 requêtes composition, et 175 idées autour de la composition | `mots-cles.csv` (colonne `volume_mensuel`), section « Volumes » ci-dessous |
 | 13 déc. | Résultats Google de « riff guitare » vérifiés : intention « apprendre des riffs connus ». L'article « composer ses propres riffs » est gardé en longue traîne, priorité 2 | section « Volumes » |
+| 15 déc. | **Perf mobile remesurée sur PageSpeed Insights (serveurs Google)** : article Composer 93/100 (LCP 2,6 s, TBT 70 ms, CLS 0,112), home 79/100 (LCP 5,5 s, TBT 81 ms). Le « 47 » du 13 déc. venait de Lighthouse lancé depuis le PC (Kaspersky) : le script HubSpot ne bloque plus que 70 à 80 ms, ce n'est plus un sujet. LCP de la home = la note de consentement sous le formulaire, retardée par l'animation d'entrée en fondu (`opacity: 0`) : `hero-rise` passe en glissement seul. Référence de mesure désormais : pagespeed.web.dev | `src/styles/styles.css` |
 
 **Audit du 11 déc.** :
 - la home était rendue à 100 % dans le navigateur (React et Babel) : HTML vide pour Google, Bing et les IA ;

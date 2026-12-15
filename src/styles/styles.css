@@ -318,9 +318,12 @@ body[data-palette="secondary"] {
 }
 
 /* ---------- Hero ---------- */
+/* Glissement seul, sans fondu : un texte à opacity 0 ne compte pas comme affiché
+   pour Google, et le LCP de la home (la note sous le formulaire) attendait la fin
+   de l'animation (3,8 s mesurées le 15 déc.). */
 @keyframes hero-rise {
-  from { opacity: 0; transform: translateY(22px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { transform: translateY(22px); }
+  to   { transform: translateY(0); }
 }
 
 .hero__copy .h-display {
