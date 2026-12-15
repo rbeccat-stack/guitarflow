@@ -71,9 +71,16 @@ const isDefaultOg = ogImage === "/assets/og-image.png";
 <!-- iOS ignore le SVG pour l'écran d'accueil : sans ce PNG, il prend une capture de la page -->
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <link rel="sitemap" href="/sitemap-index.xml"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"/>
+<!-- Polices hébergées sur le site (public/fonts/, versions variables Fontsource 5.3.1,
+     sous-ensemble latin, licence SIL OFL) : plus de feuille Google Fonts qui bloquait
+     l'affichage (~750 ms sur PageSpeed mobile le 15 déc.). Une seule police par famille
+     couvre toutes les graisses. Pour changer de version : nouveau nom de fichier
+     (cache d'un an sur /fonts/, voir vercel.json). -->
+<link rel="preload" href="/fonts/space-grotesk-latin-var-v5.woff2" as="font" type="font/woff2" crossorigin/>
+<style is:inline>
+@font-face{font-family:"Space Grotesk";font-style:normal;font-display:swap;font-weight:300 700;src:url(/fonts/space-grotesk-latin-var-v5.woff2) format("woff2-variations"),url(/fonts/space-grotesk-latin-var-v5.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:100 800;src:url(/fonts/jetbrains-mono-latin-var-v5.woff2) format("woff2-variations"),url(/fonts/jetbrains-mono-latin-var-v5.woff2) format("woff2")}
+</style>
 
 <!-- ------------------------------------------------------------------
      TRACKING — configuration du site (avant tout script de mesure)
