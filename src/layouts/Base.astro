@@ -80,6 +80,11 @@ const isDefaultOg = ogImage === "/assets/og-image.png";
 <style is:inline>
 @font-face{font-family:"Space Grotesk";font-style:normal;font-display:swap;font-weight:300 700;src:url(/fonts/space-grotesk-latin-var-v5.woff2) format("woff2-variations"),url(/fonts/space-grotesk-latin-var-v5.woff2) format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:100 800;src:url(/fonts/jetbrains-mono-latin-var-v5.woff2) format("woff2-variations"),url(/fonts/jetbrains-mono-latin-var-v5.woff2) format("woff2")}
+/* Polices de secours calées sur Space Grotesk (mesures @capsizecss/metrics) : pendant
+   le remplacement, le titre garde la même largeur et le chapeau ne saute plus (CLS 0,11
+   sur les articles le 15 déc.). Arial ou Liberation Sans (même chasse) sur ordinateur, Roboto sur Android. */
+@font-face{font-family:"Space Grotesk Fallback";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("LiberationSans");ascent-override:89.7072%;descent-override:26.6204%;line-gap-override:0%;size-adjust:109.6903%}
+@font-face{font-family:"Space Grotesk Fallback Roboto";src:local("Roboto"),local("Roboto Regular"),local("Roboto-Regular");ascent-override:89.5106%;descent-override:26.5621%;line-gap-override:0%;size-adjust:109.9311%}
 </style>
 
 <!-- ------------------------------------------------------------------
