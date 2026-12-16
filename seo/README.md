@@ -1,7 +1,7 @@
 # Stratégie SEO Guitar Flow : lis-moi d'abord
 
 > Point d'entrée de toute session (Claude, ChatGPT…) qui reprend le SEO de guitarflow.fr. Il dit où on en est, ce qui a été décidé et où sont les choses.
-> **Mis à jour le 13 déc. 2026.** Toute session qui fait avancer le SEO met à jour les sections « Journal » et « À faire » avant de commiter.
+> **Mis à jour le 16 déc. 2026.** Toute session qui fait avancer le SEO met à jour les sections « Journal » et « À faire » avant de commiter.
 
 ## En 30 secondes
 
@@ -53,6 +53,11 @@
 | 15 déc. | Résultat du correctif `hero-rise` : home mobile 79 → 96, LCP 5,5 → 2,6 s. **Polices hébergées sur le site** (`public/fonts/`, Space Grotesk et JetBrains Mono variables, latin, préchargement de Space Grotesk, cache d'un an) : Google Fonts bloquait l'affichage ~750 ms. Reste à remesurer, et à vérifier si le CLS de l'article (0,112) disparaît avec | `src/layouts/Base.astro`, `vercel.json`, `public/fonts/` |
 | 15 déc. | **IndexNow** : fichier clé `public/6e6b2e04387ebde56d375071e155d316.txt` (à ne pas supprimer). Soumission via DidYouSEO (outil `submit_to_indexnow`) après chaque publication ou réécriture : prévient Bing, Yandex, Naver et Seznam (pas Google). Site enregistré dans DidYouSEO (id `aa812eb7-d9f7-46da-83f5-fe994462c503`) ; Search Console à y relier par Rémi | `public/` |
 | 15 déc. | Après les polices : home mobile **100** (LCP 1,4 s), article CAGED 96, Composer 92. CLS des articles (0,11) causé par le remplacement de police (le titre change de nombre de lignes et pousse le chapeau) : **polices de secours calées sur Space Grotesk** (Arial/Liberation Sans et Roboto, mesures @capsizecss/metrics). Reste à remesurer | `src/layouts/Base.astro`, `src/styles/colors_and_type.css` |
+| 16 déc. | **CLS remesuré** (PSI mobile) : Composer 0,112 → **0** et Oblique **0** (DidYouSEO), CAGED **0** sur pagespeed.web.dev (2 passages). DidYouSEO affiche encore 0,113 sur CAGED (3 passages) : écart entre outils, non expliqué ; la référence (pagespeed.web.dev) dit 0. **Les polices de secours ont suffi : pas de `font-display: optional`.** Dernier coupable signalé, sans impact mesuré (0,000) : JetBrains Mono sur « min de lecture ». À surveiller dans les données terrain (CrUX) quand elles existeront | ce fichier |
+| 16 déc. | Audit DidYouSEO des 3 articles : 97, 97, 98/100, aucun point critique. Avertissements sans enjeu : pas de lien sortant (CAGED, Composer), `twitter:title`/`twitter:image` absents (X se rabat sur les balises Open Graph), pas de lien vers des réseaux sociaux | DidYouSEO |
+| 16 déc. | **`lastmod` dans le sitemap** (articles : `updated`, sinon `date` ; pas de date sur `/` et `/blog/`) et **« Mis à jour le »** affiché dans l'en-tête de l'article quand `updated` est rempli (`dateModified` du JSON-LD le suivait déjà). À la republication d'un article réécrit : ajouter `updated: AAAA-MM-JJ` au frontmatter | `astro.config.mjs`, `src/pages/blog/[slug].astro` |
+| 16 déc. | Priorités de `cocon.md` revues avec les volumes du 13 déc. : aucune étoile ne change, `composer-un-riff-guitare` ajouté (★2) | `cocon.md` |
+| 16 déc. | **HubSpot vérifié** : l'e-mail « PDF CAGED - envoi après inscription » existe et tourne depuis le 14 déc. (3 envois, 3 délivrés, 0 ouverture). 61 contacts, dont **59 créés par la boîte mail connectée** (`EMAIL_INTEGRATION` : newsletters, services) et 2 tests : **aucune inscription réelle à ce jour**. Sur décision de Rémi : **création automatique coupée** (Paramètres > Préférences > E-mail : « Inbox automation » désactivé ; Objets > Activités > Journalisation : « Log replies only » au lieu de « Create new contacts from logged emails ») et **59 contacts supprimés** (récupérables jusqu'au 16 mars 2027). Restent 2 contacts de test. Vrais inscrits = contacts avec `location` renseignée | HubSpot |
 
 **Audit du 11 déc.** :
 - la home était rendue à 100 % dans le navigateur (React et Babel) : HTML vide pour Google, Bing et les IA ;
@@ -112,21 +117,15 @@ Mesurés le 13 déc. sur le compte Google Ads « RémiBK », France, déc. 2025 
 
 ## À faire
 
-**Rémi** (rappel Google Agenda le 31 déc. à 9 h 30, avec le détail de chaque trou des brouillons) :
-- 13 déc. : trier les cartes, puis donner la liste finale à Claude, qui vérifie qu'aucun brouillon ne cite une carte retirée.
+**Rémi** :
 - 15 déc. : vérifier que le sitemap est en « Opération effectuée » dans la Search Console.
-- Avant le 5 janv. :
-  - mesurer les volumes avec Keyword Planner (France, français), à reporter dans `mots-cles.csv`, (le 26 janv. est attribué à « apprendre le manche » depuis le retrait de l'impro ; inutile de mesurer le cluster « improviser »). DidYouSEO renvoie des volumes US et Google Trends est trop grossier pour ces requêtes : voir « À trancher » dans `cocon.md`. Rémi s'occupe de l'accès Google Ads ; Claude remplit ensuite le CSV et les priorités ;
-  - créer dans HubSpot l'e-mail automatique qui envoie le PDF ;
-  - écrire le vécu de l'article CAGED.
-- Avant le 12 janv. : vécu de l'article Composer, et jouer ses 3 grilles d'accords.
-- Avant le 19 janv. : vécu de l'article Oblique Strategies, et valider l'hommage à Eno.
+- Article Composer : réponse directe en haut et partie « 4 accords magiques », dans Notion. Puis réécriture des 2 autres articles à sa voix.
+- Session de jeu (une carte par catégorie, 45 min) : débloque les textes alternatifs des cartes, la page « À propos » et la FAQ de la home.
 
 **Claude** (sur demande de Rémi) :
-- Intégrer le vécu que Rémi dicte, puis publier : retirer `draft`, transformer les `[LIEN : …]` en vrais liens, lancer un build et vérifier.
-- Remplir le `<!-- TODO PDF -->` de l'article CAGED une fois l'e-mail HubSpot en place.
+- Intégrer chaque réécriture depuis Notion, avec `updated:` dans le frontmatter, build, puis IndexNow après la mise en ligne.
 - Réécrire l'article sur les licks (brief prêt dans `briefs/approprier-un-lick.md`), une fois le vécu de Rémi obtenu.
-- Mettre à jour les priorités de `cocon.md` avec les volumes.
+- Textes alternatifs des cartes, « À propos », FAQ : après la session de jeu.
 - Préparer le lancement, puis la phase 4.
 
 ## Où sont les choses

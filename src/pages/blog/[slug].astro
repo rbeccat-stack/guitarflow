@@ -78,6 +78,12 @@ const jsonld = {
           <span class="post-meta__cat">{theme.label}</span>
           <span class="post-meta__dot" aria-hidden="true"></span>
           <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
+          {data.updated && (
+            <>
+              <span class="post-meta__dot" aria-hidden="true"></span>
+              <span>Mis à jour le <time datetime={data.updated.toISOString()}>{formatDate(data.updated)}</time></span>
+            </>
+          )}
           <span class="post-meta__dot" aria-hidden="true"></span>
           <span>{minutes} min de lecture</span>
         </div>

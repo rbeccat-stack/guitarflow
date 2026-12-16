@@ -4,7 +4,7 @@
 
 > Carte dessinée le 11 déc. 2026 à partir des suggestions de recherche Google réelles (France, `hl=fr`) : voir `mots-cles.csv`.
 > **13 déc. 2026 : l'impro sort du cocon.** Rémi a testé le deck en impro : il demande un niveau d'expert que ni lui ni la cible n'ont. Le deck se vend pour composer. Le cluster « improviser » de `mots-cles.csv` est abandonné (lignes gardées pour mémoire, à ne pas viser), le brief `improviser-a-la-guitare` est retiré, et aucun article ne présente le deck comme un outil d'impro.
-> Les **volumes mensuels restent à mesurer** (Google Keyword Planner, ou DidYouSEO une fois authentifié). Les priorités ci-dessous sont des hypothèses à confirmer avec eux.
+> **Volumes mesurés le 13 déc. 2026** (Keyword Planner, fourchettes) : détail dans `mots-cles.csv` et dans la section « Volumes » de [README.md](README.md). Priorités de la carte revues avec eux le 16 déc. : aucune étoile ne change, un article s'ajoute (`composer-un-riff-guitare`, ★2).
 
 ## Ce que disent les données (et ce que ça change)
 
@@ -39,6 +39,7 @@
         ├─ progression-accords-guitare         ★2              exercices-caged        ★2
         │                                              pentatonique-caged     ★3
         ├─ approprier-un-lick (existe)         ★2              arpeges-caged          ★3
+        ├─ composer-un-riff-guitare (à créer)  ★2
         ├─ routine-guitare-creative            ★3              caged-accords-mineurs  ★3
         └─ composer-un-solo-guitare            ★3                     │
                  │                                                     │
@@ -75,8 +76,6 @@ Après le lancement : `/cadeau-guitariste/` (page commerciale avec offre), puis 
 
 ## À trancher par Rémi
 
-- **Volumes** : passer la colonne `mot_cle` de `mots-cles.csv` dans Google Keyword Planner (gratuit avec un compte Google Ads, ciblage France + français). Je mets les priorités à jour ensuite. Essayé le 13 déc. sans succès :
-  - **DidYouSEO** : service indisponible, et son outil de volumes renvoie des chiffres **US par défaut**, sans réglage de pays : inutilisable pour des requêtes françaises tant que ce n'est pas réglé.
-  - **Google Trends France** (5 ans) : « improvisation guitare », « improviser guitare », « notes manche guitare », « apprendre manche guitare » et « caged guitare » sont toutes **sous le seuil de mesure**. Ça confirme une longue traîne à faible volume, mais ça ne départage pas improviser et manche (question close le 13 déc. : l'impro est sortie, le manche prend le 26 janv.). « manche guitare » seul ressort (moyenne 63, contre 25 pour « caged »), mais il mélange l'achat d'un manche et l'apprentissage, et « caged » seul mélange le film et le mot anglais.
+- ~~**Volumes**~~ : **fait le 13 déc.** dans Keyword Planner (DidYouSEO et Google Trends écartés : volumes US pour l'un, sous le seuil pour l'autre).
 - **Title de la home** : aujourd'hui « le jeu de cartes créatif pour guitaristes » (zéro recherche, mais c'est ce que le produit *est*). On le garde jusqu'au lancement, puis on teste un angle « cadeau guitariste original » si les volumes le confirment.
 - **Oblique Strategies** : c'est une œuvre de Brian Eno et Peter Schmidt. On peut en parler et s'en réclamer comme inspiration, sans laisser croire à un partenariat ni reproduire les cartes.
